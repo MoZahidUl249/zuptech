@@ -107,6 +107,10 @@ jobs:
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.VPS_HOST }}
+          # Set the VPS_PORT secret if sshd is not on 22 (scripts/vps-bootstrap.sh
+          # takes SSH_PORT). Unset → 22, the old behaviour. A port mismatch shows
+          # up as "dial tcp …:22: i/o timeout", not an auth error.
+          port: ${{ secrets.VPS_PORT || 22 }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           # NOTE: no `script_stop`. appleboy/ssh-action@v1 dropped that input,
@@ -156,6 +160,10 @@ jobs:
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.VPS_HOST }}
+          # Set the VPS_PORT secret if sshd is not on 22 (scripts/vps-bootstrap.sh
+          # takes SSH_PORT). Unset → 22, the old behaviour. A port mismatch shows
+          # up as "dial tcp …:22: i/o timeout", not an auth error.
+          port: ${{ secrets.VPS_PORT || 22 }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           # See the note on the rollout step above — `script_stop` is not a
