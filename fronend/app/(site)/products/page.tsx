@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductsBrowser } from "@/components/products-browser";
-import { getProductPage } from "@/lib/api";
+import { getProductPage, getSections } from "@/lib/api";
 import { site , jsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ const PAGE_SIZE = 48;
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; page?: string }>;
+  searchParams: Promise<{ q?: string; page?: string; section?: string; category?: string }>;
 }) {
   /*
    * One page of the catalog, not the whole thing.
@@ -37,16 +37,32 @@ export default async function ProductsPage({
    * Search goes to the server with the request, so it reaches the whole
    * catalog rather than filtering whatever happened to be on the page.
    */
-  const { q, page } = await searchParams;
+  /*
+   * Sector and category filter on the server too, for the same reason: the
+   * chips used to filter only the 48 products on this page, and the category
+   * list was built from them — so categories on later pages never showed.
+   * The list now comes from GET /api/sections, independent of paging.
+   */
+  const { q, page, section, category } = await searchParams;
   const current = Math.max(1, Number(page) || 1);
-  const { products, total } = await getProductPage({
-    q,
-    limit: PAGE_SIZE,
-    offset: (current - 1) * PAGE_SIZE,
-  });
+  const [{ products, total }, sections] = await Promise.all([
+    getProductPage({
+      q,
+      section,
+      category,
+      limit: PAGE_SIZE,
+      offset: (current - 1) * PAGE_SIZE,
+    }),
+    getSections(q),
+  ]);
   const lastPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const href = (n: number) =>
-    `/products?${new URLSearchParams({ ...(q ? { q } : {}), ...(n > 1 ? { page: String(n) } : {}) })}`;
+    `/products?${new URLSearchParams({
+      ...(q ? { q } : {}),
+      ...(section ? { section } : {}),
+      ...(category ? { category } : {}),
+      ...(n > 1 ? { page: String(n) } : {}),
+    })}`;
 
   const itemListJsonLd = {
     "@context": "https://schema.org",
@@ -75,14 +91,20 @@ export default async function ProductsPage({
         invisible while the page had its own search box; now that the header's
         is the only one on desktop, it is the search.
       */}
-      <ProductsBrowser key={q ?? ""} products={products} initialQuery={q ?? ""} />
+      <ProductsBrowser
+        key={q ?? ""}
+        products={products}
+        total={total}
+        sections={sections}
+        section={section ?? "All"}
+        category={category ?? "All"}
+        initialQuery={q ?? ""}
+      />
 
       {/*
         Paging is plain links, not a button that fetches: each page is its own
-        URL, so it is shareable, indexable and survives a back button. The
-        category chips inside ProductsBrowser still filter within the page — moving
-        those to the server is the next step, and until it happens a shop with
-        more than one page should lean on search rather than the chips.
+        URL, so it is shareable, indexable and survives a back button. Sector
+        and category chips are URL params too, so paging keeps the filter.
       */}
       {lastPage > 1 && (
         <nav

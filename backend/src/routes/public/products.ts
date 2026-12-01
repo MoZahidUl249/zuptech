@@ -1,4 +1,4 @@
-import { Elysia } from "elysia";
+import { Elysia, t } from "elysia";
 import { productsQueryDto } from "../../dtos/products.dto";
 import { prisma } from "../../lib/db";
 import { DEFAULT_PAGE_SIZE, LIST_CAP } from "../../lib/rules";
@@ -69,6 +69,55 @@ export const publicProducts = new Elysia({ name: "routes/public/products", detai
       return products.map(toPublicProduct);
     },
     { query: productsQueryDto },
+  )
+
+  /*
+   * The storefront's sector → category tree, with how many visible products
+   * sit under each category.
+   *
+   * The shop used to derive its category list from whatever products were on
+   * the current page. After paging (48 per page) that meant a category whose
+   * products were all on page 2+ never appeared in the filter at all. This is
+   * the full list, independent of paging; filtering itself goes through
+   * GET /api/products?section=&category=.
+   *
+   * Categories with no visible product are dropped (a chip that leads to
+   * "0 products" is a dead end), and so are sections left empty by that.
+   * `q` scopes the counts to a search, so the numbers match the grid.
+   */
+  .get(
+    "/api/sections",
+    async ({ query }) => {
+      const q = query.q?.trim();
+      const productWhere = {
+        visible: true,
+        ...(q ? { name: { contains: q, mode: "insensitive" as const } } : {}),
+      };
+      const sections = await prisma.section.findMany({
+        orderBy: [{ sort: "asc" }, { name: "asc" }],
+        include: {
+          categories: {
+            orderBy: [{ sort: "asc" }, { name: "asc" }],
+            include: { _count: { select: { products: { where: productWhere } } } },
+          },
+        },
+      });
+      return sections
+        .map((s) => ({
+          id: s.id,
+          name: s.name,
+          categories: s.categories
+            .map((c) => ({
+              id: c.id,
+              name: c.name,
+              svgLogo: c.svgLogo,
+              count: c._count.products,
+            }))
+            .filter((c) => c.count > 0),
+        }))
+        .filter((s) => s.categories.length > 0);
+    },
+    { query: t.Object({ q: t.Optional(t.String({ maxLength: 120 })) }) },
   )
 
   .get("/api/products/:slug", async ({ params }) => {
