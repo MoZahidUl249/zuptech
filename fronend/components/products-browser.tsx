@@ -1,6 +1,7 @@
 "use client";
 
-import { createElement, useCallback, useMemo, useRef, useState } from "react";
+import { createElement, useCallback, useMemo, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import {
   SlidersHorizontal,
   LayoutGrid,
@@ -22,9 +23,10 @@ import {
 } from "@/components/ui/sheet";
 import { ProductCard } from "@/components/product-card";
 import { productSection, productTags, type Product } from "@/lib/products";
+import type { StoreSection } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-type Cat = "All" | "Industrial" | "Home";
+type Cat = "All" | string;
 type Tag = "All" | string;
 type Sort = "popular" | "priceLow" | "priceHigh" | "rating";
 
@@ -90,28 +92,59 @@ const SCROLL_OFFSET = { mobile: 120, desktop: 72 } as const;
 
 export function ProductsBrowser({
   products,
+  total,
+  sections,
+  section: cat,
+  category: tag,
   initialQuery = "",
 }: {
+  /** The current page only — already filtered by sector/category server-side. */
   products: Product[];
+  /** How many products match the filter across all pages. */
+  total: number;
+  /** Full sector → category tree (GET /api/sections), independent of paging. */
+  sections: StoreSection[];
+  section: Cat;
+  category: Tag;
   initialQuery?: string;
 }) {
-  const [cat, setCat] = useState<Cat>("All");
-  const [tag, setTag] = useState<Tag>("All");
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
   const [sortBy, setSortBy] = useState<Sort>("popular");
   const [query, setQuery] = useState(initialQuery);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  /**
-   * Bring the results to the shopper instead of making them hunt for them:
-   * after a category changes, park the first product row directly under the
-   * sticky header/rail. Every category control (rail, sidebar, filter sheet)
-   * goes through this, so they all behave identically — including the
-   * tap-again-to-clear toggle, which used to only work in two of the four.
+  /*
+   * Sector and category live in the URL and filter on the server.
+   *
+   * They used to be local state that filtered the products on screen, and the
+   * category list was built from those same products. The shop is paged (48
+   * per page), so any category whose products were all on a later page simply
+   * never appeared under its sector. Now the list comes from the full tree and
+   * picking one fetches the matching page from the server.
    */
-  /** Products in one sector — the scope every category list and count uses. */
-  const inSector = useCallback(
-    (c: Cat) => (c === "All" ? products : products.filter((p) => productSection(p) === c)),
-    [products],
+  const navigate = useCallback(
+    (next: { section: Cat; category: Tag }) => {
+      const params = new URLSearchParams();
+      const q = initialQuery.trim();
+      if (q) params.set("q", q);
+      if (next.section !== "All") params.set("section", next.section);
+      if (next.category !== "All") params.set("category", next.category);
+      const qs = params.toString();
+      startTransition(() => {
+        router.push(qs ? `/products?${qs}` : "/products", { scroll: false });
+      });
+    },
+    [initialQuery, router],
+  );
+
+  /** Categories offered under a sector — every sector's when it is "All". */
+  const categoriesIn = useCallback(
+    (c: Cat) =>
+      c === "All"
+        ? sections.flatMap((s) => s.categories)
+        : (sections.find((s) => s.name === c)?.categories ?? []),
+    [sections],
   );
 
   /**
@@ -119,24 +152,28 @@ export function ProductsBrowser({
    *
    * A category belongs to exactly one sector (Category.name is globally
    * unique — see backend/CLAUDE.md), so a category selected under Home cannot
-   * survive a switch to Industrial. Left alone it would filter to nothing and
-   * the shopper would see "0 products" with the cause scrolled off-screen, so
-   * a category that doesn't exist in the incoming sector falls back to All.
+   * survive a switch to Industrial; it falls back to All instead of
+   * filtering to nothing.
    */
   const selectCat = useCallback(
     (c: Cat) => {
-      setCat(c);
-      setTag((current) => {
-        if (current === "All") return "All";
-        return inSector(c).some((p) => productTags(p).includes(current)) ? current : "All";
-      });
+      if (c === cat) return;
+      const keep = tag !== "All" && categoriesIn(c).some((x) => x.name === tag);
+      navigate({ section: c, category: keep ? tag : "All" });
     },
-    [inSector],
+    [cat, tag, categoriesIn, navigate],
   );
 
+  /**
+   * Bring the results to the shopper instead of making them hunt for them:
+   * after a category changes, park the first product row directly under the
+   * sticky header/rail. Every category control (rail, sidebar, filter sheet)
+   * goes through this, so they all behave identically — including the
+   * tap-again-to-clear toggle.
+   */
   const selectTag = useCallback(
     (t: Tag) => {
-      setTag((current) => (current === t && t !== "All" ? "All" : t));
+      navigate({ section: cat, category: tag === t && t !== "All" ? "All" : t });
 
       // After paint, so the grid has its new height before we measure it.
       requestAnimationFrame(() => {
@@ -155,13 +192,12 @@ export function ProductsBrowser({
         });
       });
     },
-    [],
+    [cat, tag, navigate],
   );
 
+  // Sector/category are already applied server-side; only search and sort here.
   const list = useMemo(() => {
     let result = products;
-    if (cat !== "All") result = result.filter((p) => productSection(p) === cat);
-    if (tag !== "All") result = result.filter((p) => productTags(p).includes(tag));
     const q = query.trim().toLowerCase();
     if (q)
       result = result.filter((p) =>
@@ -175,7 +211,7 @@ export function ProductsBrowser({
     else if (sortBy === "rating") sorted.sort((a, b) => b.rating - a.rating);
     else sorted.sort((a, b) => b.sold - a.sold);
     return sorted;
-  }, [products, cat, tag, sortBy, query]);
+  }, [products, sortBy, query]);
 
   const filtersActive =
     cat !== "All" || tag !== "All" || sortBy !== "popular" || !!query.trim();
@@ -183,40 +219,39 @@ export function ProductsBrowser({
     (cat !== "All" ? 1 : 0) + (tag !== "All" ? 1 : 0) + (sortBy !== "popular" ? 1 : 0);
 
   const clearAll = () => {
-    setCat("All");
-    setTag("All");
     setSortBy("popular");
     setQuery("");
+    startTransition(() => {
+      router.push("/products", { scroll: false });
+    });
   };
 
-  const catCount = (c: Cat) => inSector(c).length;
-  const tagCount = (t: Tag) => {
-    const base = inSector(cat);
-    return t === "All" ? base.length : base.filter((p) => productTags(p).includes(t)).length;
-  };
+  const sum = (cs: { count: number }[]) => cs.reduce((n, c) => n + c.count, 0);
+  const catCount = (c: Cat) => sum(categoriesIn(c));
+  const tagCount = (t: Tag) =>
+    t === "All"
+      ? catCount(cat)
+      : (categoriesIn(cat).find((c) => c.name === t)?.count ?? 0);
 
-  /**
-   * The category list, scoped to the selected sector — pick Industrial and only
-   * industrial categories are offered. Built from the products actually in that
-   * sector rather than a fixed list, so a category never appears with nothing
-   * behind it, and admin-added categories show up on their own.
-   */
-  const tags: Tag[] = useMemo(
-    () => ["All", ...Array.from(new Set(inSector(cat).flatMap(productTags))).sort()],
-    [inSector, cat],
-  );
+  /** Sector choices — admin-managed sections, plus the active one if it has gone empty. */
+  const sectors: Cat[] = useMemo(() => {
+    const names = sections.map((s) => s.name);
+    return ["All", ...names, ...(cat !== "All" && !names.includes(cat) ? [cat] : [])];
+  }, [sections, cat]);
 
-  // Each product carries its category's logo, so the filter list can show real
+  /** The category list, scoped to the selected sector, from the full tree. */
+  const tags: Tag[] = useMemo(() => {
+    const names = categoriesIn(cat).map((c) => c.name);
+    return ["All", ...names, ...(tag !== "All" && !names.includes(tag) ? [tag] : [])];
+  }, [categoriesIn, cat, tag]);
+
+  // Each category carries its admin-set logo, so the filter list can show real
   // per-category art instead of one generic icon for everything the admin adds.
   const categoryLogos = useMemo(() => {
     const map = new Map<string, string>();
-    for (const p of products) {
-      if (p.category && p.categoryLogo && !map.has(p.category)) {
-        map.set(p.category, p.categoryLogo);
-      }
-    }
+    for (const c of sections.flatMap((s) => s.categories)) if (c.svgLogo) map.set(c.name, c.svgLogo);
     return map;
-  }, [products]);
+  }, [sections]);
 
   return (
     <div className="mx-auto flex max-w-[1120px] items-start gap-9 px-5 pt-7">
@@ -226,7 +261,7 @@ export function ProductsBrowser({
           <span className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-zup-soft">
             Sector
           </span>
-          {(["All", "Industrial", "Home"] as Cat[]).map((c) => {
+          {sectors.map((c) => {
             const on = cat === c;
             return (
               <button
@@ -379,7 +414,7 @@ export function ProductsBrowser({
                     Sector
                   </span>
                   <div className="flex gap-2">
-                    {(["All", "Industrial", "Home"] as Cat[]).map((c) => {
+                    {sectors.map((c) => {
                       const on = cat === c;
                       return (
                         <button
@@ -472,7 +507,7 @@ export function ProductsBrowser({
                   Clear
                 </button>
                 <SheetClose className="min-h-[52px] flex-1 rounded-[2px] bg-zup-orange text-[15.5px] font-bold text-white shadow-[0_6px_18px_rgba(232,83,32,.25)] transition-colors hover:bg-zup-orange-dark">
-                  Show {list.length} products
+                  Show {total} products
                 </SheetClose>
               </SheetFooter>
             </SheetContent>
@@ -513,13 +548,21 @@ export function ProductsBrowser({
           (56px) plus, below lg, the category rail (~58px) — keep these in step
           with SCROLL_OFFSET above.
         */}
-        <div ref={gridRef} id="shop-products" className="scroll-mt-[120px] lg:scroll-mt-18">
+        <div
+          ref={gridRef}
+          id="shop-products"
+          aria-busy={pending}
+          className={cn(
+            "scroll-mt-[120px] transition-opacity lg:scroll-mt-18",
+            pending && "opacity-50",
+          )}
+        >
           {/* Visible on every breakpoint: it is the confirmation that tapping
               a category actually changed something, for sighted and
               screen-reader users alike. */}
           <p className="mb-0.5 px-1 pt-2 text-[13px] text-zup-soft lg:pt-0" aria-live="polite">
-            {list.length} {list.length === 1 ? "product" : "products"}
-            {tag !== "All" ? ` in ${tag}` : ""}
+            {total} {total === 1 ? "product" : "products"}
+            {tag !== "All" ? ` in ${tag}` : cat !== "All" ? ` in ${cat}` : ""}
           </p>
 
           {list.length === 0 ? (

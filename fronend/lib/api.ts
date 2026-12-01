@@ -1,4 +1,9 @@
-import { products as fallbackCatalog, type Product } from "@/lib/products";
+import {
+  products as fallbackCatalog,
+  productSection,
+  productTags,
+  type Product,
+} from "@/lib/products";
 import type { HeroSlide, SiteContact, SiteCopy } from "@/lib/admin";
 import { api, failureStatus, type EdenFailure } from "@/lib/eden";
 import { ApiRequestError, logApiFailure } from "@/lib/api-error";
@@ -92,7 +97,62 @@ export async function getProductPage(query: ProductQuery = {}): Promise<ProductP
     return { products, total: header ? Number(header) : products.length };
   } catch (err) {
     console.error("[api] products unavailable, using fallback catalog:", err);
-    return { products: fallbackCatalog, total: fallbackCatalog.length };
+    // Honour the sector/category filter even offline, so a chip still filters.
+    const products = fallbackCatalog.filter(
+      (p) =>
+        (!query.section || productSection(p) === query.section) &&
+        (!query.category || productTags(p).includes(query.category)),
+    );
+    return { products, total: products.length };
+  }
+}
+
+/** One category in the storefront filter, with its visible-product count. */
+export interface StoreCategory {
+  id: string;
+  name: string;
+  /** Sanitized SVG markup ("" = none) — see CategoryIcon in products-browser. */
+  svgLogo: string;
+  count: number;
+}
+
+/** One sector ("Industrial", "Home", …) and the categories under it. */
+export interface StoreSection {
+  id: string;
+  name: string;
+  categories: StoreCategory[];
+}
+
+/**
+ * The full sector → category tree for the shop's filters (GET /api/sections).
+ *
+ * The filter list must come from here, not from the products on screen: the
+ * shop shows one page (48) at a time, so building the list from the page hid
+ * every category whose products were on a later page. `q` scopes the counts
+ * to a search so they agree with the grid.
+ */
+export async function getSections(q?: string): Promise<StoreSection[]> {
+  try {
+    const { data, error } = await api.api.sections.get({ query: q ? { q } : {} });
+    if (error) throw error;
+    return (data ?? []) as StoreSection[];
+  } catch (err) {
+    console.error("[api] sections unavailable, deriving from fallback catalog:", err);
+    const tree = new Map<string, Map<string, number>>();
+    for (const p of fallbackCatalog) {
+      const section = productSection(p);
+      if (!section) continue;
+      const cats = tree.get(section) ?? new Map<string, number>();
+      for (const t of productTags(p)) cats.set(t, (cats.get(t) ?? 0) + 1);
+      tree.set(section, cats);
+    }
+    return [...tree].map(([name, cats]) => ({
+      id: name,
+      name,
+      categories: [...cats]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([c, count]) => ({ id: c, name: c, svgLogo: "", count })),
+    }));
   }
 }
 
