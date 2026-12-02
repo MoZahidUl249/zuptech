@@ -75,6 +75,18 @@ jobs:
               grep -o '"name":"[^"]*"' /tmp/b | head -3 | tr '\n' ' '; echo
             done
 
+            hr "live pages: fake seed products / placeholder contact"
+            APPD=$(grep -E '^APP_DOMAIN=' .env.production | cut -d= -f2- | tr -d '"')
+            for pth in / /products /contact; do
+              curl -sk --resolve "$APPD:443:127.0.0.1" --max-time 20 "https://$APPD$pth" -o /tmp/page.html
+              printf '%-10s ' "$pth"
+              for needle in "1000VA IPS + Battery Combo" "Solar Home System 500W" "0000 0000" "8801700000000" "House 00" "zuptech.com.bd" "facebook.com/zuptech"; do
+                n=$(grep -o "$needle" /tmp/page.html | wc -l); [ "$n" -gt 0 ] && printf '[%s x%s] ' "$needle" "$n"
+              done; echo
+            done
+            printf 'featuredIds in site-config: '
+            curl -sk --resolve "$API:443:127.0.0.1" --max-time 15 "https://$API/api/site-config" | grep -o '"featuredIds":\[[^]]*\]' | head -c 200; echo
+
             hr "nginx -t and rendered server_names"
             $DC exec -T nginx nginx -t 2>&1 | tail -5
             $DC exec -T nginx sh -c 'grep -h "server_name\|ssl_certificate " /etc/nginx/conf.d/*.conf' 2>&1 | head -20
