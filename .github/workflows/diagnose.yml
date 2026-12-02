@@ -1,17 +1,24 @@
 name: Diagnose
 
-# Read-only health dump of the production VPS: containers, logs, ports, nginx,
-# TLS and the domain config. Changes nothing on the box — safe to run any time
-# the site misbehaves. Deliberately NOT in the deploy-production concurrency
+# Health dump of the production VPS: containers, logs, ports, nginx,
+# TLS and the domain config. Read-only unless `reload_nginx` is ticked, which
+# only reloads nginx (zero-downtime). Deliberately NOT in the deploy-production concurrency
 # group, so it runs immediately even while a deploy/publish is queued.
 
 on:
   workflow_dispatch:
+    inputs:
+      reload_nginx:
+        description: "Fix step: reload nginx (re-resolves container IPs) before collecting"
+        type: boolean
+        default: false
 
 jobs:
   diagnose:
     runs-on: ubuntu-latest
     environment: production
+    env:
+      RELOAD_NGINX: ${{ inputs.reload_nginx }}
     steps:
       - name: Collect diagnostics from the VPS
         uses: appleboy/ssh-action@v1
@@ -21,11 +28,17 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           command_timeout: 10m
+          envs: RELOAD_NGINX
           script: |
             set +e
             cd "${APP_DIR:-$HOME/zup/zuptech}" || { echo "NO APP DIR"; ls -la ~ ~/zup; exit 1; }
             hr() { echo; echo "==================== $* ===================="; }
             DC="docker compose --env-file .env.production"
+
+            if [ "$RELOAD_NGINX" = "true" ]; then
+              hr "RELOAD nginx"
+              $DC exec -T nginx nginx -t && $DC exec -T nginx nginx -s reload && echo "reloaded"; sleep 3
+            fi
 
             hr "checkout"
             pwd; git log -3 --format='%h %ad %s' --date=iso; git status --short | head -30

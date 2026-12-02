@@ -272,12 +272,46 @@ for _ in $(seq 1 15); do
 done
 if [ "$nginx_up" = true ]; then
   echo "    nginx up, config valid"
+  # Re-resolve the upstreams. nginx open-source looks `frontend`/`backend` up
+  # ONCE, at startup. `up -d` above recreates the app containers with new IPs
+  # but leaves nginx running, so without this nginx keeps proxying to the dead
+  # containers' addresses: every check above passes (they bypass nginx) while
+  # the public site is 502 on everything. That is exactly what happened on
+  # 2026-12-02. A reload re-reads the config and re-resolves; no dropped
+  # connections.
+  compose exec -T nginx nginx -s reload
+  sleep 3
 else
   echo "    nginx is NOT serving — the site is unreachable from outside." >&2
   echo "    Most likely the certificate is missing (DEPLOYMENT.md §4) or the" >&2
   echo "    rendered config is invalid. Recent logs:" >&2
   compose logs --tail=40 nginx >&2
   exit 1
+fi
+
+# ---------- Through-the-proxy check ----------
+# The one request path the public uses: nginx → storefront and nginx → API,
+# with TLS. Everything earlier talks to containers directly and is blind to
+# nginx proxying somewhere stale.
+log "Checking the site through nginx"
+APP_DOMAIN_V="$(grep -E '^APP_DOMAIN=' "$ENV_FILE" | cut -d= -f2- | tr -d '"')"
+API_DOMAIN_V="$(grep -E '^API_DOMAIN=' "$ENV_FILE" | cut -d= -f2- | tr -d '"')"
+if [ -n "$APP_DOMAIN_V" ] && [ "$EXTERNAL_DB" != true ]; then
+  proxy_ok=false
+  for _ in $(seq 1 15); do
+    web=$(curl -sk -o /dev/null -w '%{http_code}' --max-time 15 \
+      --resolve "$APP_DOMAIN_V:443:127.0.0.1" "https://$APP_DOMAIN_V/")
+    api=$(curl -sk -o /dev/null -w '%{http_code}' --max-time 15 \
+      --resolve "${API_DOMAIN_V:-$APP_DOMAIN_V}:443:127.0.0.1" "https://${API_DOMAIN_V:-$APP_DOMAIN_V}/api/site-config")
+    if [ "$web" = 200 ] && [ "$api" = 200 ]; then proxy_ok=true; break; fi
+    sleep 4
+  done
+  echo "    https://$APP_DOMAIN_V/ -> $web ; /api/site-config -> $api"
+  if [ "$proxy_ok" != true ]; then
+    echo "    The site is NOT serving through nginx. Recent nginx logs:" >&2
+    compose logs --tail=40 nginx >&2
+    exit 1
+  fi
 fi
 
 # ---------- Cleanup ----------
