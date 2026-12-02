@@ -39,22 +39,6 @@ async function assertKnownProducts(ids: string[], verb: string): Promise<void> {
   }
 }
 
-/**
- * The position after the last product in a category — where a product goes
- * when it is created there or moved into it.
- *
- * At the END, never the top: the admin's arranged order must not change on
- * its own. A new product used to arrive with sort 0, which sorted before #1
- * and silently pushed it to the top of a category someone had arranged.
- */
-export async function nextSortIn(
-  db: Pick<typeof prisma, "product">,
-  categoryId: string,
-): Promise<number> {
-  const last = await db.product.aggregate({ where: { categoryId }, _max: { sort: true } });
-  return (last._max.sort ?? 0) + 1;
-}
-
 async function featuredIds(): Promise<string[]> {
   const config = await prisma.siteConfig.findUniqueOrThrow({ where: { id: 1 } });
   return config.featuredIds;
@@ -107,7 +91,10 @@ export const adminProducts = new Elysia({ name: "routes/admin/products", detail:
       const product = await prisma.product.create({
         data: {
           ...fields,
-          sort: await nextSortIn(prisma, fields.categoryId),
+          // Not placed: shows after every placed product in its category and
+          // in "All products" until an admin gives it a position.
+          sort: null,
+          allSort: null,
           // The percentage is the input; the taka is stored. See salePriceFrom.
           salePrice: salePriceFrom(fields.price, fields.salePct),
           id,
@@ -165,13 +152,12 @@ export const adminProducts = new Elysia({ name: "routes/admin/products", detail:
          * until someone genuinely edits the price or the percentage, and then
          * the two are recomputed together and agree.
          */
-        // Moved to another category: join it at the end, for the same reason
-        // a new product does. Its old position meant nothing there.
+        // Moved to another category: its old position meant nothing there,
+        // so it becomes unplaced (shown last) until arranged. Its "All
+        // products" position is category-independent and stays.
         const movingCategory =
           fields.categoryId !== undefined && fields.categoryId !== existing.categoryId;
-        const sortPatch = movingCategory
-          ? { sort: await nextSortIn(tx, fields.categoryId!) }
-          : {};
+        const sortPatch = movingCategory ? { sort: null } : {};
 
         const nextPrice = fields.price ?? existing.price;
         const nextPct = fields.salePct ?? existing.salePct;
@@ -390,11 +376,9 @@ export const adminProducts = new Elysia({ name: "routes/admin/products", detail:
   /**
    * Set the order a category's products appear in on the storefront.
    *
-   * `ids` is the new order, first to last. Products of the category left out
-   * keep their current relative order after the listed ones, so "move these
-   * to the top" can send just those. Every product in the category is
-   * renumbered 1..n in one statement, so positions never collide and a
-   * product created later (sort 0) shows first until it is placed.
+   * `ids` is the new order, first to last: they get positions 1..n. Every
+   * other product in the category becomes unplaced (NULL), which the shop
+   * shows after the placed ones, newest first. One UPDATE, so it is atomic.
    *
    * An id from another category, or one that doesn't exist, is a 400 naming
    * it: silently dropping it would leave the admin looking at an order the
@@ -407,28 +391,55 @@ export const adminProducts = new Elysia({ name: "routes/admin/products", detail:
       const category = await prisma.category.findUnique({ where: { id: params.id } });
       if (!category) throw notFound("Category");
 
-      const current = await prisma.product.findMany({
-        where: { categoryId: category.id },
-        orderBy: [{ sort: "asc" }, { createdAt: "desc" }, { id: "asc" }],
-        select: { id: true },
-      });
-      const inCategory = new Set(current.map((p) => p.id));
-      const listed = [...new Set(body.ids)];
-      const foreign = listed.filter((id) => !inCategory.has(id));
+      const inCategory = new Set(
+        (
+          await prisma.product.findMany({ where: { categoryId: category.id }, select: { id: true } })
+        ).map((p) => p.id),
+      );
+      const ids = [...new Set(body.ids)];
+      const foreign = ids.filter((id) => !inCategory.has(id));
       if (foreign.length > 0) {
         throw badRequest(`Not in category "${category.name}": ${foreign.join(", ")}`);
       }
 
-      const listedSet = new Set(listed);
-      const order = [...listed, ...current.map((p) => p.id).filter((id) => !listedSet.has(id))];
-      // One statement, so it is atomic and costs one round trip however big
-      // the category is: position = the id's 1-based index in `order`.
+      // Every product of the category: listed → its 1-based index, the rest →
+      // NULL (the LEFT JOIN finds no ordinal for them).
       await prisma.$executeRaw`
         UPDATE "Product" AS p
-        SET "sort" = v.ord
-        FROM unnest(${order}::text[]) WITH ORDINALITY AS v(id, ord)
-        WHERE p."id" = v.id`;
-      return { categoryId: category.id, ids: order };
+        SET "sort" = v.ord::int
+        FROM "Product" AS q
+        LEFT JOIN unnest(${ids}::text[]) WITH ORDINALITY AS v(id, ord) ON v.id = q."id"
+        WHERE p."id" = q."id" AND q."categoryId" = ${category.id}`;
+      return { categoryId: category.id, ids };
+    },
+    { body: productOrderDto },
+  )
+
+  /**
+   * Set the order of the shop's "All products" view — its own list,
+   * independent of the per-category positions. Same rules: listed ids get
+   * 1..n, every other product becomes unplaced (shown last, newest first).
+   */
+  .put(
+    "/admin/api/product-order/all",
+    async ({ body, staffCtx }) => {
+      assertCan(staffCtx, "products", "manage");
+      const ids = [...new Set(body.ids)];
+      const known = new Set(
+        (await prisma.product.findMany({ where: { id: { in: ids } }, select: { id: true } })).map(
+          (p) => p.id,
+        ),
+      );
+      const unknown = ids.filter((id) => !known.has(id));
+      if (unknown.length > 0) throw badRequest(`Unknown products: ${unknown.join(", ")}`);
+
+      await prisma.$executeRaw`
+        UPDATE "Product" AS p
+        SET "allSort" = v.ord::int
+        FROM "Product" AS q
+        LEFT JOIN unnest(${ids}::text[]) WITH ORDINALITY AS v(id, ord) ON v.id = q."id"
+        WHERE p."id" = q."id"`;
+      return { ids };
     },
     { body: productOrderDto },
   )

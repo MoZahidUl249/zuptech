@@ -5,51 +5,65 @@ import { toast } from "sonner";
 import { ArrowDown, ArrowUp, ChevronsDown, ChevronsUp, GripVertical } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAdmin, type AdminProduct } from "@/lib/admin";
-import { setCategoryProductOrder } from "@/lib/admin-api";
+import { setAllProductOrder, setCategoryProductOrder } from "@/lib/admin-api";
 import { Card, BtnPrimary, BtnGhost } from "../ui";
 
+/** Which list is being arranged: one category, or the shop's "All products". */
+export type OrderScope = { kind: "category"; id: string; name: string } | { kind: "all" };
+
+type PositionKey = "sort" | "allSort";
+const keyFor = (scope: OrderScope): PositionKey => (scope.kind === "all" ? "allSort" : "sort");
+
 /**
- * A category's products in storefront order — the server's own
- * `sort asc, createdAt desc`. New products are created at the end of their
- * category (max + 1), so 0 only remains on rows from before ordering existed.
- * `products` arrives newest-first from GET /admin/api/products, so a stable
- * sort on `sort` reproduces that exactly.
+ * Products in shop order for one position field — the server's own
+ * `position ASC NULLS LAST, createdAt DESC`: placed products by position,
+ * then unplaced ones (null) newest first. `products` arrives newest-first
+ * from GET /admin/api/products, so a stable sort reproduces it exactly.
  */
-export function inStoreOrder(products: AdminProduct[]): AdminProduct[] {
-  return [...products].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+export function inStoreOrder(products: AdminProduct[], key: PositionKey = "sort"): AdminProduct[] {
+  const rank = (p: AdminProduct) => p[key] ?? Number.POSITIVE_INFINITY;
+  return [...products].sort((a, b) => rank(a) - rank(b));
 }
 
 /**
- * Arrange the order a category's products appear in on the storefront
- * ("Recommended" sort on the category page).
+ * Arrange the order products appear in on the shop — inside one category, or
+ * in "All products" (a separate list). Placed products show first in this
+ * order; anything not placed (new products) shows after them, newest first.
  *
  * Saved server-first (the button is the confirmation, like Rule B in
- * lib/admin.tsx) rather than staged through the Save engine: the write
- * renumbers every product in the category at once, which is not a per-row
- * diff. The result is then `adopt`ed so the diff engine sees nothing to send.
- * Because `adopt` replaces the products list wholesale, it is refused while
- * other edits are unsaved — adopting would mark those edits as already sent.
+ * lib/admin.tsx) rather than staged through the Save engine: one write
+ * renumbers the whole list, which is not a per-row diff. The result is then
+ * `adopt`ed so the diff engine sees nothing to send. Because `adopt` replaces
+ * the products list wholesale, it is refused while other edits are unsaved —
+ * adopting would mark those edits as already sent.
  */
-export function CategoryOrderPanel({
-  categoryId,
-  categoryName,
-  onClose,
-}: {
-  categoryId: string;
-  categoryName: string;
-  onClose: () => void;
-}) {
+export function ProductOrderPanel({ scope, onClose }: { scope: OrderScope; onClose: () => void }) {
   const { state, adopt, pending } = useAdmin();
-  const initial = useMemo(
-    () => inStoreOrder(state.products.filter((p) => p.categoryId === categoryId)).map((p) => p.id),
-    [state.products, categoryId],
+  const key = keyFor(scope);
+  const title = scope.kind === "all" ? "All products" : scope.name;
+  const scopeId = scope.kind === "all" ? null : scope.id;
+
+  const inScope = useMemo(
+    () => (scopeId === null ? state.products : state.products.filter((p) => p.categoryId === scopeId)),
+    [state.products, scopeId],
   );
+  const initial = useMemo(() => inStoreOrder(inScope, key).map((p) => p.id), [inScope, key]);
+  // Which were placed when the panel opened; the rest are flagged.
+  const placedAtOpen = useMemo(
+    () => new Set(inScope.filter((p) => p[key] != null).map((p) => p.id)),
+    [inScope, key],
+  );
+
   const [order, setOrder] = useState<string[]>(initial);
   const [saving, setSaving] = useState(false);
   const [dragId, setDragId] = useState<string | null>(null);
 
   const byId = useMemo(() => new Map(state.products.map((p) => [p.id, p])), [state.products]);
-  const changed = order.join() !== initial.join();
+  const unplacedCount = initial.length - placedAtOpen.size;
+  const moved = order.join() !== initial.join();
+  // Saving places every listed product, so it is worth doing even with the
+  // order untouched while some are still unplaced.
+  const changed = moved || unplacedCount > 0;
   const blocked = pending > 0;
 
   const move = (from: number, to: number) => {
@@ -65,12 +79,18 @@ export function CategoryOrderPanel({
   const save = async () => {
     setSaving(true);
     try {
-      const res = await setCategoryProductOrder(categoryId, order);
-      const pos = new Map(res.ids.map((id, i) => [id, i + 1]));
+      const res =
+        scopeId === null
+          ? await setAllProductOrder(order)
+          : await setCategoryProductOrder(scopeId, order);
+      const pos = new Map<string, number>(res.ids.map((id: string, i: number) => [id, i + 1]));
+      const scopeIds = new Set(inScope.map((p) => p.id));
       adopt({
-        products: state.products.map((p) => (pos.has(p.id) ? { ...p, sort: pos.get(p.id)! } : p)),
+        products: state.products.map((p) =>
+          scopeIds.has(p.id) ? { ...p, [key]: pos.get(p.id) ?? null } : p,
+        ),
       });
-      toast(`Order saved for ${categoryName}`);
+      toast(`Order saved for ${title}`);
       onClose();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not save the order");
@@ -82,18 +102,20 @@ export function CategoryOrderPanel({
   return (
     <Card className="px-5 py-5 sm:px-6">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="max-w-prose">
           <p className="text-ui-sm font-bold uppercase tracking-[0.06em] text-zup-soft">
-            Storefront order · {categoryName}
+            Shop order · {title}
           </p>
           <p className="text-xs text-zup-soft">
-            Drag a row, or use the arrows. The shop shows this order on the {categoryName}{" "}
-            page and in &ldquo;All products&rdquo;. New products join at the end — they never
-            jump ahead of your order.
+            {scopeId === null
+              ? "The order of the shop's “All products” view — separate from each category's order."
+              : `The order of the ${title} category in the shop.`}{" "}
+            Drag a row or use the arrows, then save. Products without a position (new ones) always
+            show after the placed ones, newest first.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <BtnGhost onClick={() => setOrder(initial)} disabled={!changed || saving}>
+          <BtnGhost onClick={() => setOrder(initial)} disabled={!moved || saving}>
             Undo changes
           </BtnGhost>
           <BtnGhost onClick={onClose} disabled={saving}>
@@ -105,20 +127,28 @@ export function CategoryOrderPanel({
         </div>
       </div>
 
+      {unplacedCount > 0 ? (
+        <p className="mb-3 rounded-xl bg-zup-blue/6 px-3.5 py-2.5 text-ui-sm text-zup-body">
+          {unplacedCount} product{unplacedCount === 1 ? " has" : "s have"} no position yet (marked
+          &ldquo;Not placed&rdquo;) and {unplacedCount === 1 ? "shows" : "show"} last. Saving places
+          everything in the order below.
+        </p>
+      ) : null}
+
       {blocked ? (
         <p
           role="alert"
           className="mb-3 rounded-xl bg-destructive/8 px-3.5 py-2.5 text-ui-sm font-semibold text-destructive"
         >
-          You have unsaved changes elsewhere in the admin. Save or discard them first, then
-          save this order.
+          You have unsaved changes elsewhere in the admin. Save or discard them first, then save
+          this order.
         </p>
       ) : null}
 
       {order.length === 0 ? (
-        <p className="py-6 text-center text-ui-sm text-zup-soft">No products in this category yet.</p>
+        <p className="py-6 text-center text-ui-sm text-zup-soft">No products here yet.</p>
       ) : (
-        <ol className="flex flex-col gap-1.5">
+        <ol className="flex max-h-[70vh] flex-col gap-1.5 overflow-y-auto">
           {order.map((id, i) => {
             const p = byId.get(id);
             if (!p) return null;
@@ -138,14 +168,16 @@ export function CategoryOrderPanel({
                 )}
               >
                 <GripVertical className="h-4 w-4 shrink-0 cursor-grab text-zup-faint" aria-hidden />
-                <span className="w-8 shrink-0 text-ui-sm font-bold tabular-nums text-zup-soft">
+                <span className="w-10 shrink-0 text-ui-sm font-bold tabular-nums text-zup-soft">
                   #{i + 1}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-ui-sm font-semibold">{p.name}</span>
                   <span className="block truncate text-xs text-zup-soft">
                     {p.sku}
+                    {scopeId === null && p.category ? ` · ${p.category}` : ""}
                     {p.visible ? "" : " · hidden"}
+                    {placedAtOpen.has(id) ? "" : " · Not placed"}
                   </span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1">

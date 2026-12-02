@@ -18,7 +18,7 @@ import {
 import { ProductEditor } from "./product-editor";
 import { ProductRow } from "./product-row";
 import { emptyDraftProduct } from "./empty-product";
-import { CategoryOrderPanel, inStoreOrder } from "./category-order";
+import { ProductOrderPanel, inStoreOrder } from "./category-order";
 
 /* ===== Products (catalog CRUD) ===== */
 
@@ -336,16 +336,15 @@ export function ProductsSection() {
         ) : null}
         {oneCategory && !readOnly ? (
           <BtnGhost onClick={() => setOrdering((o) => !o)}>
-            <ListOrdered className="h-4 w-4" aria-hidden /> Arrange storefront order
+            <ListOrdered className="h-4 w-4" aria-hidden /> Order products
           </BtnGhost>
         ) : null}
       </div>
 
       {oneCategory && ordering && !readOnly ? (
-        <CategoryOrderPanel
+        <ProductOrderPanel
           key={oneCategory.id}
-          categoryId={oneCategory.id}
-          categoryName={oneCategory.name}
+          scope={{ kind: "category", id: oneCategory.id, name: oneCategory.name }}
           onClose={() => setOrdering(false)}
         />
       ) : null}
@@ -384,8 +383,8 @@ export function ProductsSection() {
       <p className="text-xs leading-relaxed text-zup-soft">
         ★ Featured products appear in the home page&apos;s &ldquo;Featured products&rdquo;
         row, in the order they were added.
-        {" "}Pick one category to see and arrange the order its products appear in on the
-        storefront.
+        {" "}Product order in the shop is set in Categories (per category, and for &ldquo;All
+        products&rdquo;), or here after picking one category.
       </p>
     </div>
   );

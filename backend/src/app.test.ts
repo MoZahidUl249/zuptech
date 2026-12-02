@@ -132,8 +132,8 @@ type Where = { id?: { in?: string[] }; categoryId?: string };
 /** The products of the one category the product-order tests use, in their
  *  current storefront order. */
 const CATEGORY_PRODUCT_IDS = ["solar-a", "solar-b", "solar-c"];
-/** The `order` array PUT /admin/api/categories/:id/product-order wrote. */
-let capturedProductOrder: unknown = null;
+/** The values interpolated into the last $executeRaw (the order writes). */
+let capturedSql: unknown[] | null = null;
 
 /** What DELETE /admin/api/products/:id sees hanging off the row it was asked
  *  to remove. Reassigned per test; nothing else reads it. */
@@ -285,11 +285,11 @@ mock.module("./lib/db", () => ({
     // /health proves the adapter is connected before reporting ok.
     $queryRaw: async () => [{ "?column?": 1 }],
     $transaction: async (fn: (tx: typeof txClient) => Promise<unknown>) => fn(txClient),
-    // The product-order write: one UPDATE … FROM unnest(order). The order array
-    // is its only interpolated value.
+    // The product-order writes: one UPDATE … FROM unnest(order) each. The values
+    // are the order array, then (per category) the category id.
     $executeRaw: async (_sql: TemplateStringsArray, ...values: unknown[]) => {
-      capturedProductOrder = values[0];
-      return Array.isArray(values[0]) ? values[0].length : 0;
+      capturedSql = values;
+      return 0;
     },
     category: {
       findUnique: async ({ where }: { where: { id: string } }) =>
@@ -403,7 +403,7 @@ function signInAs(permissions: Record<string, string>, { isSystem = false } = {}
 }
 
 beforeEach(() => {
-  capturedProductOrder = null;
+  capturedSql = null;
   session = null;
   staffRow = null;
   landingSource = null;
@@ -574,33 +574,62 @@ describe("PUT /admin/api/categories/:id/product-order", () => {
     expect((await call("PUT", path, { ids: ["solar-c"] })).status).toBe(403);
   });
 
-  test("listed ids go first; the rest keep their order after them", async () => {
+  test("listed ids are placed 1..n; the category is scoped in the write", async () => {
     signInAs({ products: "manage" });
-    const { status, body } = await call("PUT", path, { ids: ["solar-c"] });
+    const { status, body } = await call("PUT", path, { ids: ["solar-c", "solar-a"] });
     expect(status).toBe(200);
-    expect(body?.ids).toEqual(["solar-c", "solar-a", "solar-b"]);
-    expect(capturedProductOrder).toEqual(["solar-c", "solar-a", "solar-b"]);
+    // Only the listed ids are placed — solar-b becomes unplaced (shown last).
+    expect(body?.ids).toEqual(["solar-c", "solar-a"]);
+    expect(capturedSql).toEqual([["solar-c", "solar-a"], "cat-solar"]);
   });
 
   test("a repeated id counts once", async () => {
     signInAs({ products: "manage" });
     const { body } = await call("PUT", path, { ids: ["solar-b", "solar-b", "solar-a"] });
-    expect(body?.ids).toEqual(["solar-b", "solar-a", "solar-c"]);
+    expect(body?.ids).toEqual(["solar-b", "solar-a"]);
+  });
+
+  test("an empty list unplaces the whole category", async () => {
+    signInAs({ products: "manage" });
+    expect((await call("PUT", path, { ids: [] })).status).toBe(200);
+    expect(capturedSql).toEqual([[], "cat-solar"]);
   });
 
   test("an id from another category is refused and nothing is written", async () => {
     signInAs({ products: "manage" });
     const { status } = await call("PUT", path, { ids: ["solar-a", "ips1000"] });
     expect(status).toBe(400);
-    expect(capturedProductOrder).toBeNull();
+    expect(capturedSql).toBeNull();
   });
 
-  test("unknown category is 404; empty list is a validation error", async () => {
+  test("unknown category is 404", async () => {
     signInAs({ products: "manage" });
     expect((await call("PUT", "/admin/api/categories/nope/product-order", { ids: ["x"] })).status).toBe(404);
-    const empty = await call("PUT", path, { ids: [] });
-    expect([400, 422]).toContain(empty.status);
-    expect(capturedProductOrder).toBeNull();
+    expect(capturedSql).toBeNull();
+  });
+});
+
+describe("PUT /admin/api/product-order/all", () => {
+  const path = "/admin/api/product-order/all";
+
+  test("needs products:manage", async () => {
+    expect((await call("PUT", path, { ids: [] })).status).toBe(401);
+    signInAs({ products: "view" });
+    expect((await call("PUT", path, { ids: [] })).status).toBe(403);
+  });
+
+  test("places the listed products in the All view", async () => {
+    signInAs({ products: "manage" });
+    const { status, body } = await call("PUT", path, { ids: ["ips1000"] });
+    expect(status).toBe(200);
+    expect(body?.ids).toEqual(["ips1000"]);
+    expect(capturedSql).toEqual([["ips1000"]]);
+  });
+
+  test("an unknown product id is refused and nothing is written", async () => {
+    signInAs({ products: "manage" });
+    expect((await call("PUT", path, { ids: ["ips1000", "ghost"] })).status).toBe(400);
+    expect(capturedSql).toBeNull();
   });
 });
 

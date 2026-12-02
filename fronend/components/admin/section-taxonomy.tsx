@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { Plus, Trash2, Pencil, Check, X } from "lucide-react";
+import { Plus, Trash2, Pencil, Check, X, ListOrdered } from "lucide-react";
 import { useAdmin, type AdminCategory } from "@/lib/admin";
 import {
   MAX_SVG_LOGO_BYTES,
@@ -17,6 +17,7 @@ import {
 } from "@/lib/admin-api";
 import { Card, Field, BtnPrimary, BtnGhost, inputCls, selectCls } from "./ui";
 import { ConfirmDialog } from "./confirm-dialog";
+import { ProductOrderPanel, type OrderScope } from "./products/category-order";
 
 /**
  * Catalog taxonomy editor — Section → Category, plus each category's SVG
@@ -37,6 +38,8 @@ export function TaxonomySection() {
   const [newCategory, setNewCategory] = useState("");
   const [newCategorySection, setNewCategorySection] = useState("");
   const [logoFor, setLogoFor] = useState<AdminCategory | null>(null);
+  /** The shop-order panel that is open, if any (one category, or "All"). */
+  const [ordering, setOrdering] = useState<OrderScope | null>(null);
   const [busy, setBusy] = useState(false);
 
   /** Re-read both taxonomy collections after any mutation. Products carry
@@ -78,6 +81,25 @@ export function TaxonomySection() {
           points at it.
         </p>
 
+        {/* Shop order: each category has its own product order, and the
+            "All products" view has a separate one. New products have no
+            position and show last until placed. */}
+        {!readOnly ? (
+          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-zup-bg px-3.5 py-3">
+            <ListOrdered className="h-4 w-4 text-zup-soft" aria-hidden />
+            <span className="min-w-0 flex-1 text-ui-sm text-zup-body">
+              Product order in the shop&apos;s <strong>All products</strong> view
+              {(() => {
+                const unplaced = state.products.filter((p) => p.allSort == null).length;
+                return unplaced > 0 ? ` · ${unplaced} not placed (shown last)` : "";
+              })()}
+            </span>
+            <BtnGhost disabled={busy} onClick={() => setOrdering({ kind: "all" })}>
+              Order &ldquo;All products&rdquo;
+            </BtnGhost>
+          </div>
+        ) : null}
+
         {!readOnly ? (
           <div className="mt-4 flex flex-wrap items-end gap-3">
             <Field label="New section" className="min-w-[200px]">
@@ -108,6 +130,14 @@ export function TaxonomySection() {
           </div>
         ) : null}
       </Card>
+
+      {ordering ? (
+        <ProductOrderPanel
+          key={ordering.kind === "all" ? "all" : ordering.id}
+          scope={ordering}
+          onClose={() => setOrdering(null)}
+        />
+      ) : null}
 
       {state.sections.map((section) => (
         <Card key={section.id} className="px-5 py-5 sm:px-6">
@@ -141,9 +171,9 @@ export function TaxonomySection() {
           ) : (
             <ul className="mt-4 flex flex-col gap-2">
               {section.categories.map((cat) => {
-                const productCount = state.products.filter(
-                  (p) => p.categoryId === cat.id,
-                ).length;
+                const inCat = state.products.filter((p) => p.categoryId === cat.id);
+                const productCount = inCat.length;
+                const unplaced = inCat.filter((p) => p.sort == null).length;
                 return (
                   <li
                     key={cat.id}
@@ -162,10 +192,22 @@ export function TaxonomySection() {
                       />
                       <span className="mt-0.5 block text-ui-micro text-zup-soft">
                         {productCount} product{productCount === 1 ? "" : "s"}
+                        {unplaced > 0 && productCount > 0
+                          ? ` · ${unplaced} not placed (shown last)`
+                          : ""}
                       </span>
                     </span>
                     {readOnly ? null : (
                       <span className="flex items-center gap-1">
+                        <BtnGhost
+                          aria-label={`Order products in ${cat.name}`}
+                          disabled={disabled || productCount === 0}
+                          onClick={() =>
+                            setOrdering({ kind: "category", id: cat.id, name: cat.name })
+                          }
+                        >
+                          <ListOrdered className="h-3.5 w-3.5" aria-hidden /> Order products
+                        </BtnGhost>
                         <BtnGhost
                           aria-label={`Edit logo for ${cat.name}`}
                           disabled={disabled}

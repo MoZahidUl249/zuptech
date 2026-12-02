@@ -120,7 +120,8 @@ export function toAdminProduct(
     categoryId: p.categoryId ?? "",
     category: p.category ?? "",
     section: p.section ?? "",
-    sort: p.sort ?? 0,
+    sort: p.sort ?? null,
+    allSort: p.allSort ?? null,
   };
 }
 
@@ -398,13 +399,18 @@ export const deleteIndustrialLead = (id: string) =>
 export const setMessageRead = (id: string, read: boolean) =>
   unwrap(api.admin.api.messages({ id }).patch({ read }), "PATCH /admin/api/messages/:id");
 
-/** Storefront order of one category's products, first to last. Ids left out
- *  keep their order after the listed ones. Returns the full resulting order. */
+/** Shop order of one category's products, first to last. Ids left out
+ *  become unplaced (shown last). */
 export const setCategoryProductOrder = (categoryId: string, ids: string[]) =>
   unwrap(
     api.admin.api.categories({ id: categoryId })["product-order"].put({ ids }),
     "PUT /admin/api/categories/:id/product-order",
   );
+
+/** Shop order of the "All products" view, first to last. Ids left out
+ *  become unplaced (shown last). */
+export const setAllProductOrder = (ids: string[]) =>
+  unwrap(api.admin.api["product-order"].all.put({ ids }), "PUT /admin/api/product-order/all");
 
 export const setFeatured = (ids: string[]) =>
   unwrap(api.admin.api.products.featured.patch({ ids }), "PATCH /admin/api/products/featured");

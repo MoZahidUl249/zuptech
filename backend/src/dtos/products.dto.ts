@@ -125,12 +125,12 @@ export const productsQueryDto = t.Object({
 export type ProductSort = NonNullable<typeof productsQueryDto.static.sort>;
 
 /**
- * A category's products in the order the storefront should show them. Ids
- * left out keep their relative order after the listed ones, so a partial list
- * (e.g. "move these three to the top") is valid.
+ * Products in the order the storefront should show them, first to last.
+ * Ids left out become unplaced (shown after the placed ones, newest first).
+ * May be empty: that unplaces everything.
  */
 export const productOrderDto = t.Object({
-  ids: t.Array(t.String({ minLength: 1, maxLength: 64 }), { minItems: 1, maxItems: 2000 }),
+  ids: t.Array(t.String({ minLength: 1, maxLength: 64 }), { maxItems: 10000 }),
 });
 
 /** One "buy N+, take ৳X off each unit" tier. Kept out of `productFields`,
