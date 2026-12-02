@@ -182,9 +182,11 @@ export interface AdminProduct {
   stock: number;
   reserved: number;
   reorderAt: number;
-  /** Position inside its category on the storefront (1 = first, 0 = never
-   *  placed). Written only by the category order panel, never by Save. */
-  sort: number;
+  /** Position inside its category in the shop (1 = first); null = not
+   *  placed, shown last. Written only by the order panel, never by Save. */
+  sort: number | null;
+  /** Position in the shop's "All products" view; null = not placed. */
+  allSort: number | null;
   visible: boolean;
   photos: string[]; // ordered gallery URLs, first is the cover photo
   featured?: boolean;

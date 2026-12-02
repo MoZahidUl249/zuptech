@@ -87,13 +87,13 @@ model Product {
   salePrice     Int      @default(0)
   rating        Float    @default(0)
   sold          Int      @default(0)
-  /// Admin-set position inside its category (1 = first). The storefront lists a
-  /// category in this order (`sort` asc, then newest) when its "Recommended"
-  /// sort is active. 0 = never placed: a new product shows at the top of its
-  /// category until someone reorders it. Set only through
-  /// PUT /admin/api/categories/:id/product-order, which renumbers the whole
-  /// category so positions never collide.
-  sort          Int      @default(0)
+  /// Position inside its category (1 = first), set in admin → Categories →
+  /// Order products. NULL = not placed: shown after every placed product,
+  /// newest first among themselves. New products start unplaced.
+  sort          Int?
+  /// Position in the shop's "All products" view, set in admin → Categories →
+  /// Order "All products". Same rules: NULL = not placed, shown last.
+  allSort       Int?
   imgHint       String   @default("")
   specs         String[] @default([]) // 4 bullet points
   description   String   @default("")
@@ -160,6 +160,7 @@ model Product {
   @@index([visible, createdAt])
   // A category page in admin order: filter on the category, walk `sort`.
   @@index([categoryId, sort])
+  @@index([allSort])
 }
 
 /// A "buy N+, take ৳X off each unit" tier on a product. A product may have

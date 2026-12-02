@@ -11,10 +11,9 @@ import { productInclude, toPublicProduct } from "../../lib/serialize";
  * `createdAt desc` (then `id`) so ties never shuffle between pages.
  *
  * `recommended` is the admin's arranged order and nothing else decides it:
- * within one category, Product.sort; across categories (the "All" view or a
- * whole sector), sections in their admin order, then categories in theirs,
- * then products by position. It used to fall back to newest-first outside a
- * single category, so a new upload jumped ahead of everything arranged.
+ * within one category, Product.sort; in "All products" (and a whole sector,
+ * which is a slice of it), Product.allSort — a separate list the admin sets.
+ * Products without a position come after every placed one, newest first.
  */
 function orderFor(
   sort: Exclude<ProductSort, "priceLow" | "priceHigh">,
@@ -29,16 +28,10 @@ function orderFor(
     case "newest":
       return newest;
     case "recommended":
+      // Placed products by position; unplaced (NULL) after them, newest first.
       return oneCategory
-        ? [{ sort: "asc" }, ...newest]
-        : [
-            { category: { section: { sort: "asc" } } },
-            { category: { section: { name: "asc" } } },
-            { category: { sort: "asc" } },
-            { category: { name: "asc" } },
-            { sort: "asc" },
-            ...newest,
-          ];
+        ? [{ sort: { sort: "asc", nulls: "last" } }, ...newest]
+        : [{ allSort: { sort: "asc", nulls: "last" } }, ...newest];
   }
 }
 
