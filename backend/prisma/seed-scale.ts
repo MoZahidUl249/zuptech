@@ -143,7 +143,7 @@ async function main() {
       // quietly halve the discount path's share of the load.
       onSale,
       salePrice: onSale ? Math.round(price * 0.85) : 0,
-      minDeposit: rand() < 0.3 ? Math.round(price * 0.2) : 0,
+      minDepositPct: rand() < 0.3 ? 20 : 0,
       cost: Math.round(price * 0.7),
       stock: between(0, 400),
       reserved: 0, // recomputed from the orders below
