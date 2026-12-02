@@ -7,6 +7,7 @@ import {
   useAdmin,
   taka,
   INVOICE_STATUSES,
+  nextInvoiceStatuses,
   type Invoice,
   type InvoiceStatus,
 } from "@/lib/admin";
@@ -23,6 +24,7 @@ import {
 } from "./ui";
 import { ConfirmSelect } from "./confirm-select";
 import { InvoiceDocument } from "./invoice-document";
+import { Paged } from "./pager";
 
 /*
  * Invoice register. Invoices are raised from an order (Orders → open an order →
@@ -54,7 +56,9 @@ export function InvoicesSection() {
       replace(await patchInvoice(invoice.id, { status }));
       toast.success(`${invoice.id} → ${status}`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not update the invoice");
+      toast.error(
+        err instanceof Error ? err.message : "Could not update the invoice",
+      );
       await reload();
     } finally {
       setBusy(false);
@@ -75,13 +79,17 @@ export function InvoicesSection() {
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
             Back to invoices
           </button>
-          <h2 className="text-ui-lg font-extrabold tracking-[-0.015em]">{selected.id}</h2>
-          <Pill tone={invoiceStatusTone(selected.status)}>{selected.status}</Pill>
+          <h2 className="text-ui-lg font-extrabold tracking-[-0.015em]">
+            {selected.id}
+          </h2>
+          <Pill tone={invoiceStatusTone(selected.status)}>
+            {selected.status}
+          </Pill>
           <div className="ml-auto flex items-center gap-2">
             {readOnly ? null : (
               <ConfirmSelect
                 value={selected.status}
-                options={INVOICE_STATUSES}
+                options={nextInvoiceStatuses(selected.status)}
                 disabled={busy}
                 label="Invoice status"
                 onConfirm={(next) => setStatus(selected, next)}
@@ -110,7 +118,8 @@ export function InvoicesSection() {
       i.orderId.toLowerCase().includes(needle) ||
       i.customer.toLowerCase().includes(needle) ||
       i.phone.replace(/\D/g, "").includes(needle.replace(/\D/g, "") || " ");
-    const matchStatus = statusFilter === "All statuses" || i.status === statusFilter;
+    const matchStatus =
+      statusFilter === "All statuses" || i.status === statusFilter;
     return matchQ && matchStatus;
   });
 
@@ -119,7 +128,15 @@ export function InvoicesSection() {
     .filter((i) => i.status === "Issued")
     .reduce((sum, i) => sum + i.total, 0);
 
-  const head = ["Invoice", "Order", "Customer", "Raised", "Total", "Status", ""];
+  const head = [
+    "Invoice",
+    "Order",
+    "Customer",
+    "Raised",
+    "Total",
+    "Status",
+    "",
+  ];
 
   return (
     <div className="flex flex-col gap-4">
@@ -160,56 +177,77 @@ export function InvoicesSection() {
 
       {error ? (
         <Card className="px-5 py-8 text-center">
-          <p className="text-ui-base font-semibold text-destructive">Could not load invoices.</p>
+          <p className="text-ui-base font-semibold text-destructive">
+            Could not load invoices.
+          </p>
           <div className="mt-3">
             <BtnGhost onClick={() => void reload()}>Try again</BtnGhost>
           </div>
         </Card>
       ) : (
         <Card className="px-2 py-2">
-          <Table head={head} minWidth={900}>
-            {rows.map((i) => (
-              <tr key={i.id} className="last:[&>td]:border-0">
-                <Td className="font-bold">{i.id}</Td>
-                <Td className="text-zup-mid">{i.orderId}</Td>
-                <Td className="text-zup-mid">
-                  {i.customer}
-                  <span className="block text-ui-xs text-zup-gray">{i.phone}</span>
-                </Td>
-                <Td className="whitespace-nowrap text-ui-sm text-zup-gray">
-                  {shortDate(i.createdAt)}
-                </Td>
-                <Td className="whitespace-nowrap font-bold">{taka(i.total)}</Td>
-                <Td>
-                  {readOnly ? (
-                    <Pill tone={invoiceStatusTone(i.status)}>{i.status}</Pill>
-                  ) : (
-                    <ConfirmSelect
-                      value={i.status}
-                      options={INVOICE_STATUSES}
-                      disabled={busy}
-                      label={`Status of ${i.id}`}
-                      onConfirm={(next) => setStatus(i, next)}
-                    />
-                  )}
-                </Td>
-                <Td>
-                  <BtnGhost onClick={() => setSelectedId(i.id)}>Open</BtnGhost>
-                </Td>
-              </tr>
-            ))}
-            {rows.length === 0 ? (
-              <tr>
-                <Td colSpan={head.length} className="py-10 text-center text-zup-soft">
-                  {loading
-                    ? "Loading invoices…"
-                    : list.length === 0
-                      ? "No invoices yet — raise one from an order in the Orders section."
-                      : "No invoices match your search."}
-                </Td>
-              </tr>
-            ) : null}
-          </Table>
+          <Paged
+            rows={rows}
+            resetKey={JSON.stringify([q, statusFilter])}
+            label="bills"
+          >
+            {(pageRows) => (
+              <Table head={head} minWidth={900}>
+                {pageRows.map((i) => (
+                  <tr key={i.id} className="last:[&>td]:border-0">
+                    <Td className="font-bold">{i.id}</Td>
+                    <Td className="text-zup-mid">{i.orderId}</Td>
+                    <Td className="text-zup-mid">
+                      {i.customer}
+                      <span className="block text-ui-xs text-zup-gray">
+                        {i.phone}
+                      </span>
+                    </Td>
+                    <Td className="whitespace-nowrap text-ui-sm text-zup-gray">
+                      {shortDate(i.createdAt)}
+                    </Td>
+                    <Td className="whitespace-nowrap font-bold">
+                      {taka(i.total)}
+                    </Td>
+                    <Td>
+                      {readOnly ? (
+                        <Pill tone={invoiceStatusTone(i.status)}>
+                          {i.status}
+                        </Pill>
+                      ) : (
+                        <ConfirmSelect
+                          value={i.status}
+                          options={nextInvoiceStatuses(i.status)}
+                          disabled={busy}
+                          label={`Status of ${i.id}`}
+                          onConfirm={(next) => setStatus(i, next)}
+                        />
+                      )}
+                    </Td>
+                    <Td>
+                      <BtnGhost onClick={() => setSelectedId(i.id)}>
+                        Open
+                      </BtnGhost>
+                    </Td>
+                  </tr>
+                ))}
+                {rows.length === 0 ? (
+                  <tr>
+                    <Td
+                      colSpan={head.length}
+                      className="py-10 text-center text-zup-soft"
+                    >
+                      {loading
+                        ? "Loading invoices…"
+                        : list.length === 0
+                          ? "No invoices yet — raise one from an order in the Orders section."
+                          : "No invoices match your search."}
+                    </Td>
+                  </tr>
+                ) : null}
+              </Table>
+            )}
+          </Paged>
         </Card>
       )}
     </div>

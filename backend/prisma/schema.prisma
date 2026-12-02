@@ -252,6 +252,9 @@ model Order {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  /// When the order became Delivered (cleared if it leaves Delivered). Reports
+  /// count revenue on this date — money is in at delivery, not at checkout.
+  deliveredAt DateTime?
 
   items      OrderItem[]
   events     OrderEvent[]
@@ -262,6 +265,7 @@ model Order {
 
   @@index([status])
   @@index([createdAt])
+  @@index([deliveredAt])
   @@index([preparedById])
   /// The admin campaign list groups every order by campaign on each load.
   @@index([landingPageId])

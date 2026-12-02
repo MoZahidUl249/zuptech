@@ -43,7 +43,8 @@ export function AnalyticsSection() {
   const cards: { id: Metric; label: string; value: string; delta: number }[] = [
     {
       id: "revenue",
-      label: "Revenue",
+      // Delivered orders, by delivery date (Dhaka time) — see metrics.ts.
+      label: "Revenue (delivered)",
       value: taka(totals.revenue),
       delta: pct(totals.revenue, previousTotals.revenue),
     },

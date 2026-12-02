@@ -1,4 +1,5 @@
 import { Elysia } from "elysia";
+import { pageOf } from "../../lib/paging";
 import { Prisma } from "../../generated/client";
 import {
   MAX_CAMPAIGN_GALLERY,
@@ -11,7 +12,7 @@ import {
   uploadLandingQcImageDto,
 } from "../../dtos/landing-pages.dto";
 import { prisma } from "../../lib/db";
-import { LIST_CAP, classifyMediaUrl, duplicateMinQtys } from "../../lib/rules";
+import { classifyMediaUrl, duplicateMinQtys } from "../../lib/rules";
 import { badRequest, conflict, notFound } from "../../lib/http";
 import { assertCan } from "../../lib/rbac";
 import { campaignGallery, landingPageInclude, toLandingPage } from "../../lib/serialize";
@@ -146,9 +147,9 @@ export const adminLandingPages = new Elysia({
     async ({ query, staffCtx }) => {
       assertCan(staffCtx, "landingpages", "view");
       const pages = await prisma.landingPage.findMany({
-        take: LIST_CAP,
+        ...pageOf(query),
         where: query.published === undefined ? undefined : { published: query.published },
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
         include: landingPageInclude,
       });
 

@@ -17,6 +17,8 @@ let shipmentRow: { id: string } | null = null;
 let orderStatus = "Confirmed";
 /** Every status the route actually wrote. */
 let written: string[] = [];
+/** Bills created as a side effect of a status change. */
+let billWrites: Record<string, unknown>[] = [];
 
 /**
  * Shaped to survive serialization, not just the handler.
@@ -72,10 +74,28 @@ const tx = {
     },
   },
   orderEvent: { create: async () => ({}) },
-  invoice: { findUnique: async () => null },
-  product: { update: async () => ({}), findUnique: async () => ({ stock: 5, reserved: 1 }) },
+  // Delivered creates the bill as Paid (lib/billing.ts settleInvoiceOnDelivery);
+  // Cancelled voids bill + warranties. Recorded so the tests can assert them.
+  invoice: {
+    findUnique: async () => null,
+    create: async ({ data }: { data: Record<string, unknown> }) => {
+      billWrites.push(data);
+      return data;
+    },
+    update: async ({ data }: { data: Record<string, unknown> }) => data,
+  },
+  product: {
+    update: async () => ({}),
+    findUnique: async () => ({ stock: 5, reserved: 1 }),
+    // ensureWarranties reads warranty lengths on delivery; none → no warranty.
+    findMany: async () => [],
+  },
   stockMovement: { create: async () => ({}) },
-  warranty: { findMany: async () => [], createMany: async () => ({ count: 0 }) },
+  warranty: {
+    findMany: async () => [],
+    createMany: async () => ({ count: 0 }),
+    updateMany: async () => ({ count: 0 }),
+  },
   counter: { upsert: async () => ({ value: 1 }) },
   $executeRaw: async () => 1,
 };
@@ -123,6 +143,7 @@ beforeEach(() => {
   shipmentRow = null;
   orderStatus = "Confirmed";
   written = [];
+  billWrites = [];
   staffRow = {
     id: "s1",
     name: "Test Staff",
@@ -165,6 +186,19 @@ describe("an order cannot reach the customer without a courier", () => {
 
     expect(status).toBe(200);
     expect(written).toContain("On the way");
+  });
+
+  test("Delivered (with a courier) creates the bill as Paid, both dates set", async () => {
+    shipmentRow = { id: "sh1" };
+
+    const { status } = await patch("Delivered");
+
+    expect(status).toBe(200);
+    expect(written).toContain("Delivered");
+    expect(billWrites).toHaveLength(1);
+    expect(billWrites[0]).toMatchObject({ status: "Paid", orderId: "ZT-10241" });
+    expect(billWrites[0]?.issuedAt).toBeInstanceOf(Date);
+    expect(billWrites[0]?.paidAt).toBeInstanceOf(Date);
   });
 
   test("Cancelled never needs a courier — nothing is going anywhere", async () => {

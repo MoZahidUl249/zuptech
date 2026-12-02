@@ -1,4 +1,5 @@
 import { t } from "elysia";
+import { pageQueryFields } from "../lib/paging";
 import { invoiceStatusDto } from "./common";
 
 /**
@@ -14,6 +15,7 @@ export const createInvoiceDto = t.Object({
 export const listInvoicesQueryDto = t.Object({
   q: t.Optional(t.String()),
   status: t.Optional(invoiceStatusDto),
+  ...pageQueryFields,
 });
 
 export const updateInvoiceDto = t.Object({

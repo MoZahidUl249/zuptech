@@ -2,8 +2,18 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { useAdmin, WARRANTY_STATUSES, type Warranty, type WarrantyStatus } from "@/lib/admin";
-import { isExpired, isExpiringSoon, patchWarranty, useWarranties } from "@/lib/admin-warranty";
+import {
+  useAdmin,
+  WARRANTY_STATUSES,
+  type Warranty,
+  type WarrantyStatus,
+} from "@/lib/admin";
+import {
+  isExpired,
+  isExpiringSoon,
+  patchWarranty,
+  useWarranties,
+} from "@/lib/admin-warranty";
 import { useFilterParams } from "./primitives/filter-params";
 import {
   BtnGhost,
@@ -17,6 +27,7 @@ import {
   warrantyStatusTone,
 } from "./ui";
 import { ConfirmSelect } from "./confirm-select";
+import { Paged } from "./pager";
 
 /*
  * Warranty registry. Rows are generated automatically when an order is
@@ -66,7 +77,9 @@ export function WarrantySection() {
       replace(await patchWarranty(w.id, patch));
       toast.success(`${w.id} updated`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not update the warranty");
+      toast.error(
+        err instanceof Error ? err.message : "Could not update the warranty",
+      );
       await reload();
     } finally {
       setBusy(false);
@@ -84,16 +97,26 @@ export function WarrantySection() {
       w.productName.toLowerCase().includes(needle) ||
       w.customer.toLowerCase().includes(needle) ||
       w.phone.replace(/\D/g, "").includes(needle.replace(/\D/g, "") || " ");
-    const matchStatus = statusFilter === "All statuses" || w.status === statusFilter;
+    const matchStatus =
+      statusFilter === "All statuses" || w.status === statusFilter;
     const matchExpiry =
-      expiry === "any" || (expiry === "soon" ? isExpiringSoon(w) : isExpired(w));
+      expiry === "any" ||
+      (expiry === "soon" ? isExpiringSoon(w) : isExpired(w));
     return matchQ && matchStatus && matchExpiry;
   });
 
   const active = list.filter((w) => w.status === "Active").length;
   const claims = list.filter((w) => w.status === "Claimed").length;
 
-  const head = ["Warranty", "Order", "Product", "Serial", "Cover", "Status", ""];
+  const head = [
+    "Warranty",
+    "Order",
+    "Product",
+    "Serial",
+    "Cover",
+    "Status",
+    "",
+  ];
 
   return (
     <div className="flex flex-col gap-4">
@@ -108,7 +131,9 @@ export function WarrantySection() {
         <select
           value={statusFilter}
           onChange={(e) =>
-            set({ status: e.target.value === "All statuses" ? null : e.target.value })
+            set({
+              status: e.target.value === "All statuses" ? null : e.target.value,
+            })
           }
           aria-label="Filter by status"
           className={selectCls}
@@ -124,7 +149,9 @@ export function WarrantySection() {
           value={expiry as (typeof EXPIRY_FILTERS)[number]["value"]}
           onChange={(v) => set({ expiry: v === "any" ? null : v })}
         />
-        {filtersActive ? <BtnGhost onClick={clear}>Reset filters</BtnGhost> : null}
+        {filtersActive ? (
+          <BtnGhost onClick={clear}>Reset filters</BtnGhost>
+        ) : null}
       </div>
 
       <p className="text-ui-sm font-semibold text-zup-soft">
@@ -143,36 +170,50 @@ export function WarrantySection() {
         </Card>
       ) : (
         <Card className="px-2 py-2">
-          <Table head={head} minWidth={1000}>
-            {rows.map((w) => (
-              <WarrantyRow
-                key={w.id}
-                warranty={w}
-                readOnly={readOnly}
-                busy={busy}
-                expanded={expandedId === w.id}
-                onToggle={() => setExpandedId((id) => (id === w.id ? null : w.id))}
-                onPatch={(patch) => void savePatch(w, patch)}
-              />
-            ))}
-            {rows.length === 0 ? (
-              <tr>
-                <Td colSpan={head.length} className="py-10 text-center text-zup-soft">
-                  {loading
-                    ? "Loading registry…"
-                    : list.length === 0
-                      ? "No warranty records yet — they are created when an order is delivered."
-                      : "No records match your search."}
-                </Td>
-              </tr>
-            ) : null}
-          </Table>
+          <Paged
+            rows={rows}
+            resetKey={JSON.stringify([q, statusFilter, expiry])}
+            label="warranties"
+          >
+            {(pageRows) => (
+              <Table head={head} minWidth={1000}>
+                {pageRows.map((w) => (
+                  <WarrantyRow
+                    key={w.id}
+                    warranty={w}
+                    readOnly={readOnly}
+                    busy={busy}
+                    expanded={expandedId === w.id}
+                    onToggle={() =>
+                      setExpandedId((id) => (id === w.id ? null : w.id))
+                    }
+                    onPatch={(patch) => void savePatch(w, patch)}
+                  />
+                ))}
+                {rows.length === 0 ? (
+                  <tr>
+                    <Td
+                      colSpan={head.length}
+                      className="py-10 text-center text-zup-soft"
+                    >
+                      {loading
+                        ? "Loading registry…"
+                        : list.length === 0
+                          ? "No warranty records yet — they are created when an order is delivered."
+                          : "No records match your search."}
+                    </Td>
+                  </tr>
+                ) : null}
+              </Table>
+            )}
+          </Paged>
         </Card>
       )}
 
       <p className="text-xs leading-relaxed text-zup-soft">
-        Cover is generated from each product&apos;s warranty period when its order is marked
-        Delivered. Set that period on the product (Products → edit → Warranty months).
+        Cover is generated from each product&apos;s warranty period when its
+        order is marked Delivered. Set that period on the product (Products →
+        edit → Warranty months).
       </p>
     </div>
   );
@@ -191,7 +232,11 @@ function WarrantyRow({
   busy: boolean;
   expanded: boolean;
   onToggle: () => void;
-  onPatch: (patch: { serialNo?: string; status?: WarrantyStatus; claimNote?: string }) => void;
+  onPatch: (patch: {
+    serialNo?: string;
+    status?: WarrantyStatus;
+    claimNote?: string;
+  }) => void;
 }) {
   const expiringSoon = isExpiringSoon(w);
 
@@ -231,7 +276,9 @@ function WarrantyRow({
           )}
         </Td>
         <Td>
-          <BtnGhost onClick={onToggle}>{expanded ? "Close" : "Details"}</BtnGhost>
+          <BtnGhost onClick={onToggle}>
+            {expanded ? "Close" : "Details"}
+          </BtnGhost>
         </Td>
       </tr>
       {expanded ? (
@@ -245,7 +292,8 @@ function WarrantyRow({
                 <p className="mt-1 text-ui-sm font-semibold">{w.customer}</p>
                 <p className="text-ui-xs text-zup-gray">{w.phone}</p>
                 <p className="mt-2 text-ui-xs text-zup-gray">
-                  {w.months} months · {shortDate(w.startsAt)} → {shortDate(w.endsAt)}
+                  {w.months} months · {shortDate(w.startsAt)} →{" "}
+                  {shortDate(w.endsAt)}
                 </p>
               </div>
               <div className="flex flex-col gap-2">
@@ -258,7 +306,8 @@ function WarrantyRow({
                     disabled={readOnly || busy}
                     placeholder="Comma-separate multiple units"
                     onBlur={(e) => {
-                      if (e.target.value !== w.serialNo) onPatch({ serialNo: e.target.value });
+                      if (e.target.value !== w.serialNo)
+                        onPatch({ serialNo: e.target.value });
                     }}
                     className={inputCls}
                   />
@@ -272,7 +321,8 @@ function WarrantyRow({
                     disabled={readOnly || busy}
                     placeholder="What was reported, what was done"
                     onBlur={(e) => {
-                      if (e.target.value !== w.claimNote) onPatch({ claimNote: e.target.value });
+                      if (e.target.value !== w.claimNote)
+                        onPatch({ claimNote: e.target.value });
                     }}
                     className={`${inputCls} min-h-20 resize-y`}
                   />

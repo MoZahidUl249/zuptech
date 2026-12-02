@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { Invoice, InvoiceStatus } from "@/lib/admin";
-import { unwrap } from "@/lib/admin-http";
+import { allPages, unwrap } from "@/lib/admin-http";
 import { api } from "@/lib/eden";
 
 /*
@@ -17,7 +17,7 @@ import { api } from "@/lib/eden";
  */
 
 
-export const getInvoices = () => unwrap(api.admin.api.invoices.get(), "GET /admin/api/invoices");
+export const getInvoices = () => allPages((query) => unwrap(api.admin.api.invoices.get({ query }), "GET /admin/api/invoices"));
 
 export const getInvoice = (id: string) =>
   unwrap(api.admin.api.invoices({ id }).get(), "GET /admin/api/invoices/:id");

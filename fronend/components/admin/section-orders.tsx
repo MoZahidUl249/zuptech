@@ -16,7 +16,12 @@ import {
   type SiteContact,
   type WarrantyStatus,
 } from "@/lib/admin";
-import { adjustOrderCharges, getOrderDetail, setOrderPreparedBy, setOrderZone } from "@/lib/admin-api";
+import {
+  adjustOrderCharges,
+  getOrderDetail,
+  setOrderPreparedBy,
+  setOrderZone,
+} from "@/lib/admin-api";
 import { OrderSteps } from "./order-steps";
 import { useFilterParams } from "./primitives/filter-params";
 import { FilterBar, FilterTabs } from "./primitives/filter-bar";
@@ -41,6 +46,7 @@ import {
 } from "./ui";
 import { ConfirmDialog } from "./confirm-dialog";
 import { InvoiceDocument } from "./invoice-document";
+import { Paged } from "./pager";
 
 // Reads as a sentence in the URL: /admin/orders?owner=unassigned
 const UNASSIGNED = "unassigned";
@@ -104,7 +110,12 @@ export function OrdersSection() {
   // The detail view owns its own fetch, so the list stays a pure projection of
   // AdminState and nothing here needs to know about events or invoices.
   if (selectedId) {
-    return <OrderDetailView orderId={selectedId} onBack={() => setSelectedId(null)} />;
+    return (
+      <OrderDetailView
+        orderId={selectedId}
+        onBack={() => setSelectedId(null)}
+      />
+    );
   }
 
   const rows = state.orders.filter((o) => {
@@ -116,29 +127,55 @@ export function OrdersSection() {
       o.address.toLowerCase().includes(needle) ||
       (o.preparedBy ?? "").toLowerCase().includes(needle) ||
       o.phone.replace(/\D/g, "").includes(needle.replace(/\D/g, "") || " ");
-    const matchStatus = statusFilter === "All statuses" || o.status === statusFilter;
+    const matchStatus =
+      statusFilter === "All statuses" || o.status === statusFilter;
     const matchOwner =
       ownerFilter === "All staff" ||
-      (ownerFilter === UNASSIGNED ? o.preparedById === null : o.preparedById === ownerFilter);
+      (ownerFilter === UNASSIGNED
+        ? o.preparedById === null
+        : o.preparedById === ownerFilter);
     const matchTotalMin = totalMin === "" || o.total >= Number(totalMin);
     const matchTotalMax = totalMax === "" || o.total <= Number(totalMax);
-    return matchQ && matchStatus && matchOwner && matchTotalMin && matchTotalMax;
+    return (
+      matchQ && matchStatus && matchOwner && matchTotalMin && matchTotalMax
+    );
   });
 
   const unclaimed = state.orders.filter(
-    (o) => o.preparedById === null && o.status !== "Cancelled" && o.status !== "Delivered",
+    (o) =>
+      o.preparedById === null &&
+      o.status !== "Cancelled" &&
+      o.status !== "Delivered",
   ).length;
-  const byStatus = (s: OrderStatus) => state.orders.filter((o) => o.status === s).length;
+  const byStatus = (s: OrderStatus) =>
+    state.orders.filter((o) => o.status === s).length;
 
-  const head = ["Order", "Placed", "Customer", "Prepared by", "Total", "Invoice", "Status", ""];
+  const head = [
+    "Order",
+    "Placed",
+    "Customer",
+    "Prepared by",
+    "Total",
+    "Invoice",
+    "Status",
+    "",
+  ];
 
   // Plain-language names for the stages. "Processing" is what the database
   // calls a brand-new order; "Needs confirming" is what it means to whoever
   // has to deal with it.
   const STAGES = [
     { value: "All statuses", label: "All", count: state.orders.length },
-    { value: "Processing", label: "Needs confirming", count: byStatus("Processing") },
-    { value: "Confirmed", label: "Being prepared", count: byStatus("Confirmed") },
+    {
+      value: "Processing",
+      label: "Needs confirming",
+      count: byStatus("Processing"),
+    },
+    {
+      value: "Confirmed",
+      label: "Being prepared",
+      count: byStatus("Confirmed"),
+    },
     { value: "On the way", label: "On the way", count: byStatus("On the way") },
     { value: "Delivered", label: "Delivered", count: byStatus("Delivered") },
     { value: "Cancelled", label: "Cancelled", count: byStatus("Cancelled") },
@@ -166,17 +203,26 @@ export function OrdersSection() {
         search={q}
         onSearchChange={(v) => set({ q: v })}
         searchPlaceholder="Search order, customer, phone or address…"
-        activeCount={[ownerFilter !== "All staff", totalMin, totalMax].filter(Boolean).length}
+        activeCount={
+          [ownerFilter !== "All staff", totalMin, totalMax].filter(Boolean)
+            .length
+        }
         onReset={filtersActive ? clear : undefined}
       >
         <select
           value={ownerFilter}
-          onChange={(e) => set({ owner: e.target.value === "All staff" ? null : e.target.value })}
+          onChange={(e) =>
+            set({
+              owner: e.target.value === "All staff" ? null : e.target.value,
+            })
+          }
           aria-label="Filter by who is handling the order"
           className={selectCls}
         >
           <option value="All staff">Anyone handling it</option>
-          <option value={UNASSIGNED}>Nobody yet{unclaimed ? ` (${unclaimed})` : ""}</option>
+          <option value={UNASSIGNED}>
+            Nobody yet{unclaimed ? ` (${unclaimed})` : ""}
+          </option>
           {state.staff.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name}
@@ -212,78 +258,107 @@ export function OrdersSection() {
       </p>
 
       <Card className="px-2 py-2">
-        <Table head={head} minWidth={1040}>
-          {rows.map((o) => (
-            <tr key={o.id} className="last:[&>td]:border-0">
-              <Td className="font-bold">{o.id}</Td>
-              <Td className="whitespace-nowrap text-ui-sm text-zup-gray">
-                {shortDate(o.createdAt)}
-              </Td>
-              <Td className="text-zup-mid">
-                {o.customer}
-                <span className="block text-ui-xs text-zup-gray">{o.phone}</span>
-              </Td>
-              <Td className="whitespace-nowrap text-ui-sm">
-                {o.preparedBy ? (
-                  <span className="font-semibold text-zup-mid">{o.preparedBy}</span>
-                ) : (
-                  <span className="text-zup-faint">Unassigned</span>
-                )}
-              </Td>
-              <Td className="whitespace-nowrap font-bold">{taka(o.total)}</Td>
-              <Td className="whitespace-nowrap text-ui-sm">
-                {o.invoiceId ? (
-                  <>
-                    <span className="text-zup-mid">{o.invoiceId}</span>
-                    <Pill
-                      tone={invoiceStatusTone(o.invoiceStatus ?? "")}
-                      className="ml-1.5 px-2 py-0.5 text-ui-micro"
-                    >
-                      {o.invoiceStatus}
-                    </Pill>
-                  </>
-                ) : (
-                  <span className="text-zup-faint">—</span>
-                )}
-              </Td>
-              {/* Read-only on purpose. This was a dropdown of every status,
-                  which meant a brand-new order could be set to Delivered from
-                  a list row — taking the stock and starting warranty cover for
-                  goods nobody had arranged to send, with no courier and no
-                  confirmation. Moving an order now happens in the guided view,
-                  where the checks and the customer's details are. */}
-              <Td>
-                <Pill tone={orderStatusTone(o.status)}>{o.status}</Pill>
-              </Td>
-              <Td>
-                <div className="flex items-center justify-end gap-1.5">
-                  <BtnGhost onClick={() => setSelectedId(o.id)}>Open</BtnGhost>
-                  {readOnly ? null : (
-                    <ConfirmDialog
-                      trigger={
-                        <BtnDanger className="min-h-9 px-3">Delete</BtnDanger>
-                      }
-                      title={`Delete order ${o.id}?`}
-                      description={deleteWarning(o)}
-                      confirmLabel="Delete for good"
-                      onConfirm={() => {
-                        update({ orders: state.orders.filter((x) => x.id !== o.id) });
-                        toast(`${o.id} deleted`);
-                      }}
-                    />
-                  )}
-                </div>
-              </Td>
-            </tr>
-          ))}
-          {rows.length === 0 ? (
-            <tr>
-              <Td colSpan={head.length} className="py-10 text-center text-zup-soft">
-                No orders match your search.
-              </Td>
-            </tr>
-          ) : null}
-        </Table>
+        <Paged
+          rows={rows}
+          resetKey={JSON.stringify([
+            q,
+            statusFilter,
+            ownerFilter,
+            totalMin,
+            totalMax,
+          ])}
+          label="orders"
+        >
+          {(pageRows) => (
+            <Table head={head} minWidth={1040}>
+              {pageRows.map((o) => (
+                <tr key={o.id} className="last:[&>td]:border-0">
+                  <Td className="font-bold">{o.id}</Td>
+                  <Td className="whitespace-nowrap text-ui-sm text-zup-gray">
+                    {shortDate(o.createdAt)}
+                  </Td>
+                  <Td className="text-zup-mid">
+                    {o.customer}
+                    <span className="block text-ui-xs text-zup-gray">
+                      {o.phone}
+                    </span>
+                  </Td>
+                  <Td className="whitespace-nowrap text-ui-sm">
+                    {o.preparedBy ? (
+                      <span className="font-semibold text-zup-mid">
+                        {o.preparedBy}
+                      </span>
+                    ) : (
+                      <span className="text-zup-faint">Unassigned</span>
+                    )}
+                  </Td>
+                  <Td className="whitespace-nowrap font-bold">
+                    {taka(o.total)}
+                  </Td>
+                  <Td className="whitespace-nowrap text-ui-sm">
+                    {o.invoiceId ? (
+                      <>
+                        <span className="text-zup-mid">{o.invoiceId}</span>
+                        <Pill
+                          tone={invoiceStatusTone(o.invoiceStatus ?? "")}
+                          className="ml-1.5 px-2 py-0.5 text-ui-micro"
+                        >
+                          {o.invoiceStatus}
+                        </Pill>
+                      </>
+                    ) : (
+                      <span className="text-zup-faint">—</span>
+                    )}
+                  </Td>
+                  {/* Read-only on purpose. This was a dropdown of every status,
+                      which meant a brand-new order could be set to Delivered from
+                      a list row — taking the stock and starting warranty cover for
+                      goods nobody had arranged to send, with no courier and no
+                      confirmation. Moving an order now happens in the guided view,
+                      where the checks and the customer's details are. */}
+                  <Td>
+                    <Pill tone={orderStatusTone(o.status)}>{o.status}</Pill>
+                  </Td>
+                  <Td>
+                    <div className="flex items-center justify-end gap-1.5">
+                      <BtnGhost onClick={() => setSelectedId(o.id)}>
+                        Open
+                      </BtnGhost>
+                      {readOnly ? null : (
+                        <ConfirmDialog
+                          trigger={
+                            <BtnDanger className="min-h-9 px-3">
+                              Delete
+                            </BtnDanger>
+                          }
+                          title={`Delete order ${o.id}?`}
+                          description={deleteWarning(o)}
+                          confirmLabel="Delete for good"
+                          onConfirm={() => {
+                            update({
+                              orders: state.orders.filter((x) => x.id !== o.id),
+                            });
+                            toast(`${o.id} deleted`);
+                          }}
+                        />
+                      )}
+                    </div>
+                  </Td>
+                </tr>
+              ))}
+              {rows.length === 0 ? (
+                <tr>
+                  <Td
+                    colSpan={head.length}
+                    className="py-10 text-center text-zup-soft"
+                  >
+                    No orders match your search.
+                  </Td>
+                </tr>
+              ) : null}
+            </Table>
+          )}
+        </Paged>
       </Card>
     </div>
   );
@@ -291,7 +366,13 @@ export function OrdersSection() {
 
 /* ===== Detail ===== */
 
-function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => void }) {
+function OrderDetailView({
+  orderId,
+  onBack,
+}: {
+  orderId: string;
+  onBack: () => void;
+}) {
   const { state, user, can } = useAdmin();
   const readOnly = can("orders") !== "manage";
   /* Changing what a placed order CHARGES is a separate grant from working
@@ -350,7 +431,9 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
     return (
       <div className="flex flex-col gap-4">
         <BtnGhost onClick={onBack}>← Back to orders</BtnGhost>
-        <Card className="px-5 py-10 text-center text-ui-sm text-zup-soft">Loading order…</Card>
+        <Card className="px-5 py-10 text-center text-ui-sm text-zup-soft">
+          Loading order…
+        </Card>
       </div>
     );
   }
@@ -384,9 +467,13 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
           Back to orders
         </button>
-        <h2 className="text-ui-lg font-extrabold tracking-[-0.015em]">{order.id}</h2>
+        <h2 className="text-ui-lg font-extrabold tracking-[-0.015em]">
+          {order.id}
+        </h2>
         <Pill tone={orderStatusTone(order.status)}>{order.status}</Pill>
-        <span className="text-ui-xs text-zup-soft">{shortDateTime(order.createdAt)}</span>
+        <span className="text-ui-xs text-zup-soft">
+          {shortDateTime(order.createdAt)}
+        </span>
       </div>
 
       <div className="no-print grid gap-4 lg:grid-cols-[1fr_320px]">
@@ -398,9 +485,13 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
                 <p className="text-ui-micro font-bold uppercase tracking-[0.16em] text-zup-gray">
                   Customer
                 </p>
-                <p className="mt-1.5 text-ui-base font-bold">{order.customer}</p>
+                <p className="mt-1.5 text-ui-base font-bold">
+                  {order.customer}
+                </p>
                 <p className="text-ui-sm text-zup-mid">{order.phone}</p>
-                <p className="mt-1 text-ui-sm leading-relaxed text-zup-gray">{order.address}</p>
+                <p className="mt-1 text-ui-sm leading-relaxed text-zup-gray">
+                  {order.address}
+                </p>
               </div>
               <div>
                 <p className="text-ui-micro font-bold uppercase tracking-[0.16em] text-zup-gray">
@@ -425,14 +516,18 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
                       )
                     }
                   >
-                    Change to {order.insideDhaka ? "Outside Dhaka" : "Inside Dhaka"}
+                    Change to{" "}
+                    {order.insideDhaka ? "Outside Dhaka" : "Inside Dhaka"}
                   </BtnGhost>
                 ) : null}
               </div>
             </div>
 
             <div className="mt-5 -mx-2">
-              <Table head={["Item", "SKU", "Qty", "Unit price", "Amount"]} minWidth={560}>
+              <Table
+                head={["Item", "SKU", "Qty", "Unit price", "Amount"]}
+                minWidth={560}
+              >
                 {order.items.map((item) => (
                   <tr key={item.productId} className="last:[&>td]:border-0">
                     <Td className="font-semibold">{item.name}</Td>
@@ -466,7 +561,9 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
               </div>
             </div>
 
-            {canAdjust ? <ChargeOverride order={order} busy={busy} run={run} /> : null}
+            {canAdjust ? (
+              <ChargeOverride order={order} busy={busy} run={run} />
+            ) : null}
           </Card>
 
           <OrderSteps
@@ -482,7 +579,9 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
             contact={state.contact}
             permission={canInvoice}
             busy={busy}
-            onCreate={() => run("Invoice created", () => createInvoice(order.id))}
+            onCreate={() =>
+              run("Invoice created", () => createInvoice(order.id))
+            }
             onStatus={(status) =>
               run(`Invoice ${status.toLowerCase()}`, () =>
                 patchInvoice(order.invoice!.id, { status }),
@@ -495,9 +594,13 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
             permission={canWarranty}
             busy={busy}
             onGenerate={() =>
-              run("Warranty records generated", () => generateWarranties(order.id))
+              run("Warranty records generated", () =>
+                generateWarranties(order.id),
+              )
             }
-            onPatch={(id, patch) => run("Warranty updated", () => patchWarranty(id, patch))}
+            onPatch={(id, patch) =>
+              run("Warranty updated", () => patchWarranty(id, patch))
+            }
           />
         </div>
 
@@ -508,7 +611,9 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
               Prepared by
             </p>
             <p className="mt-2 text-ui-base font-bold">
-              {order.preparedBy ?? <span className="text-zup-faint">Unassigned</span>}
+              {order.preparedBy ?? (
+                <span className="text-zup-faint">Unassigned</span>
+              )}
             </p>
             {readOnly ? null : (
               <div className="mt-3 flex flex-col gap-2">
@@ -551,7 +656,9 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
               Timeline
             </p>
             {order.events.length === 0 ? (
-              <p className="mt-3 text-ui-sm text-zup-soft">No activity recorded yet.</p>
+              <p className="mt-3 text-ui-sm text-zup-soft">
+                No activity recorded yet.
+              </p>
             ) : (
               <ol className="mt-3 flex flex-col gap-3.5">
                 {order.events.map((e) => (
@@ -562,7 +669,6 @@ function OrderDetailView({ orderId, onBack }: { orderId: string; onBack: () => v
           </Card>
         </div>
       </div>
-
     </div>
   );
 }
@@ -594,9 +700,16 @@ function ChargeOverride({
   const [reason, setReason] = useState("");
 
   const nextDelivery = delivery === "" ? order.deliveryFee : Number(delivery);
-  const nextInstall = installation === "" ? order.installationFee : Number(installation);
-  const nextTotal = order.total - order.deliveryFee - order.installationFee + nextDelivery + nextInstall;
-  const ready = reason.trim().length >= 3 && (delivery !== "" || installation !== "");
+  const nextInstall =
+    installation === "" ? order.installationFee : Number(installation);
+  const nextTotal =
+    order.total -
+    order.deliveryFee -
+    order.installationFee +
+    nextDelivery +
+    nextInstall;
+  const ready =
+    reason.trim().length >= 3 && (delivery !== "" || installation !== "");
 
   if (!open) {
     return (
@@ -662,7 +775,9 @@ function ChargeOverride({
             run("Charges adjusted", async () => {
               await adjustOrderCharges(order.id, {
                 ...(delivery !== "" ? { deliveryFee: Number(delivery) } : {}),
-                ...(installation !== "" ? { installationFee: Number(installation) } : {}),
+                ...(installation !== ""
+                  ? { installationFee: Number(installation) }
+                  : {}),
                 reason: reason.trim(),
               });
               setOpen(false);
@@ -702,7 +817,9 @@ function TimelineEntry({ event }: { event: OrderEvent }) {
         )}
       />
       <div className="min-w-0">
-        <p className="text-ui-sm font-semibold leading-snug text-zup-body">{event.detail}</p>
+        <p className="text-ui-sm font-semibold leading-snug text-zup-body">
+          {event.detail}
+        </p>
         <p className="text-ui-micro text-zup-soft">
           {shortDateTime(event.at)} · {event.byName}
         </p>
@@ -739,8 +856,12 @@ function InvoiceCard({
         <p className="text-ui-base font-bold">Invoice</p>
         {invoice ? (
           <>
-            <span className="text-ui-sm font-semibold text-zup-mid">{invoice.id}</span>
-            <Pill tone={invoiceStatusTone(invoice.status)}>{invoice.status}</Pill>
+            <span className="text-ui-sm font-semibold text-zup-mid">
+              {invoice.id}
+            </span>
+            <Pill tone={invoiceStatusTone(invoice.status)}>
+              {invoice.status}
+            </Pill>
           </>
         ) : null}
         <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -830,7 +951,8 @@ function WarrantyCard({
       <div className="flex flex-wrap items-center gap-2.5">
         <p className="text-ui-base font-bold">Warranty</p>
         <span className="text-ui-xs text-zup-soft">
-          {order.warranties.length} record{order.warranties.length === 1 ? "" : "s"}
+          {order.warranties.length} record
+          {order.warranties.length === 1 ? "" : "s"}
         </span>
         {editable && delivered ? (
           <div className="ml-auto">
@@ -860,7 +982,8 @@ function WarrantyCard({
                 </Pill>
               </div>
               <p className="mt-1 text-ui-xs text-zup-gray">
-                {w.months} months · {shortDate(w.startsAt)} → {shortDate(w.endsAt)}
+                {w.months} months · {shortDate(w.startsAt)} →{" "}
+                {shortDate(w.endsAt)}
               </p>
               {editable ? (
                 <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -880,7 +1003,11 @@ function WarrantyCard({
                     value={w.status}
                     disabled={busy}
                     aria-label={`Status of ${w.id}`}
-                    onChange={(e) => onPatch(w.id, { status: e.target.value as WarrantyStatus })}
+                    onChange={(e) =>
+                      onPatch(w.id, {
+                        status: e.target.value as WarrantyStatus,
+                      })
+                    }
                     className={selectCls}
                   >
                     {WARRANTY_STATUSES.map((s) => (
@@ -889,10 +1016,14 @@ function WarrantyCard({
                   </select>
                 </div>
               ) : w.serialNo ? (
-                <p className="mt-1 text-ui-xs text-zup-mid">Serial: {w.serialNo}</p>
+                <p className="mt-1 text-ui-xs text-zup-mid">
+                  Serial: {w.serialNo}
+                </p>
               ) : null}
               {w.claimNote ? (
-                <p className="mt-1.5 text-ui-xs leading-relaxed text-zup-gray">{w.claimNote}</p>
+                <p className="mt-1.5 text-ui-xs leading-relaxed text-zup-gray">
+                  {w.claimNote}
+                </p>
               ) : null}
             </li>
           ))}

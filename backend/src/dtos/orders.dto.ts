@@ -1,4 +1,5 @@
 import { t } from "elysia";
+import { pageQueryFields } from "../lib/paging";
 import { cartItemsDto, orderStatusDto } from "./common";
 
 /**
@@ -40,6 +41,7 @@ export const listOrdersQueryDto = t.Object({
   status: t.Optional(orderStatusDto),
   /** Staff id, or the literal "none" to list orders nobody has claimed. */
   preparedById: t.Optional(t.String({ maxLength: 40 })),
+  ...pageQueryFields,
 });
 
 /**

@@ -1,4 +1,5 @@
 import { Elysia } from "elysia";
+import { pageOf } from "../../lib/paging";
 import {
   listCustomersQueryDto,
   listIndustrialLeadsQueryDto,
@@ -8,7 +9,6 @@ import {
   updateLeadStatusDto,
 } from "../../dtos/leads.dto";
 import { prisma } from "../../lib/db";
-import { LIST_CAP } from "../../lib/rules";
 import { notFound } from "../../lib/http";
 import { assertCan } from "../../lib/rbac";
 import { toCustomer, toIndustrialLead, toLead, toMessage } from "../../lib/serialize";
@@ -24,9 +24,9 @@ export const adminLeadsCustomers = new Elysia({ name: "routes/admin/leads-custom
     async ({ query, staffCtx }) => {
       assertCan(staffCtx, "leads", "view");
       const leads = await prisma.serviceLead.findMany({
-        take: LIST_CAP,
+        ...pageOf(query),
         where: query.status ? { status: query.status } : undefined,
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
         include: { service: true },
       });
       return leads.map(toLead);
@@ -70,12 +70,12 @@ export const adminLeadsCustomers = new Elysia({ name: "routes/admin/leads-custom
     async ({ query, staffCtx }) => {
       assertCan(staffCtx, "leads", "view");
       const leads = await prisma.industrialLead.findMany({
-        take: LIST_CAP,
+        ...pageOf(query),
         where: {
           ...(query.status ? { status: query.status } : {}),
           ...(query.sector ? { sector: query.sector } : {}),
         },
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
       });
       return leads.map(toIndustrialLead);
     },
@@ -113,7 +113,7 @@ export const adminLeadsCustomers = new Elysia({ name: "routes/admin/leads-custom
       assertCan(staffCtx, "customers", "view");
       const q = query.q?.trim();
       const customers = await prisma.customer.findMany({
-        take: LIST_CAP,
+        ...pageOf(query),
         where: q
           ? {
               OR: [
@@ -123,7 +123,7 @@ export const adminLeadsCustomers = new Elysia({ name: "routes/admin/leads-custom
             }
           : undefined,
         include: { _count: { select: { orders: true } } },
-        orderBy: { joinedAt: "desc" },
+        orderBy: [{ joinedAt: "desc" }, { id: "asc" }],
       });
       return customers.map(toCustomer);
     },

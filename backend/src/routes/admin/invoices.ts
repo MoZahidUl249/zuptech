@@ -1,17 +1,19 @@
 import { Elysia } from "elysia";
+import { pageOf } from "../../lib/paging";
 import {
   createInvoiceDto,
   listInvoicesQueryDto,
   updateInvoiceDto,
 } from "../../dtos/invoices.dto";
 import { prisma } from "../../lib/db";
-import { LIST_CAP } from "../../lib/rules";
+import { parseInvoiceStatus, parseOrderStatus } from "../../lib/rules";
 import { conflict, notFound } from "../../lib/http";
 import { logOrderEvent } from "../../lib/order-events";
 import { nextId } from "../../lib/ids";
 import { assertCan } from "../../lib/rbac";
 import { toInvoice } from "../../lib/serialize";
 import { staffGuard } from "./guard";
+import { invoiceStamps, planInvoiceStatus } from "../../lib/billing";
 
 /** Relations `toInvoice` needs — the document is rendered from the order. */
 const invoiceInclude = {
@@ -37,7 +39,7 @@ export const adminInvoices = new Elysia({
 
       const q = query.q?.trim();
       const invoices = await prisma.invoice.findMany({
-        take: LIST_CAP,
+        ...pageOf(query),
         where: {
           ...(query.status ? { status: query.status } : {}),
           ...(q
@@ -67,7 +69,7 @@ export const adminInvoices = new Elysia({
          * In production the two orderings are identical, so this costs nothing
          * and removes the assumption.
          */
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
       });
       return invoices.map(toInvoice);
     },
@@ -93,9 +95,12 @@ export const adminInvoices = new Elysia({
 
       const order = await prisma.order.findUnique({
         where: { id: body.orderId },
-        select: { id: true, invoice: { select: { id: true } } },
+        select: { id: true, status: true, invoice: { select: { id: true } } },
       });
       if (!order) throw notFound("Order");
+      if (order.status === "Cancelled") {
+        throw conflict(`Order ${order.id} is cancelled — it can't get a new bill`);
+      }
       if (order.invoice) {
         throw conflict(`Order ${order.id} already has invoice ${order.invoice.id}`);
       }
@@ -132,22 +137,32 @@ export const adminInvoices = new Elysia({
     async ({ params, body, staffCtx }) => {
       assertCan(staffCtx, "invoices", "manage");
 
-      const existing = await prisma.invoice.findUnique({ where: { id: params.id } });
+      const existing = await prisma.invoice.findUnique({
+        where: { id: params.id },
+        include: { order: { select: { status: true } } },
+      });
       if (!existing) throw notFound("Invoice");
 
       const now = new Date();
-      const statusChanged = body.status !== undefined && body.status !== existing.status;
+      // Draft → Issued → Paid, Void any time and final (lib/billing.ts).
+      const plan =
+        body.status === undefined
+          ? null
+          : planInvoiceStatus(
+              parseInvoiceStatus(existing.status),
+              body.status,
+              parseOrderStatus(existing.order.status),
+            );
+      if (plan && !plan.ok) throw conflict(plan.reason);
+      const statusChanged = plan?.ok === true && plan.changed;
 
       const updated = await prisma.$transaction(async (tx) => {
         const saved = await tx.invoice.update({
           where: { id: existing.id },
           data: {
-            ...(body.status !== undefined ? { status: body.status } : {}),
+            ...(statusChanged ? { status: body.status } : {}),
             ...(body.notes !== undefined ? { notes: body.notes } : {}),
-            ...(body.status === "Issued" && !existing.issuedAt
-              ? { issuedAt: now, issuedById: staffCtx.staff.id }
-              : {}),
-            ...(body.status === "Paid" && !existing.paidAt ? { paidAt: now } : {}),
+            ...(plan?.ok && plan.changed ? invoiceStamps(plan, existing, now, staffCtx.staff.id) : {}),
           },
           include: invoiceInclude,
         });
