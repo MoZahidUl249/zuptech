@@ -4,6 +4,7 @@ import { ContactOffice } from "@/components/contact-office";
 import { TeamStrip } from "@/components/team-strip";
 import { getSiteConfig, getTeam } from "@/lib/api";
 import { resolveCopy } from "@/lib/site-copy";
+import type { SiteContact } from "@/lib/admin";
 
 /**
  * Rebuild this page from the admin's content at most once a minute.
@@ -22,17 +23,29 @@ import { resolveCopy } from "@/lib/site-copy";
  */
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Contact — Call, WhatsApp or Visit Us in Dhaka",
-  description: `Talk to ZUP TECH: call ${site.phoneDisplay} (${site.hours}), message us on WhatsApp for the fastest reply, or visit our office in Banani, Dhaka. We respond to most enquiries within minutes.`,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact ZUP TECH",
-    description:
-      "Call, WhatsApp or send a message — power solutions & services across Bangladesh.",
-    url: `${site.url}/contact`,
-  },
-};
+/*
+ * Built from the admin's contact settings, not lib/site.ts: the phone and
+ * hours there are placeholders, and this description is what Google shows
+ * under the page. Without a phone set, it just leaves the number out.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const contact = (await getSiteConfig())?.contact;
+  const call = contact?.phoneDisplay
+    ? `call ${contact.phoneDisplay}${contact.hours ? ` (${contact.hours})` : ""}, `
+    : "";
+  const where = contact?.city ? ` in ${contact.city}` : "";
+  return {
+    title: "Contact — Call, WhatsApp or Visit Us",
+    description: `Talk to ZUP TECH: ${call}message us on WhatsApp for the fastest reply, or visit our office${where}. We respond to most enquiries within minutes.`,
+    alternates: { canonical: "/contact" },
+    openGraph: {
+      title: "Contact ZUP TECH",
+      description:
+        "Call, WhatsApp or send a message — power solutions & services across Bangladesh.",
+      url: `${site.url}/contact`,
+    },
+  };
+}
 
 const contactJsonLd = {
   "@context": "https://schema.org",
@@ -42,9 +55,47 @@ const contactJsonLd = {
   about: { "@id": `${site.url}/#organization` },
 };
 
+/** The business's real contact details for search engines, from the admin.
+ *  Same @id as the Organization in app/layout.tsx, so they merge. Fields the
+ *  admin hasn't filled in are left out rather than invented. */
+function organizationContactJsonLd(c: SiteContact | undefined) {
+  if (!c) return null;
+  const address = c.street || c.city
+    ? {
+        address: {
+          "@type": "PostalAddress",
+          ...(c.street ? { streetAddress: c.street } : {}),
+          ...(c.city ? { addressLocality: c.city } : {}),
+          ...(c.postalCode ? { postalCode: c.postalCode } : {}),
+          addressCountry: "BD",
+        },
+      }
+    : {};
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${site.url}/#organization`,
+    ...(c.email ? { email: c.email } : {}),
+    ...(c.phone ? { telephone: c.phone } : {}),
+    ...address,
+    ...(c.phone
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            telephone: c.phone,
+            contactType: "customer service",
+            areaServed: "BD",
+            availableLanguage: ["en", "bn"],
+          },
+        }
+      : {}),
+  };
+}
+
 export default async function ContactPage() {
   const [config, team] = await Promise.all([getSiteConfig(), getTeam()]);
   const copy = resolveCopy(config?.copy);
+  const orgContact = organizationContactJsonLd(config?.contact);
 
   return (
     <main>
@@ -52,6 +103,12 @@ export default async function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(contactJsonLd) }}
       />
+      {orgContact ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(orgContact) }}
+        />
+      ) : null}
 
       {/*
         The message form, the Sales desk / WhatsApp / Email cards and the

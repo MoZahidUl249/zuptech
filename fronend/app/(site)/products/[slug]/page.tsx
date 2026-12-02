@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { getProductBySlug, getProductsByIds } from "@/lib/api";
-import { isUnavailable, type Product } from "@/lib/products";
+import { isUnavailable, productSection, type Product } from "@/lib/products";
 import { formatBDT, site , jsonLd } from "@/lib/site";
 import { ProductActions } from "@/components/product-actions";
 import { TrackViewItem } from "@/components/track-view-item";
@@ -84,7 +84,11 @@ export default async function ProductPage({
     name: product.name,
     description: product.description,
     sku: product.id,
-    category: product.cat === "Home" ? "Home power products" : "Industrial power equipment",
+    // The product's real category from the admin. This used to be a
+    // hardcoded two-way guess — anything not in a sector named exactly "Home"
+    // was "Industrial power equipment", so every product in a sector with
+    // any other name (e.g. "eleactrical") was mislabelled to search engines.
+    category: product.category ?? productSection(product) ?? undefined,
     brand: { "@type": "Brand", name: site.name },
     aggregateRating: {
       "@type": "AggregateRating",

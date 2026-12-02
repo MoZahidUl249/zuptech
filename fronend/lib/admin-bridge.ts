@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { GTM_ID_RE, type HeroPage, type HeroSlide, type SiteContact, type SiteCopy } from "@/lib/admin";
-import { featuredProducts, type Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
 import { getProductsByIds, getSiteConfig, type PaymentOption, type SiteConfig } from "@/lib/api";
 import { site } from "@/lib/site";
 import { DEFAULTS_BY_PAGE, resolveSlides } from "@/lib/hero-slides";
@@ -10,10 +10,15 @@ import { DEFAULT_COPY, resolveCopy } from "@/lib/site-copy";
 
 /*
  * Read-only bridge from the backend's public site config to the storefront.
- * Server render (and the moment before the first fetch resolves) falls back
- * to the static defaults, so SEO output is unchanged; the browser swaps in
- * the backend values once GET /api/site-config and GET /api/products
- * resolve, and refreshes on window focus.
+ *
+ * The server render is SEEDED with the real config (see seedSiteData and
+ * <SiteDataSeed> in app/(site)/layout.tsx), so the HTML already carries the
+ * admin's phone, address, copy and featured products. It used to render the
+ * static defaults and swap after hydration — so every page's HTML, which is
+ * what search engines index and what a slow phone shows first, carried the
+ * placeholder "+880 17 0000 0000", "House 00, Road 00" and invented seed
+ * products. The browser still refreshes from the API, and on window focus.
+ * The static defaults remain only for when the backend can't be reached.
  */
 
 let config: SiteConfig | null = null;
@@ -22,6 +27,19 @@ let started = false;
 let fetching = false;
 
 const listeners = new Set<() => void>();
+
+/**
+ * Hand the store the config the server already fetched, before anything that
+ * reads it renders. On the server it always takes the seed (this module is
+ * shared across requests, and the seed is the current request's — the config
+ * is public and the same for everyone). In the browser it only fills an empty
+ * store, so it never overwrites something fresher from a client refresh.
+ */
+export function seedSiteData(seed: { config: SiteConfig | null; featured: Product[] | null }) {
+  const onServer = typeof window === "undefined";
+  if (seed.config && (onServer || !config)) config = seed.config;
+  if (seed.featured && (onServer || !featured)) featured = seed.featured;
+}
 
 /*
  * Two requests, in order — the config names the featured ids, then those ids
@@ -72,8 +90,18 @@ function subscribe(callback: () => void) {
 let featuredCache: Product[] | null = null;
 let featuredCacheKey = "";
 
+/** Stable empty list — useSyncExternalStore compares snapshots by identity. */
+const NO_PRODUCTS: Product[] = [];
+
+/*
+ * Never the bundled seed products. They are invented (names and prices), and
+ * this used to fall back to them before the config loaded and whenever no
+ * featured product resolved — so the live home page HTML listed "1000VA IPS +
+ * Battery Combo ৳42,500". Nothing to show is an empty row, which the section
+ * hides.
+ */
 function getFeaturedSnapshot(): Product[] {
-  if (!config || !featured) return featuredProducts;
+  if (!config || !featured) return NO_PRODUCTS;
   const key = config.featuredIds.join(",") + "|" + featured.length;
   if (featuredCache && featuredCacheKey === key) return featuredCache;
   featuredCacheKey = key;
@@ -82,12 +110,11 @@ function getFeaturedSnapshot(): Product[] {
   featuredCache = config.featuredIds
     .map((id) => featured!.find((p) => p.id === id))
     .filter((p): p is Product => Boolean(p));
-  if (featuredCache.length === 0) featuredCache = featuredProducts;
   return featuredCache;
 }
 
 export function useFeaturedProducts(): Product[] {
-  return useSyncExternalStore(subscribe, getFeaturedSnapshot, () => featuredProducts);
+  return useSyncExternalStore(subscribe, getFeaturedSnapshot, getFeaturedSnapshot);
 }
 
 /* ===== Hero slides ===== */
@@ -148,7 +175,7 @@ function getPaySnapshot(): PaymentOption[] {
 }
 
 export function usePaymentOptions(): PaymentOption[] {
-  return useSyncExternalStore(subscribe, getPaySnapshot, () => DEFAULT_PAY_OPTIONS);
+  return useSyncExternalStore(subscribe, getPaySnapshot, getPaySnapshot);
 }
 
 /* ===== Delivery districts (from admin shipping charges) ===== */
@@ -183,7 +210,7 @@ function getContactSnapshot(): SiteContact {
 }
 
 export function useSiteContact(): SiteContact {
-  return useSyncExternalStore(subscribe, getContactSnapshot, () => DEFAULT_CONTACT);
+  return useSyncExternalStore(subscribe, getContactSnapshot, getContactSnapshot);
 }
 
 export function waLink(whatsappDigits: string): string {
@@ -214,7 +241,7 @@ function getCopySnapshot(): SiteCopy {
  *  directly and pass the result through resolveCopy() — that keeps the copy in
  *  the SSR HTML, so it's SEO-visible with no post-hydration swap. */
 export function useSiteCopy(): SiteCopy {
-  return useSyncExternalStore(subscribe, getCopySnapshot, () => DEFAULT_COPY);
+  return useSyncExternalStore(subscribe, getCopySnapshot, getCopySnapshot);
 }
 
 /* ===== Google Tag Manager ===== */

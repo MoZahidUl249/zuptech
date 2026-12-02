@@ -39,6 +39,22 @@ async function assertKnownProducts(ids: string[], verb: string): Promise<void> {
   }
 }
 
+/**
+ * The position after the last product in a category — where a product goes
+ * when it is created there or moved into it.
+ *
+ * At the END, never the top: the admin's arranged order must not change on
+ * its own. A new product used to arrive with sort 0, which sorted before #1
+ * and silently pushed it to the top of a category someone had arranged.
+ */
+export async function nextSortIn(
+  db: Pick<typeof prisma, "product">,
+  categoryId: string,
+): Promise<number> {
+  const last = await db.product.aggregate({ where: { categoryId }, _max: { sort: true } });
+  return (last._max.sort ?? 0) + 1;
+}
+
 async function featuredIds(): Promise<string[]> {
   const config = await prisma.siteConfig.findUniqueOrThrow({ where: { id: 1 } });
   return config.featuredIds;
@@ -91,6 +107,7 @@ export const adminProducts = new Elysia({ name: "routes/admin/products", detail:
       const product = await prisma.product.create({
         data: {
           ...fields,
+          sort: await nextSortIn(prisma, fields.categoryId),
           // The percentage is the input; the taka is stored. See salePriceFrom.
           salePrice: salePriceFrom(fields.price, fields.salePct),
           id,
@@ -148,6 +165,14 @@ export const adminProducts = new Elysia({ name: "routes/admin/products", detail:
          * until someone genuinely edits the price or the percentage, and then
          * the two are recomputed together and agree.
          */
+        // Moved to another category: join it at the end, for the same reason
+        // a new product does. Its old position meant nothing there.
+        const movingCategory =
+          fields.categoryId !== undefined && fields.categoryId !== existing.categoryId;
+        const sortPatch = movingCategory
+          ? { sort: await nextSortIn(tx, fields.categoryId!) }
+          : {};
+
         const nextPrice = fields.price ?? existing.price;
         const nextPct = fields.salePct ?? existing.salePct;
         const priceChanging =
@@ -158,6 +183,7 @@ export const adminProducts = new Elysia({ name: "routes/admin/products", detail:
           data: {
             ...fields,
             ...(priceChanging ? { salePrice: salePriceFrom(nextPrice, nextPct) } : {}),
+            ...sortPatch,
             ...(quantityOffers ? { quantityOffers: { create: quantityOffers } } : {}),
             ...(freeDeliveryOffers ? { freeDeliveryOffers: { create: freeDeliveryOffers } } : {}),
           },

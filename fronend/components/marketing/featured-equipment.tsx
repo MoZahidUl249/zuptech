@@ -61,6 +61,10 @@ export function FeaturedEquipment({
     return () => clearInterval(t);
   }, [reduceMotion, paused, products.length, scroll]);
 
+  // No featured products resolved (none set in admin, or the API is down):
+  // no section, rather than a heading over an empty row.
+  if (products.length === 0) return null;
+
   return (
     // The visible heading is gone, so the region names itself. Without this
     // the section would be an unlabelled landmark — the arrows are the only

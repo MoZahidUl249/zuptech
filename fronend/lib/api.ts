@@ -1,6 +1,6 @@
 import type { ProductSort } from "@/lib/product-sort";
 import {
-  products as fallbackCatalog,
+  products as seedCatalog,
   productSection,
   productTags,
   type Product,
@@ -23,6 +23,19 @@ import { ApiRequestError, logApiFailure } from "@/lib/api-error";
  *  errors, its stable `code` (e.g. "INVALID_EMAIL_OR_PASSWORD") so callers can
  *  branch without string-matching the message. Also carries the method, path
  *  and the server's validation detail — see lib/api-error.ts. */
+
+/**
+ * What to show when the backend can't be reached.
+ *
+ * In development: the bundled seed catalog, so the storefront can be worked on
+ * without a backend. In production: nothing. The seed holds invented products
+ * with invented prices ("1000VA IPS + Battery Combo ৳42,500"), and serving it
+ * on a backend hiccup put fake products in front of real customers — who
+ * could add them to a cart. An empty shelf during an outage is the honest
+ * failure; a page that can't render without the backend errors instead.
+ */
+const fallbackCatalog = process.env.NODE_ENV === "production" ? [] : seedCatalog;
+
 export class ApiError extends ApiRequestError {
   constructor(init: { status: number; method: string; path: string; body: unknown }) {
     super(init);
@@ -307,6 +320,10 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     }
     return data as Product;
   } catch (err) {
+    // Production: fail (500, retried) rather than answer `null`, which the
+    // page turns into a 404 — telling customers and search engines that a
+    // real product doesn't exist because the API blinked.
+    if (process.env.NODE_ENV === "production") throw err;
     console.error("[api] product unavailable, using fallback catalog:", err);
     return fallbackCatalog.find((p) => p.slug === slug) ?? null;
   }
