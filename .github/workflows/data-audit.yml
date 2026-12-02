@@ -101,5 +101,19 @@ jobs:
             FROM "Order" o JOIN "Customer" c ON c.id = o."customerId"
             WHERE regexp_replace(o.phone, '\D', '', 'g') <> regexp_replace(c.phone, '\D', '', 'g')
             ORDER BY o.number DESC LIMIT 40;
+            \echo '== O. products by warranty months (0 = no warranty is ever created)'
+            SELECT "warrantyMonths", count(*) FROM "Product" GROUP BY 1 ORDER BY 1;
+            \echo '== P. every order with its lines, bill and warranties'
+            SELECT o.id, o.status, o.total, o."createdAt"::date AS placed, o."updatedAt"::date AS updated,
+                   oi."productId", oi.qty, oi."unitPrice", p."warrantyMonths" AS w_months,
+                   i.id AS bill, i.status AS bill_status,
+                   (SELECT count(*) FROM "Warranty" w WHERE w."orderId" = o.id) AS warranties
+            FROM "Order" o JOIN "OrderItem" oi ON oi."orderId" = o.id
+            JOIN "Product" p ON p.id = oi."productId"
+            LEFT JOIN "Invoice" i ON i."orderId" = o.id
+            ORDER BY o.number DESC LIMIT 60;
+            \echo '== Q. order history (status changes, bills, warranties)'
+            SELECT e."orderId", e.kind, e.detail, e.by, e.at::timestamp(0) FROM "OrderEvent" e
+            JOIN "Order" o ON o.id = e."orderId" ORDER BY o.number DESC, e.at LIMIT 80;
             ROLLBACK;
             SQL
