@@ -112,6 +112,29 @@ with sync_playwright() as p:
     else:
         for path in ADMIN:
             check(page, path, "admin")
+        # Pagination: the seeded catalog is more than one page of 25.
+        try:
+            page.goto(BASE + "/admin/products", wait_until="networkidle")
+            nav = page.get_by_role("navigation", name="products pages")
+            first = page.locator("table tbody tr").first.inner_text()
+            if "1–25 of" not in nav.inner_text():
+                failures.append("[admin] products pager missing or wrong: " + nav.inner_text()[:80])
+            nav.get_by_role("button", name="Page 2").click()
+            page.wait_for_timeout(300)
+            if "26–" not in nav.inner_text() or page.locator("table tbody tr").first.inner_text() == first:
+                failures.append("[admin] products page 2 did not show the next rows")
+            print("ok   [admin] products pagination")
+            # Orders: more than 500 in the E2E data — all of them must load.
+            page.goto(BASE + "/admin/orders", wait_until="networkidle")
+            onav = page.get_by_role("navigation", name="orders pages").inner_text()
+            m = re.search(r"of (\d+) orders", onav)
+            if not m or int(m.group(1)) <= 500:
+                failures.append(f"[admin] orders list stops at 500 or pager missing: {onav[:80]!r}")
+            else:
+                print(f"ok   [admin] orders list loads all {m.group(1)} orders, paged")
+        except Exception as e:  # noqa: BLE001
+            failures.append(f"[admin] products pagination failed: {str(e)[:200]}")
+            page.screenshot(path=os.path.join(OUT, "admin_pager.png"), full_page=True)
     ctx.close()
     b.close()
 

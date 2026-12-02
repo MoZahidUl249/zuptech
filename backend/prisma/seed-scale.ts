@@ -29,12 +29,17 @@
 import { prisma } from "../src/lib/db";
 import { warrantyEndsAt } from "../src/lib/rules";
 
-const PRODUCTS = 5_000;
-const ORDERS = 20_000;
-const CUSTOMERS = 2_000;
-const LEADS = 3_000;
-const INVOICES = 500;
-const WARRANTIES = 800;
+/** SEED_SCALE=0.03 → 3% of each count (min 1): the E2E workflow uses that to
+ *  get past one admin page and past the old 500-row cap without a 20,000-order
+ *  browser load. Default 1 = the full load-test dataset. */
+const SCALE = Math.max(0, Number(process.env.SEED_SCALE ?? "1")) || 1;
+const scaled = (n: number) => Math.max(1, Math.round(n * SCALE));
+const PRODUCTS = scaled(5_000);
+const ORDERS = scaled(20_000);
+const CUSTOMERS = scaled(2_000);
+const LEADS = scaled(3_000);
+const INVOICES = scaled(500);
+const WARRANTIES = scaled(800);
 
 /** Postgres parameter limits make one huge createMany worse than several. */
 const BATCH = 1_000;

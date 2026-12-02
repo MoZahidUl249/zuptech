@@ -119,6 +119,15 @@ describe("order → courier → delivery → bill → warranty → reports", () 
     expect(d.invoice).toBeNull();
   });
 
+  test("admin lists go past 500 rows (no silent cap)", async () => {
+    const all = (await call("GET", "/admin/api/orders?limit=500&offset=0")).body as any[];
+    const next = (await call("GET", "/admin/api/orders?limit=500&offset=500")).body as any[];
+    expect(all.length).toBe(500);
+    expect(next.length).toBeGreaterThan(0);
+    const ids = new Set([...all, ...next].map((x) => x.id));
+    expect(ids.size).toBe(all.length + next.length); // pages never overlap
+  });
+
   test("it appears in the admin list and in a paged list", async () => {
     const list = (await call("GET", "/admin/api/orders")).body as any[];
     expect(list.some((x) => x.id === o.orderId)).toBe(true);

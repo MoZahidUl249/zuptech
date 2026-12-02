@@ -19,9 +19,9 @@ import { ProductEditor } from "./product-editor";
 import { ProductRow } from "./product-row";
 import { emptyDraftProduct } from "./empty-product";
 import { ProductOrderPanel, inStoreOrder } from "./category-order";
+import { Paged } from "../pager";
 
 /* ===== Products (catalog CRUD) ===== */
-
 
 const NO_CATEGORY_FILTER = "All categories";
 
@@ -99,7 +99,13 @@ export function ProductsSection() {
     const matchStockMin = stockMin === "" || p.stock >= Number(stockMin);
     const matchStockMax = stockMax === "" || p.stock <= Number(stockMax);
     return (
-      matchQ && matchF && matchCat && matchPriceMin && matchPriceMax && matchStockMin && matchStockMax
+      matchQ &&
+      matchF &&
+      matchCat &&
+      matchPriceMin &&
+      matchPriceMax &&
+      matchStockMin &&
+      matchStockMax
     );
   });
 
@@ -109,7 +115,9 @@ export function ProductsSection() {
 
   const setProduct = (id: string, patch: Partial<AdminProduct>) =>
     update({
-      products: state.products.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+      products: state.products.map((p) =>
+        p.id === id ? { ...p, ...patch } : p,
+      ),
     });
 
   const toggleFeatured = (p: AdminProduct) => {
@@ -147,7 +155,9 @@ export function ProductsSection() {
     // Checked here as well as by the DTO so a missing code reads as a sentence
     // in the form rather than as a 422 listing what was received.
     if (draft.sku.trim().length < 2) {
-      setDraftError("Enter the product code (SKU) — it comes off the supplier's paperwork, not from us");
+      setDraftError(
+        "Enter the product code (SKU) — it comes off the supplier's paperwork, not from us",
+      );
       return;
     }
     setDraftError(null);
@@ -183,7 +193,8 @@ export function ProductsSection() {
       try {
         finished = await uploadProductPhoto(created.id, file);
       } catch (err) {
-        photoFailure = err instanceof Error ? err.message : "a photo failed to upload";
+        photoFailure =
+          err instanceof Error ? err.message : "a photo failed to upload";
         break;
       }
     }
@@ -227,7 +238,8 @@ export function ProductsSection() {
               setDraft(emptyDraftProduct());
             }}
           >
-            <Plus className="h-4 w-4" strokeWidth={2.6} aria-hidden /> {adding ? "Close" : "Add product"}
+            <Plus className="h-4 w-4" strokeWidth={2.6} aria-hidden />{" "}
+            {adding ? "Close" : "Add product"}
           </BtnPrimary>
         </div>
       ) : null}
@@ -252,7 +264,9 @@ export function ProductsSection() {
             submitLabel="Add product"
             pendingPhotos={pendingPhotos}
             onPickPhoto={(file) => setPendingPhotos((prev) => [...prev, file])}
-            onDropPendingPhoto={(i) => setPendingPhotos((prev) => prev.filter((_, j) => j !== i))}
+            onDropPendingPhoto={(i) =>
+              setPendingPhotos((prev) => prev.filter((_, j) => j !== i))
+            }
             busy={creating}
           />
         </Card>
@@ -344,46 +358,75 @@ export function ProductsSection() {
       {oneCategory && ordering && !readOnly ? (
         <ProductOrderPanel
           key={oneCategory.id}
-          scope={{ kind: "category", id: oneCategory.id, name: oneCategory.name }}
+          scope={{
+            kind: "category",
+            id: oneCategory.id,
+            name: oneCategory.name,
+          }}
           onClose={() => setOrdering(false)}
         />
       ) : null}
 
       <Card className="px-2 py-2">
-        <Table
-          head={["Product", "Category", "Price", "Offers", "Stock", "Featured", "Visibility", ""]}
-          minWidth={1000}
+        <Paged
+          rows={rows}
+          resetKey={JSON.stringify([
+            q,
+            filter,
+            categoryFilter,
+            priceMin,
+            priceMax,
+            stockMin,
+            stockMax,
+          ])}
+          label="products"
         >
-          {rows.map((p) => (
-            <ProductRow
-              key={p.id}
-              product={p}
-              featured={state.featuredIds.includes(p.id)}
-              readOnly={readOnly}
-              editing={editingId === p.id}
-              onToggleFeatured={() => toggleFeatured(p)}
-              onEdit={() => setEditingId(editingId === p.id ? null : p.id)}
-              onDone={() => {
-                setEditingId(null);
-                toast(`${p.name} saved`);
-              }}
-              onDelete={() => removeProduct(p)}
-              onChange={(patch) => setProduct(p.id, patch)}
-            />
-          ))}
-          {rows.length === 0 ? (
-            <tr>
-              <Td colSpan={8} className="py-10 text-center text-zup-soft">
-                No products match your search.
-              </Td>
-            </tr>
-          ) : null}
-        </Table>
+          {(pageRows) => (
+            <Table
+              head={[
+                "Product",
+                "Category",
+                "Price",
+                "Offers",
+                "Stock",
+                "Featured",
+                "Visibility",
+                "",
+              ]}
+              minWidth={1000}
+            >
+              {pageRows.map((p) => (
+                <ProductRow
+                  key={p.id}
+                  product={p}
+                  featured={state.featuredIds.includes(p.id)}
+                  readOnly={readOnly}
+                  editing={editingId === p.id}
+                  onToggleFeatured={() => toggleFeatured(p)}
+                  onEdit={() => setEditingId(editingId === p.id ? null : p.id)}
+                  onDone={() => {
+                    setEditingId(null);
+                    toast(`${p.name} saved`);
+                  }}
+                  onDelete={() => removeProduct(p)}
+                  onChange={(patch) => setProduct(p.id, patch)}
+                />
+              ))}
+              {rows.length === 0 ? (
+                <tr>
+                  <Td colSpan={8} className="py-10 text-center text-zup-soft">
+                    No products match your search.
+                  </Td>
+                </tr>
+              ) : null}
+            </Table>
+          )}
+        </Paged>
       </Card>
       <p className="text-xs leading-relaxed text-zup-soft">
-        ★ Featured products appear in the home page&apos;s &ldquo;Featured products&rdquo;
-        row, in the order they were added.
-        {" "}Product order in the shop is set in Categories (per category, and for &ldquo;All
+        ★ Featured products appear in the home page&apos;s &ldquo;Featured
+        products&rdquo; row, in the order they were added. Product order in the
+        shop is set in Categories (per category, and for &ldquo;All
         products&rdquo;), or here after picking one category.
       </p>
     </div>

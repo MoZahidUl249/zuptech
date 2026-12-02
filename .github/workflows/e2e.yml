@@ -54,6 +54,9 @@ jobs:
           bunx --bun prisma generate
           bunx --bun prisma migrate deploy
           bun run prisma/seed.ts
+          # 3% of the load-test dataset: ~600 orders / ~150 products — past
+          # one admin page and past the old 500-row admin cap.
+          SEED_SCALE=0.03 bun run prisma/seed-scale.ts
 
       - name: Start backend
         working-directory: backend
