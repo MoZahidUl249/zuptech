@@ -89,7 +89,10 @@ export default async function ProductPage({
     // was "Industrial power equipment", so every product in a sector with
     // any other name (e.g. "eleactrical") was mislabelled to search engines.
     category: product.category ?? productSection(product) ?? undefined,
-    brand: { "@type": "Brand", name: site.name },
+    // No `brand`: it said "ZUP TECH" for every product, and the catalogue is
+    // Schneider, Growatt, Deye… — the seller, not the brand. The seller is
+    // stated correctly under `offers.seller`. Add a brand only from a real
+    // per-product field.
     // No aggregateRating. It claimed `reviewCount: product.sold` — units sold
     // presented to Google as customer reviews, which the site doesn't collect.
     // Google treats invented review markup as a policy violation (rich-result
