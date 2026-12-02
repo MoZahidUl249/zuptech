@@ -113,6 +113,10 @@ jobs:
           port: ${{ secrets.VPS_PORT || 22 }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          # ssh-action's default is 10m. The first pull of fresh images onto the
+          # box took longer than that just extracting layers (2026-12-02), and
+          # the step was killed mid-pull. Later pulls reuse cached layers.
+          command_timeout: 30m
           # NOTE: no `script_stop`. appleboy/ssh-action@v1 dropped that input,
           # and an unrecognised input is a hard failure — the step dies on
           # validation before it ever opens a connection. That is what broke
