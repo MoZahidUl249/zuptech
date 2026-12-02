@@ -1,0 +1,70 @@
+name: Diagnose
+
+# Read-only health dump of the production VPS: containers, logs, ports, nginx,
+# TLS and the domain config. Changes nothing on the box — safe to run any time
+# the site misbehaves. Deliberately NOT in the deploy-production concurrency
+# group, so it runs immediately even while a deploy/publish is queued.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Collect diagnostics from the VPS
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          command_timeout: 10m
+          script: |
+            set +e
+            cd "${APP_DIR:-$HOME/zup/zuptech}" || { echo "NO APP DIR"; ls -la ~ ~/zup; exit 1; }
+            hr() { echo; echo "==================== $* ===================="; }
+            DC="docker compose --env-file .env.production"
+
+            hr "checkout"
+            pwd; git log -3 --format='%h %ad %s' --date=iso; git status --short | head -30
+            git stash list | head
+
+            hr "docker ps -a"
+            docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+
+            hr "compose ps"
+            $DC ps -a
+
+            hr "listening 80/443"
+            ss -tlnp | grep -E ':(80|443)\b'
+
+            hr "domain config (.env.production, no secrets)"
+            grep -E '^(APP_DOMAIN|API_DOMAIN|NEXT_PUBLIC_[A-Z_]*URL|NEXT_PUBLIC_SITE[A-Z_]*|REGISTRY|TAG|COMPOSE_[A-Z_]*)=' .env.production
+            ls -la .env* deploy/ 2>/dev/null
+
+            hr "local curl through nginx"
+            for h in zupplus.com www.zupplus.com api.zupplus.com; do
+              printf '%-20s https: ' "$h"; curl -sk -o /dev/null -w '%{http_code}\n' --resolve "$h:443:127.0.0.1" "https://$h/" --max-time 15
+              printf '%-20s http:  ' "$h"; curl -s  -o /dev/null -w '%{http_code}\n' -H "Host: $h" "http://127.0.0.1/" --max-time 15
+            done
+            printf 'api /api/sections: '; curl -sk --resolve api.zupplus.com:443:127.0.0.1 https://api.zupplus.com/api/sections --max-time 15 | head -c 300; echo
+
+            hr "nginx -t and rendered server_names"
+            $DC exec -T nginx nginx -t 2>&1 | tail -5
+            $DC exec -T nginx sh -c 'grep -h "server_name\|ssl_certificate " /etc/nginx/conf.d/*.conf' 2>&1 | head -20
+
+            hr "certs"
+            $DC exec -T nginx sh -c 'ls -la /etc/letsencrypt/live/ 2>&1' | head
+
+            hr "logs nginx (30m)"
+            $DC logs --since=30m --no-color nginx 2>&1 | tail -60
+            hr "logs frontend (30m)"
+            $DC logs --since=30m --no-color frontend frontend2 2>&1 | tail -60
+            hr "logs backend (30m)"
+            $DC logs --since=30m --no-color backend 2>&1 | tail -40
+
+            hr "disk / memory"
+            df -h / | tail -1; free -m
+            exit 0
