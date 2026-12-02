@@ -84,7 +84,12 @@ const tx = {
     },
     update: async ({ data }: { data: Record<string, unknown> }) => data,
   },
-  product: { update: async () => ({}), findUnique: async () => ({ stock: 5, reserved: 1 }) },
+  product: {
+    update: async () => ({}),
+    findUnique: async () => ({ stock: 5, reserved: 1 }),
+    // ensureWarranties reads warranty lengths on delivery; none → no warranty.
+    findMany: async () => [],
+  },
   stockMovement: { create: async () => ({}) },
   warranty: {
     findMany: async () => [],
