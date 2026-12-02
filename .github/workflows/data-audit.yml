@@ -1,0 +1,105 @@
+name: Data audit
+
+# Read-only consistency checks on the production database: orders, bills
+# (invoices), warranties and the counters behind their ids. Every query runs
+# inside BEGIN READ ONLY … ROLLBACK — Postgres refuses any write in that
+# transaction, so this cannot change data even by mistake. Not in the
+# deploy-production concurrency group: it never touches the running stack.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Run read-only checks on the VPS
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          command_timeout: 10m
+          script: |
+            set -eu
+            cd "${APP_DIR:-$HOME/zup/zuptech}"
+            PGU=$(grep -E '^POSTGRES_USER=' .env.production | cut -d= -f2- | tr -d '"'); PGU=${PGU:-postgres}
+            docker compose --env-file .env.production exec -T db \
+              psql -U "$PGU" -d zuptech -v ON_ERROR_STOP=1 -P pager=off -P footer=off <<'SQL'
+            BEGIN READ ONLY;
+            \echo '== 0. row counts (admin lists stopped at 500 before PR #20)'
+            SELECT 'orders' AS what, count(*) FROM "Order"
+            UNION ALL SELECT 'order lines', count(*) FROM "OrderItem"
+            UNION ALL SELECT 'invoices', count(*) FROM "Invoice"
+            UNION ALL SELECT 'warranties', count(*) FROM "Warranty"
+            UNION ALL SELECT 'customers', count(*) FROM "Customer"
+            UNION ALL SELECT 'products', count(*) FROM "Product";
+            \echo '== 1. orders / invoices / warranties by status'
+            SELECT 'order' AS kind, status, count(*) FROM "Order" GROUP BY 2
+            UNION ALL SELECT 'invoice', status, count(*) FROM "Invoice" GROUP BY 2
+            UNION ALL SELECT 'warranty', status, count(*) FROM "Warranty" GROUP BY 2 ORDER BY 1, 3 DESC;
+            \echo '== A. delivered order lines with no warranty (product has warranty months)'
+            SELECT o.id AS order_id, oi.id AS line, oi."productId", p."warrantyMonths", o."updatedAt"
+            FROM "Order" o JOIN "OrderItem" oi ON oi."orderId" = o.id
+            JOIN "Product" p ON p.id = oi."productId"
+            LEFT JOIN "Warranty" w ON w."orderItemId" = oi.id
+            WHERE o.status = 'Delivered' AND p."warrantyMonths" > 0 AND w.id IS NULL
+            ORDER BY o.number DESC LIMIT 40;
+            \echo '== B. warranties on orders that are NOT delivered'
+            SELECT w.id, w.status AS warranty_status, o.id AS order_id, o.status AS order_status
+            FROM "Warranty" w JOIN "Order" o ON o.id = w."orderId"
+            WHERE o.status <> 'Delivered' ORDER BY w.number DESC LIMIT 40;
+            \echo '== C. warranty not matching its order line (order / product / qty)'
+            SELECT w.id, w."orderId", oi."orderId" AS line_order, w."productId", oi."productId" AS line_product, w.qty, oi.qty AS line_qty
+            FROM "Warranty" w JOIN "OrderItem" oi ON oi.id = w."orderItemId"
+            WHERE w."orderId" <> oi."orderId" OR w."productId" <> oi."productId" OR w.qty <> oi.qty LIMIT 40;
+            \echo '== D. warranty end date not start + months'
+            SELECT id, months, "startsAt", "endsAt" FROM "Warranty"
+            WHERE "endsAt" <= "startsAt"
+               OR abs(extract(epoch FROM ("endsAt" - ("startsAt" + make_interval(months => months))))) > 2 * 86400
+            LIMIT 40;
+            \echo '== E. warranties still Active after their end date'
+            SELECT count(*) AS active_but_ended FROM "Warranty" WHERE status = 'Active' AND "endsAt" < now();
+            \echo '== F. order money that does not add up (total = subtotal + delivery + installation; subtotal = sum of lines)'
+            SELECT o.id, o.status, o.subtotal, s.lines_sum, o."deliveryFee", o."installationFee", o.total
+            FROM "Order" o JOIN (
+              SELECT "orderId", sum("unitPrice" * qty) AS lines_sum FROM "OrderItem" GROUP BY 1
+            ) s ON s."orderId" = o.id
+            WHERE o.total <> o.subtotal + o."deliveryFee" + o."installationFee" OR o.subtotal <> s.lines_sum
+            ORDER BY o.number DESC LIMIT 40;
+            \echo '== G. orders with no lines'
+            SELECT id, status, total, "createdAt" FROM "Order" o
+            WHERE NOT EXISTS (SELECT 1 FROM "OrderItem" i WHERE i."orderId" = o.id) LIMIT 40;
+            \echo '== H. bills that contradict their order'
+            SELECT i.id, i.status AS invoice_status, o.id AS order_id, o.status AS order_status
+            FROM "Invoice" i JOIN "Order" o ON o.id = i."orderId"
+            WHERE o.status = 'Cancelled' AND i.status <> 'Void' LIMIT 40;
+            \echo '== I. issued / paid bills missing their dates'
+            SELECT id, status, "issuedAt", "paidAt" FROM "Invoice"
+            WHERE (status IN ('Issued', 'Paid') AND "issuedAt" IS NULL) OR (status = 'Paid' AND "paidAt" IS NULL) LIMIT 40;
+            \echo '== J. ids that do not match their number'
+            SELECT 'order' AS kind, id, number FROM "Order" WHERE id <> 'ZT-' || number
+            UNION ALL SELECT 'invoice', id, number FROM "Invoice" WHERE id <> 'INV-' || number
+            UNION ALL SELECT 'warranty', id, number FROM "Warranty" WHERE id <> 'WR-' || number LIMIT 40;
+            \echo '== K. id counters vs highest number used (counter must be >= max)'
+            SELECT c.id, c.value AS counter,
+              CASE c.id WHEN 'order' THEN (SELECT max(number) FROM "Order")
+                        WHEN 'invoice' THEN (SELECT max(number) FROM "Invoice")
+                        WHEN 'warranty' THEN (SELECT max(number) FROM "Warranty")
+                        WHEN 'po' THEN (SELECT max(number) FROM "PurchaseOrder") END AS max_used
+            FROM "Counter" c ORDER BY 1;
+            \echo '== L. delivered orders without a bill'
+            SELECT count(*) AS delivered_without_bill FROM "Order" o
+            WHERE o.status = 'Delivered' AND NOT EXISTS (SELECT 1 FROM "Invoice" i WHERE i."orderId" = o.id);
+            \echo '== M. order lines pointing at deleted / hidden products'
+            SELECT oi."orderId", oi."productId", p.visible FROM "OrderItem" oi
+            LEFT JOIN "Product" p ON p.id = oi."productId" WHERE p.id IS NULL OR NOT p.visible LIMIT 20;
+            \echo '== N. orders whose customer phone differs from the order phone (wrong link?)'
+            SELECT o.id, o.phone AS order_phone, c.phone AS customer_phone, o.name, c.name AS customer_name
+            FROM "Order" o JOIN "Customer" c ON c.id = o."customerId"
+            WHERE regexp_replace(o.phone, '\D', '', 'g') <> regexp_replace(c.phone, '\D', '', 'g')
+            ORDER BY o.number DESC LIMIT 40;
+            ROLLBACK;
+            SQL
