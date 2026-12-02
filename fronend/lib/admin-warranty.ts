@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { Warranty, WarrantyStatus } from "@/lib/admin";
-import { unwrap } from "@/lib/admin-http";
+import { allPages, unwrap } from "@/lib/admin-http";
 import { api } from "@/lib/eden";
 
 /*
@@ -13,7 +13,7 @@ import { api } from "@/lib/eden";
  */
 
 
-export const getWarranties = () => unwrap(api.admin.api.warranties.get(), "GET /admin/api/warranties");
+export const getWarranties = () => allPages((query) => unwrap(api.admin.api.warranties.get({ query }), "GET /admin/api/warranties"));
 
 /**
  * Backfill the registry for one delivered order. Delivery generates warranties

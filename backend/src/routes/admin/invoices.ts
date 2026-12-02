@@ -1,11 +1,12 @@
 import { Elysia } from "elysia";
+import { pageOf } from "../../lib/paging";
 import {
   createInvoiceDto,
   listInvoicesQueryDto,
   updateInvoiceDto,
 } from "../../dtos/invoices.dto";
 import { prisma } from "../../lib/db";
-import { LIST_CAP, parseInvoiceStatus, parseOrderStatus } from "../../lib/rules";
+import { parseInvoiceStatus, parseOrderStatus } from "../../lib/rules";
 import { conflict, notFound } from "../../lib/http";
 import { logOrderEvent } from "../../lib/order-events";
 import { nextId } from "../../lib/ids";
@@ -38,7 +39,7 @@ export const adminInvoices = new Elysia({
 
       const q = query.q?.trim();
       const invoices = await prisma.invoice.findMany({
-        take: LIST_CAP,
+        ...pageOf(query),
         where: {
           ...(query.status ? { status: query.status } : {}),
           ...(q
@@ -68,7 +69,7 @@ export const adminInvoices = new Elysia({
          * In production the two orderings are identical, so this costs nothing
          * and removes the assumption.
          */
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
       });
       return invoices.map(toInvoice);
     },

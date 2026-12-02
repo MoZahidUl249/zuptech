@@ -1,4 +1,5 @@
 import { t } from "elysia";
+import { pageQueryFields } from "../lib/paging";
 import { slugDto } from "./common";
 
 /**
@@ -255,6 +256,7 @@ export const updateLandingPageDto = t.Composite([
 
 export const listLandingPagesQueryDto = t.Object({
   published: t.Optional(t.Boolean()),
+  ...pageQueryFields,
 });
 
 export type CreateLandingPageDto = typeof createLandingPageDto.static;

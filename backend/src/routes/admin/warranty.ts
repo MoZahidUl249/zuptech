@@ -1,4 +1,5 @@
 import { Elysia } from "elysia";
+import { pageOf } from "../../lib/paging";
 import {
   generateWarrantiesDto,
   listWarrantiesQueryDto,
@@ -8,7 +9,7 @@ import { prisma } from "../../lib/db";
 import { badRequest, notFound } from "../../lib/http";
 import { logOrderEvent } from "../../lib/order-events";
 import { assertCan } from "../../lib/rbac";
-import { warrantyEndsAt, LIST_CAP } from "../../lib/rules";
+import { warrantyEndsAt } from "../../lib/rules";
 import { toWarranty } from "../../lib/serialize";
 import { ensureWarranties } from "../../lib/warranty";
 import { staffGuard } from "./guard";
@@ -32,7 +33,7 @@ export const adminWarranty = new Elysia({
 
       const q = query.q?.trim();
       const warranties = await prisma.warranty.findMany({
-        take: LIST_CAP,
+        ...pageOf(query),
         where: {
           ...(query.status ? { status: query.status } : {}),
           ...(q
@@ -65,7 +66,7 @@ export const adminWarranty = new Elysia({
          * In production the two orderings are identical, so this costs nothing
          * and removes the assumption.
          */
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
       });
       return warranties.map(toWarranty);
     },

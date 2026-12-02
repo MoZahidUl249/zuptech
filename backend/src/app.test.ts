@@ -134,6 +134,8 @@ type Where = { id?: { in?: string[] }; categoryId?: string };
 const CATEGORY_PRODUCT_IDS = ["solar-a", "solar-b", "solar-c"];
 /** The values interpolated into the last $executeRaw (the order writes). */
 let capturedSql: unknown[] | null = null;
+/** The last product.findMany arguments — paging assertions read take/skip. */
+let lastProductFindMany: { take?: number; skip?: number } | null = null;
 
 /** What DELETE /admin/api/products/:id sees hanging off the row it was asked
  *  to remove. Reassigned per test; nothing else reads it. */
@@ -305,12 +307,15 @@ mock.module("./lib/db", () => ({
     // visibility clause too; filtering on id alone is enough here because
     // rules.test.ts already pins what that clause admits.
     product: {
-      findMany: async ({ where }: { where?: Where } = {}) =>
-        where?.categoryId
+      findMany: async (args: { where?: Where; take?: number; skip?: number } = {}) => {
+        lastProductFindMany = args;
+        const where = args.where;
+        return where?.categoryId
           ? CATEGORY_PRODUCT_IDS.map((id) => ({ id }))
           : where?.id?.in
             ? CATALOG.filter((p) => where.id?.in?.includes(p.id))
-            : [],
+            : [];
+      },
       findFirst: async () => null,
       // The delete guard's lookup. `productCounts` is what the test under
       // "deleting a product refuses what the database would refuse" sets to
@@ -630,6 +635,25 @@ describe("PUT /admin/api/product-order/all", () => {
     signInAs({ products: "manage" });
     expect((await call("PUT", path, { ids: ["ips1000", "ghost"] })).status).toBe(400);
     expect(capturedSql).toBeNull();
+  });
+});
+
+describe("admin lists page past 500 rows", () => {
+  test("limit/offset reach the query; default is the first 500", async () => {
+    signInAs({ products: "view" });
+    expect((await call("GET", "/admin/api/products")).status).toBe(200);
+    expect(lastProductFindMany).toMatchObject({ take: 500, skip: 0 });
+    expect((await call("GET", "/admin/api/products?limit=500&offset=1000")).status).toBe(200);
+    expect(lastProductFindMany).toMatchObject({ take: 500, skip: 1000 });
+  });
+
+  test("a page is never bigger than 500, and never empty-sized", async () => {
+    signInAs({ products: "view", orders: "view", customers: "view" });
+    for (const path of ["/admin/api/products", "/admin/api/orders", "/admin/api/customers"]) {
+      expect([400, 422]).toContain((await call("GET", `${path}?limit=501`)).status);
+      expect([400, 422]).toContain((await call("GET", `${path}?limit=0`)).status);
+      expect([400, 422]).toContain((await call("GET", `${path}?offset=-1`)).status);
+    }
   });
 });
 

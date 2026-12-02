@@ -1,4 +1,5 @@
 import { Elysia } from "elysia";
+import { pageOf, pageQueryDto } from "../../lib/paging";
 import {
   adjustStockDto,
   createPurchaseOrderDto,
@@ -12,7 +13,7 @@ import { prisma } from "../../lib/db";
 import { badRequest, conflict, notFound } from "../../lib/http";
 import { nextId } from "../../lib/ids";
 import { assertCan } from "../../lib/rbac";
-import { reorderQty, LIST_CAP } from "../../lib/rules";
+import { reorderQty } from "../../lib/rules";
 import { toMovement, toPurchaseOrder, toSupplier } from "../../lib/serialize";
 import { staffGuard } from "./guard";
 
@@ -59,11 +60,18 @@ export const adminInventory = new Elysia({ name: "routes/admin/inventory", detai
 
   /* ===== Purchase orders ===== */
 
-  .get("/admin/api/purchase-orders", async ({ staffCtx }) => {
-    assertCan(staffCtx, "inventory", "view");
-    const pos = await prisma.purchaseOrder.findMany({ take: LIST_CAP, orderBy: { number: "desc" } });
-    return pos.map(toPurchaseOrder);
-  })
+  .get(
+    "/admin/api/purchase-orders",
+    async ({ query, staffCtx }) => {
+      assertCan(staffCtx, "inventory", "view");
+      const pos = await prisma.purchaseOrder.findMany({
+        ...pageOf(query),
+        orderBy: { number: "desc" },
+      });
+      return pos.map(toPurchaseOrder);
+    },
+    { query: pageQueryDto },
+  )
 
   /**
    * Create a PO. Omit `qty` for the one-click "Reorder" action — the server
