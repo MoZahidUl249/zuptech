@@ -1,4 +1,5 @@
 import { t } from "elysia";
+import { pageQueryFields } from "../lib/paging";
 import {
   industrialLeadStatusDto,
   industrialScopeDto,
@@ -52,6 +53,7 @@ export const createIndustrialLeadDto = t.Object({
 export const listIndustrialLeadsQueryDto = t.Object({
   status: t.Optional(industrialLeadStatusDto),
   sector: t.Optional(industrialSectorDto),
+  ...pageQueryFields,
 });
 export const updateIndustrialLeadStatusDto = t.Object({ status: industrialLeadStatusDto });
 
@@ -63,9 +65,9 @@ export const createContactMessageDto = t.Object({
   message: t.String({ minLength: 5, maxLength: 5000 }),
 });
 
-export const listLeadsQueryDto = t.Object({ status: t.Optional(leadStatusDto) });
+export const listLeadsQueryDto = t.Object({ status: t.Optional(leadStatusDto), ...pageQueryFields });
 export const updateLeadStatusDto = t.Object({ status: leadStatusDto });
-export const listCustomersQueryDto = t.Object({ q: t.Optional(t.String()) });
+export const listCustomersQueryDto = t.Object({ q: t.Optional(t.String()), ...pageQueryFields });
 export const updateContactMessageDto = t.Object({ read: t.Boolean() });
 
 export type CreateLeadDto = typeof createLeadDto.static;

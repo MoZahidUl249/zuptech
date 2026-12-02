@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { unwrap } from "@/lib/admin-http";
+import { allPages, unwrap } from "@/lib/admin-http";
 import { api } from "@/lib/eden";
 import { whole } from "@/lib/utils";
 
@@ -169,7 +169,7 @@ export interface LandingPage {
  */
 
 
-export const listLandingPages = () => unwrap(api.admin.api["landing-pages"].get(), "GET /admin/api/landing-pages");
+export const listLandingPages = () => allPages((query) => unwrap(api.admin.api["landing-pages"].get({ query }), "GET /admin/api/landing-pages"));
 
 /** The campaign content keys — optional on a draft, see below. */
 type CampaignKey =

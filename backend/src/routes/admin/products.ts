@@ -1,4 +1,5 @@
 import { Elysia } from "elysia";
+import { pageOf, pageQueryDto } from "../../lib/paging";
 import {
   createProductDto,
   productOrderDto,
@@ -8,7 +9,7 @@ import {
   uploadProductVideoDto,
 } from "../../dtos/products.dto";
 import { prisma } from "../../lib/db";
-import { LIST_CAP, duplicateMinQtys, salePriceFrom } from "../../lib/rules";
+import { duplicateMinQtys, salePriceFrom } from "../../lib/rules";
 import { badRequest, conflict, notFound } from "../../lib/http";
 import { assertCan } from "../../lib/rbac";
 import { productInclude, toAdminProduct } from "../../lib/serialize";
@@ -73,18 +74,22 @@ export const adminProducts = new Elysia({ name: "routes/admin/products", detail:
   .use(staffGuard)
 
   /** Full catalog, admin shape (cost, stock, featured flag…). */
-  .get("/admin/api/products", async ({ staffCtx }) => {
+  .get("/admin/api/products", async ({ query, staffCtx }) => {
     assertCan(staffCtx, "products", "view");
     const [products, featured] = await Promise.all([
       // Newest first. Sorting oldest-first under the cap meant a product the
       // operator had just created was not in the list they were returned to:
       // POST answered 201, the row was absent, and creating it again produced
       // a 409 for something they could not see anywhere in the panel.
-      prisma.product.findMany({ take: LIST_CAP, orderBy: { createdAt: "desc" }, include: productInclude }),
+      prisma.product.findMany({
+        ...pageOf(query),
+        orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+        include: productInclude,
+      }),
       featuredIds(),
     ]);
     return products.map((p) => toAdminProduct(p, featured));
-  })
+  }, { query: pageQueryDto })
 
   .post(
     "/admin/api/products",

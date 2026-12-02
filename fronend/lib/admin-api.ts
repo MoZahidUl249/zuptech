@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { unwrap } from "@/lib/admin-http";
+import { allPages, unwrap } from "@/lib/admin-http";
 import { api } from "@/lib/eden";
 import { emptyState, STOCK_TAGS } from "@/lib/admin";
 import { whole } from "@/lib/utils";
@@ -209,21 +209,21 @@ export async function loadAdminState(
   ] = await Promise.all([
     slice("staff", "Staff roles", () => unwrap(api.admin.api.roles.get(), "GET /admin/api/roles"), []),
     slice("staff", "Staff", () => unwrap(api.admin.api.staff.get(), "GET /admin/api/staff"), []),
-    slice("products", "Products", () => unwrap(api.admin.api.products.get(), "GET /admin/api/products"), []),
+    slice("products", "Products", () => allPages((query) => unwrap(api.admin.api.products.get({ query }), "GET /admin/api/products")), []),
     slice("products", "Sections", () => unwrap(api.admin.api.sections.get(), "GET /admin/api/sections"), []),
     slice("products", "Categories", () => unwrap(api.admin.api.categories.get(), "GET /admin/api/categories"), []),
-    slice("orders", "Orders", () => unwrap(api.admin.api.orders.get(), "GET /admin/api/orders"), []),
-    slice("leads", "Service requests", () => unwrap(api.admin.api.leads.get(), "GET /admin/api/leads"), []),
+    slice("orders", "Orders", () => allPages((query) => unwrap(api.admin.api.orders.get({ query }), "GET /admin/api/orders")), []),
+    slice("leads", "Service requests", () => allPages((query) => unwrap(api.admin.api.leads.get({ query }), "GET /admin/api/leads")), []),
     slice(
       "leads",
       "Business enquiries",
-      () => unwrap(api.admin.api["industrial-leads"].get(), "GET /admin/api/industrial-leads"),
+      () => allPages((query) => unwrap(api.admin.api["industrial-leads"].get({ query }), "GET /admin/api/industrial-leads")),
       [],
     ),
     slice(
       "customers",
       "Customers",
-      () => unwrap(api.admin.api.customers.get(), "GET /admin/api/customers"),
+      () => allPages((query) => unwrap(api.admin.api.customers.get({ query }), "GET /admin/api/customers")),
       [],
     ),
     slice("homepage", "Home page", () => unwrap(api.admin.api.slides.get(), "GET /admin/api/slides"), []),
@@ -250,7 +250,7 @@ export async function loadAdminState(
     slice(
       "inventory",
       "Purchase orders",
-      () => unwrap(api.admin.api["purchase-orders"].get(), "GET /admin/api/purchase-orders"),
+      () => allPages((query) => unwrap(api.admin.api["purchase-orders"].get({ query }), "GET /admin/api/purchase-orders")),
       [],
     ),
     slice(
@@ -319,12 +319,12 @@ export async function loadAdminState(
  */
 export const reloaders = {
   products: async () =>
-    (await unwrap(api.admin.api.products.get(), "GET /admin/api/products")).map(toAdminProduct),
+    (await allPages((query) => unwrap(api.admin.api.products.get({ query }), "GET /admin/api/products"))).map(toAdminProduct),
   sections: () => unwrap(api.admin.api.sections.get(), "GET /admin/api/sections"),
   categories: () => unwrap(api.admin.api.categories.get(), "GET /admin/api/categories"),
-  orders: () => unwrap(api.admin.api.orders.get(), "GET /admin/api/orders"),
-  leads: () => unwrap(api.admin.api.leads.get(), "GET /admin/api/leads"),
-  industrialLeads: () => unwrap(api.admin.api["industrial-leads"].get(), "GET /admin/api/industrial-leads"),
+  orders: () => allPages((query) => unwrap(api.admin.api.orders.get({ query }), "GET /admin/api/orders")),
+  leads: () => allPages((query) => unwrap(api.admin.api.leads.get({ query }), "GET /admin/api/leads")),
+  industrialLeads: () => allPages((query) => unwrap(api.admin.api["industrial-leads"].get({ query }), "GET /admin/api/industrial-leads")),
   slides: () => unwrap(api.admin.api.slides.get(), "GET /admin/api/slides"),
   payments: () => unwrap(api.admin.api["payment-methods"].get(), "GET /admin/api/payment-methods"),
   couriers: () => unwrap(api.admin.api.couriers.get(), "GET /admin/api/couriers"),
@@ -332,7 +332,7 @@ export const reloaders = {
   staff: () => unwrap(api.admin.api.staff.get(), "GET /admin/api/staff"),
   roles: () => unwrap(api.admin.api.roles.get(), "GET /admin/api/roles"),
   purchaseOrders: async () =>
-    (await unwrap(api.admin.api["purchase-orders"].get(), "GET /admin/api/purchase-orders")).map(
+    (await allPages((query) => unwrap(api.admin.api["purchase-orders"].get({ query }), "GET /admin/api/purchase-orders"))).map(
       (po) => ({ ...po, eta: shortDate(po.eta) }),
     ),
   movements: async () =>

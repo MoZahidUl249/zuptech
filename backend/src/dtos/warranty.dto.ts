@@ -1,4 +1,5 @@
 import { t } from "elysia";
+import { pageQueryFields } from "../lib/paging";
 import { warrantyStatusDto } from "./common";
 
 /**
@@ -13,6 +14,7 @@ export const generateWarrantiesDto = t.Object({
 export const listWarrantiesQueryDto = t.Object({
   q: t.Optional(t.String()),
   status: t.Optional(warrantyStatusDto),
+  ...pageQueryFields,
 });
 
 export const updateWarrantyDto = t.Object({
