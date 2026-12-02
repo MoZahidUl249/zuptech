@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ExternalLink } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useAdmin } from "@/lib/admin";
 import { cn } from "@/lib/utils";
@@ -68,15 +69,32 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 export function SidebarBrand({ children }: { children?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2.5 px-5 pt-6 pb-1">
-      <Image src="/images/zup-mark.png" alt="" width={30} height={30} className="h-7.5 w-7.5" />
-      <div>
-        <p className="text-ui-sm font-extrabold leading-tight tracking-[-0.01em] text-white">
-          ZUP TECH
-        </p>
-        <p className="text-ui-micro font-bold uppercase tracking-[0.24em] text-rail-muted">
-          Admin
-        </p>
-      </div>
+      {/* The brand opens the storefront — in a NEW tab, because the admin
+          stages edits locally until Save, and navigating this tab away would
+          throw them away. */}
+      <a
+        href="/"
+        target="_blank"
+        rel="noopener"
+        title="Open the storefront in a new tab"
+        aria-label="ZUP TECH storefront (opens in a new tab)"
+        className="group -mx-1.5 flex items-center gap-2.5 rounded-xl px-1.5 py-1 outline-none transition-colors hover:bg-white/5 focus-visible:ring-3 focus-visible:ring-white/30"
+      >
+        <Image src="/images/zup-mark.png" alt="" width={30} height={30} className="h-7.5 w-7.5" />
+        <div>
+          <p className="flex items-center gap-1.5 text-ui-sm font-extrabold leading-tight tracking-[-0.01em] text-white">
+            ZUP TECH
+            <ExternalLink
+              className="h-3 w-3 text-rail-muted opacity-60 transition-opacity group-hover:opacity-100"
+              strokeWidth={2.4}
+              aria-hidden
+            />
+          </p>
+          <p className="text-ui-micro font-bold uppercase tracking-[0.24em] text-rail-muted">
+            Admin
+          </p>
+        </div>
+      </a>
       {children}
     </div>
   );
