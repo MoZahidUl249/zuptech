@@ -1,3 +1,4 @@
+import type { ProductSort } from "@/lib/product-sort";
 import {
   products as fallbackCatalog,
   productSection,
@@ -72,6 +73,8 @@ export interface ProductQuery {
   ids?: string;
   limit?: number;
   offset?: number;
+  /** Server-side order, applied before paging. See lib/product-sort.ts. */
+  sort?: ProductSort;
 }
 
 /** A page of products plus how many matched in total, for paging controls. */

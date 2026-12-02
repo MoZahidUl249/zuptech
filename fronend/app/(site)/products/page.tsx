@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductsBrowser } from "@/components/products-browser";
 import { getProductPage, getSections } from "@/lib/api";
+import { DEFAULT_SORT, parseSort } from "@/lib/product-sort";
 import { site , jsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,10 +21,31 @@ export const metadata: Metadata = {
 /** Products per page. Matches DEFAULT_PAGE_SIZE in the backend's rules.ts. */
 const PAGE_SIZE = 48;
 
+/**
+ * Page numbers to show: always the first and last, the current one and its
+ * neighbours, and `null` for a gap — 1 … 4 5 6 … 20. Short runs show in full.
+ */
+function pageList(current: number, last: number): (number | null)[] {
+  if (last <= 7) return Array.from({ length: last }, (_, i) => i + 1);
+  const keep = new Set([1, last, current - 1, current, current + 1]);
+  const out: (number | null)[] = [];
+  for (let n = 1; n <= last; n++) {
+    if (keep.has(n)) out.push(n);
+    else if (out.at(-1) !== null) out.push(null);
+  }
+  return out;
+}
+
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; page?: string; section?: string; category?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    page?: string;
+    section?: string;
+    category?: string;
+    sort?: string;
+  }>;
 }) {
   /*
    * One page of the catalog, not the whole thing.
@@ -43,13 +65,15 @@ export default async function ProductsPage({
    * list was built from them — so categories on later pages never showed.
    * The list now comes from GET /api/sections, independent of paging.
    */
-  const { q, page, section, category } = await searchParams;
+  const { q, page, section, category, sort: sortParam } = await searchParams;
+  const sort = parseSort(sortParam);
   const current = Math.max(1, Number(page) || 1);
   const [{ products, total }, sections] = await Promise.all([
     getProductPage({
       q,
       section,
       category,
+      sort,
       limit: PAGE_SIZE,
       offset: (current - 1) * PAGE_SIZE,
     }),
@@ -61,6 +85,7 @@ export default async function ProductsPage({
       ...(q ? { q } : {}),
       ...(section ? { section } : {}),
       ...(category ? { category } : {}),
+      ...(sort !== DEFAULT_SORT ? { sort } : {}),
       ...(n > 1 ? { page: String(n) } : {}),
     })}`;
 
@@ -98,6 +123,7 @@ export default async function ProductsPage({
         sections={sections}
         section={section ?? "All"}
         category={category ?? "All"}
+        sort={sort}
         initialQuery={q ?? ""}
       />
 
@@ -123,8 +149,36 @@ export default async function ProductsPage({
             <span />
           )}
 
-          <span className="text-zup-body">
-            Page {current} of {lastPage} · {total} products
+          <span className="flex flex-col items-center gap-2">
+            <span className="flex flex-wrap items-center justify-center gap-1">
+              {pageList(current, lastPage).map((n, i) =>
+                n === null ? (
+                  <span key={`gap-${i}`} className="px-1 text-zup-body" aria-hidden>
+                    …
+                  </span>
+                ) : n === current ? (
+                  <span
+                    key={n}
+                    aria-current="page"
+                    className="grid h-9 min-w-9 place-items-center rounded-full bg-zup-ink px-2 font-bold text-white"
+                  >
+                    {n}
+                  </span>
+                ) : (
+                  <Link
+                    key={n}
+                    href={href(n)}
+                    aria-label={`Page ${n}`}
+                    className="grid h-9 min-w-9 place-items-center rounded-full px-2 font-bold transition-colors hover:bg-zup-mist"
+                  >
+                    {n}
+                  </Link>
+                ),
+              )}
+            </span>
+            <span className="text-xs text-zup-body">
+              Page {current} of {lastPage} · {total} products
+            </span>
           </span>
 
           {current < lastPage ? (

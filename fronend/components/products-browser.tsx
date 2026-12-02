@@ -24,18 +24,15 @@ import {
 import { ProductCard } from "@/components/product-card";
 import { productSection, productTags, type Product } from "@/lib/products";
 import type { StoreSection } from "@/lib/api";
+import { DEFAULT_SORT, PRODUCT_SORTS, type ProductSort } from "@/lib/product-sort";
 import { cn } from "@/lib/utils";
 
 type Cat = "All" | string;
 type Tag = "All" | string;
-type Sort = "popular" | "priceLow" | "priceHigh" | "rating";
+type Sort = ProductSort;
 
-const sortDefs: [Sort, string][] = [
-  ["popular", "Most popular"],
-  ["priceLow", "Price: low to high"],
-  ["priceHigh", "Price: high to low"],
-  ["rating", "Highest rated"],
-];
+/** Sort options; applied server-side across every page (lib/product-sort.ts). */
+const sortDefs = PRODUCT_SORTS;
 
 /**
  * Fallback icons for the seed categories. Real categories are admin-managed
@@ -96,6 +93,7 @@ export function ProductsBrowser({
   sections,
   section: cat,
   category: tag,
+  sort: sortBy = DEFAULT_SORT,
   initialQuery = "",
 }: {
   /** The current page only — already filtered by sector/category server-side. */
@@ -106,11 +104,12 @@ export function ProductsBrowser({
   sections: StoreSection[];
   section: Cat;
   category: Tag;
+  /** Server-side order of the listing (a URL param, like section/category). */
+  sort?: Sort;
   initialQuery?: string;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const [sortBy, setSortBy] = useState<Sort>("popular");
   const [query, setQuery] = useState(initialQuery);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -124,18 +123,20 @@ export function ProductsBrowser({
    * picking one fetches the matching page from the server.
    */
   const navigate = useCallback(
-    (next: { section: Cat; category: Tag }) => {
+    (next: { section: Cat; category: Tag; sort?: Sort }) => {
       const params = new URLSearchParams();
       const q = initialQuery.trim();
       if (q) params.set("q", q);
       if (next.section !== "All") params.set("section", next.section);
       if (next.category !== "All") params.set("category", next.category);
+      const sort = next.sort ?? sortBy;
+      if (sort !== DEFAULT_SORT) params.set("sort", sort);
       const qs = params.toString();
       startTransition(() => {
         router.push(qs ? `/products?${qs}` : "/products", { scroll: false });
       });
     },
-    [initialQuery, router],
+    [initialQuery, router, sortBy],
   );
 
   /** Categories offered under a sector — every sector's when it is "All". */
@@ -195,7 +196,13 @@ export function ProductsBrowser({
     [cat, tag, navigate],
   );
 
-  // Sector/category are already applied server-side; only search and sort here.
+  /** Changing the sort refetches from page 1 in the new order. */
+  const setSortBy = (s: Sort) => {
+    if (s !== sortBy) navigate({ section: cat, category: tag, sort: s });
+  };
+
+  // Sector, category and sort are applied server-side, before paging; the
+  // only thing left here is narrowing the page by the search box as you type.
   const list = useMemo(() => {
     let result = products;
     const q = query.trim().toLowerCase();
@@ -205,21 +212,15 @@ export function ProductsBrowser({
           .toLowerCase()
           .includes(q),
       );
-    const sorted = [...result];
-    if (sortBy === "priceLow") sorted.sort((a, b) => a.price - b.price);
-    else if (sortBy === "priceHigh") sorted.sort((a, b) => b.price - a.price);
-    else if (sortBy === "rating") sorted.sort((a, b) => b.rating - a.rating);
-    else sorted.sort((a, b) => b.sold - a.sold);
-    return sorted;
-  }, [products, sortBy, query]);
+    return result;
+  }, [products, query]);
 
   const filtersActive =
-    cat !== "All" || tag !== "All" || sortBy !== "popular" || !!query.trim();
+    cat !== "All" || tag !== "All" || sortBy !== DEFAULT_SORT || !!query.trim();
   const activeCount =
-    (cat !== "All" ? 1 : 0) + (tag !== "All" ? 1 : 0) + (sortBy !== "popular" ? 1 : 0);
+    (cat !== "All" ? 1 : 0) + (tag !== "All" ? 1 : 0) + (sortBy !== DEFAULT_SORT ? 1 : 0);
 
   const clearAll = () => {
-    setSortBy("popular");
     setQuery("");
     startTransition(() => {
       router.push("/products", { scroll: false });

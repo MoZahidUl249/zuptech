@@ -127,7 +127,13 @@ const CATALOG: FakeProduct[] = [
   },
 ];
 
-type Where = { id?: { in?: string[] } };
+type Where = { id?: { in?: string[] }; categoryId?: string };
+
+/** The products of the one category the product-order tests use, in their
+ *  current storefront order. */
+const CATEGORY_PRODUCT_IDS = ["solar-a", "solar-b", "solar-c"];
+/** The `order` array PUT /admin/api/categories/:id/product-order wrote. */
+let capturedProductOrder: unknown = null;
 
 /** What DELETE /admin/api/products/:id sees hanging off the row it was asked
  *  to remove. Reassigned per test; nothing else reads it. */
@@ -279,6 +285,16 @@ mock.module("./lib/db", () => ({
     // /health proves the adapter is connected before reporting ok.
     $queryRaw: async () => [{ "?column?": 1 }],
     $transaction: async (fn: (tx: typeof txClient) => Promise<unknown>) => fn(txClient),
+    // The product-order write: one UPDATE … FROM unnest(order). The order array
+    // is its only interpolated value.
+    $executeRaw: async (_sql: TemplateStringsArray, ...values: unknown[]) => {
+      capturedProductOrder = values[0];
+      return Array.isArray(values[0]) ? values[0].length : 0;
+    },
+    category: {
+      findUnique: async ({ where }: { where: { id: string } }) =>
+        where.id === "cat-solar" ? { id: "cat-solar", name: "Solar" } : null,
+    },
     // getStaffContext's lookup — the door every admin route goes through.
     staff: { findUnique: async () => staffRow },
     // Enough for the shipping RBAC checks: the list route is the only one
@@ -290,7 +306,11 @@ mock.module("./lib/db", () => ({
     // rules.test.ts already pins what that clause admits.
     product: {
       findMany: async ({ where }: { where?: Where } = {}) =>
-        where?.id?.in ? CATALOG.filter((p) => where.id?.in?.includes(p.id)) : [],
+        where?.categoryId
+          ? CATEGORY_PRODUCT_IDS.map((id) => ({ id }))
+          : where?.id?.in
+            ? CATALOG.filter((p) => where.id?.in?.includes(p.id))
+            : [],
       findFirst: async () => null,
       // The delete guard's lookup. `productCounts` is what the test under
       // "deleting a product refuses what the database would refuse" sets to
@@ -383,6 +403,7 @@ function signInAs(permissions: Record<string, string>, { isSystem = false } = {}
 }
 
 beforeEach(() => {
+  capturedProductOrder = null;
   session = null;
   staffRow = null;
   landingSource = null;
@@ -535,6 +556,64 @@ describe("admin routes enforce per-module permissions", () => {
 
     signInAs({ homepage: "manage" });
     expect((await call("PATCH", "/admin/api/products/featured", { ids: [] })).status).toBe(200);
+  });
+});
+
+/* ========================================================================
+ * Product order inside a category
+ * ==================================================================== */
+
+describe("PUT /admin/api/categories/:id/product-order", () => {
+  const path = "/admin/api/categories/cat-solar/product-order";
+
+  test("needs a session, then products:manage", async () => {
+    expect((await call("PUT", path, { ids: ["solar-c"] })).status).toBe(401);
+    signInAs({ products: "view" });
+    expect((await call("PUT", path, { ids: ["solar-c"] })).status).toBe(403);
+    signInAs({ homepage: "manage" });
+    expect((await call("PUT", path, { ids: ["solar-c"] })).status).toBe(403);
+  });
+
+  test("listed ids go first; the rest keep their order after them", async () => {
+    signInAs({ products: "manage" });
+    const { status, body } = await call("PUT", path, { ids: ["solar-c"] });
+    expect(status).toBe(200);
+    expect(body?.ids).toEqual(["solar-c", "solar-a", "solar-b"]);
+    expect(capturedProductOrder).toEqual(["solar-c", "solar-a", "solar-b"]);
+  });
+
+  test("a repeated id counts once", async () => {
+    signInAs({ products: "manage" });
+    const { body } = await call("PUT", path, { ids: ["solar-b", "solar-b", "solar-a"] });
+    expect(body?.ids).toEqual(["solar-b", "solar-a", "solar-c"]);
+  });
+
+  test("an id from another category is refused and nothing is written", async () => {
+    signInAs({ products: "manage" });
+    const { status } = await call("PUT", path, { ids: ["solar-a", "ips1000"] });
+    expect(status).toBe(400);
+    expect(capturedProductOrder).toBeNull();
+  });
+
+  test("unknown category is 404; empty list is a validation error", async () => {
+    signInAs({ products: "manage" });
+    expect((await call("PUT", "/admin/api/categories/nope/product-order", { ids: ["x"] })).status).toBe(404);
+    const empty = await call("PUT", path, { ids: [] });
+    expect([400, 422]).toContain(empty.status);
+    expect(capturedProductOrder).toBeNull();
+  });
+});
+
+describe("GET /api/products?sort=", () => {
+  test("accepts every listed sort", async () => {
+    for (const sort of ["recommended", "newest", "popular", "priceLow", "priceHigh", "rating"]) {
+      expect((await call("GET", `/api/products?sort=${sort}`)).status).toBe(200);
+    }
+  });
+
+  test("refuses an unknown sort instead of silently ignoring it", async () => {
+    const { status } = await call("GET", "/api/products?sort=cheapest");
+    expect([400, 422]).toContain(status);
   });
 });
 

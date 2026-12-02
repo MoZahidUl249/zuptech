@@ -64,6 +64,17 @@ jobs:
             done
             printf 'api /api/sections: '; curl -sk --resolve api.zupplus.com:443:127.0.0.1 https://api.zupplus.com/api/sections --max-time 15 | head -c 300; echo
 
+            hr "product listing sorts (through nginx)"
+            API=$(grep -E '^API_DOMAIN=' .env.production | cut -d= -f2- | tr -d '"')
+            API=${API:-$(grep -E '^APP_DOMAIN=' .env.production | cut -d= -f2- | tr -d '"')}
+            for srt in recommended newest popular priceLow priceHigh rating; do
+              printf '%-12s ' "$srt"
+              curl -sk --resolve "$API:443:127.0.0.1" -D /tmp/h -o /tmp/b -w '%{http_code}' --max-time 20 \
+                "https://$API/api/products?sort=$srt&limit=3"
+              printf '  total=%s  ' "$(grep -i x-total-count /tmp/h | tr -d '\r' | cut -d' ' -f2)"
+              grep -o '"name":"[^"]*"' /tmp/b | head -3 | tr '\n' ' '; echo
+            done
+
             hr "nginx -t and rendered server_names"
             $DC exec -T nginx nginx -t 2>&1 | tail -5
             $DC exec -T nginx sh -c 'grep -h "server_name\|ssl_certificate " /etc/nginx/conf.d/*.conf' 2>&1 | head -20

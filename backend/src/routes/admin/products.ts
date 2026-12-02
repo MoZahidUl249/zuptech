@@ -1,6 +1,7 @@
 import { Elysia } from "elysia";
 import {
   createProductDto,
+  productOrderDto,
   updateFeaturedDto,
   updateProductDto,
   uploadProductPhotoDto,
@@ -359,6 +360,52 @@ export const adminProducts = new Elysia({ name: "routes/admin/products", detail:
 
     return toAdminProduct(product, await featuredIds());
   })
+
+  /**
+   * Set the order a category's products appear in on the storefront.
+   *
+   * `ids` is the new order, first to last. Products of the category left out
+   * keep their current relative order after the listed ones, so "move these
+   * to the top" can send just those. Every product in the category is
+   * renumbered 1..n in one statement, so positions never collide and a
+   * product created later (sort 0) shows first until it is placed.
+   *
+   * An id from another category, or one that doesn't exist, is a 400 naming
+   * it: silently dropping it would leave the admin looking at an order the
+   * shop doesn't have.
+   */
+  .put(
+    "/admin/api/categories/:id/product-order",
+    async ({ params, body, staffCtx }) => {
+      assertCan(staffCtx, "products", "manage");
+      const category = await prisma.category.findUnique({ where: { id: params.id } });
+      if (!category) throw notFound("Category");
+
+      const current = await prisma.product.findMany({
+        where: { categoryId: category.id },
+        orderBy: [{ sort: "asc" }, { createdAt: "desc" }, { id: "asc" }],
+        select: { id: true },
+      });
+      const inCategory = new Set(current.map((p) => p.id));
+      const listed = [...new Set(body.ids)];
+      const foreign = listed.filter((id) => !inCategory.has(id));
+      if (foreign.length > 0) {
+        throw badRequest(`Not in category "${category.name}": ${foreign.join(", ")}`);
+      }
+
+      const listedSet = new Set(listed);
+      const order = [...listed, ...current.map((p) => p.id).filter((id) => !listedSet.has(id))];
+      // One statement, so it is atomic and costs one round trip however big
+      // the category is: position = the id's 1-based index in `order`.
+      await prisma.$executeRaw`
+        UPDATE "Product" AS p
+        SET "sort" = v.ord
+        FROM unnest(${order}::text[]) WITH ORDINALITY AS v(id, ord)
+        WHERE p."id" = v.id`;
+      return { categoryId: category.id, ids: order };
+    },
+    { body: productOrderDto },
+  )
 
   /** Replace the ordered featured list — order matters on the home page. */
   .patch(
