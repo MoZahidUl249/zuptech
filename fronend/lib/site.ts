@@ -26,22 +26,10 @@ export const site = {
   description:
     "ZUP TECH is a power solutions & services company in Bangladesh — engineered hardware and turnkey energy services, from a single voltage stabilizer to a 33 kV substation.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://zuptech.com.bd",
-  phone: "+8801700000000",
-  phoneDisplay: "+880 17 0000 0000",
-  email: "hello@zuptech.com.bd",
-  whatsapp: "https://wa.me/8801700000000",
-  address: {
-    street: "House 00, Road 00, Banani",
-    city: "Dhaka",
-    postalCode: "1213",
-    country: "BD",
-  },
-  hours: "9am–8pm",
-  social: {
-    facebook: "https://www.facebook.com/zuptech",
-    youtube: "https://www.youtube.com/@zuptech",
-    linkedin: "https://www.linkedin.com/company/zuptech",
-  },
+  // No phone, email, address, hours or social links here any more. They were
+  // placeholders ("+880 17 0000 0000", "House 00, Road 00", guessed social
+  // URLs) that leaked into the live site. Contact details come only from the
+  // admin (Settings → Contact) via useSiteContact() / getSiteConfig().
   stats: [
     { value: "40+", label: "substations delivered" },
     { value: "12 MW", label: "solar installed" },

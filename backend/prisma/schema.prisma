@@ -977,6 +977,11 @@ model SiteConfig {
   hoursWeekday     String @default("")
   hoursWeekend     String @default("")
   hoursEmergency   String @default("")
+  // Social profile links (footer, contact menu, search-engine sameAs). Blank =
+  // that link is hidden. They were hardcoded in lib/site.ts to guessed URLs.
+  facebookUrl      String @default("")
+  youtubeUrl       String @default("")
+  linkedinUrl      String @default("")
 
   // Integrations
   gtmId      String  @default("") // validated ^GTM-[A-Z0-9]{4,10}$

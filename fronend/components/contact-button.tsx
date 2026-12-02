@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Mail, MessageCircle, Phone, X } from "lucide-react";
 import { useSiteContact, waLink } from "@/lib/admin-bridge";
-import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** WhatsApp and the social networks have no lucide glyphs, so they're inline. */
@@ -75,7 +74,10 @@ export function ContactButton() {
   // stopped rendering on this route.
   const aboveBuyBar = pathname.startsWith("/products/");
 
-  const channels = [
+  // Only channels the admin has filled in: no WhatsApp/phone/email/social
+  // button pointing at a blank or placeholder value.
+  const channels = (
+    [
     {
       key: "whatsapp",
       label: "WhatsApp",
@@ -103,7 +105,7 @@ export function ContactButton() {
     {
       key: "facebook",
       label: "Facebook",
-      href: site.social.facebook,
+      href: contact.facebookUrl,
       external: true,
       Icon: FacebookIcon,
       className: "bg-[#1877F2] text-white",
@@ -111,12 +113,25 @@ export function ContactButton() {
     {
       key: "linkedin",
       label: "LinkedIn",
-      href: site.social.linkedin,
+      href: contact.linkedinUrl,
       external: true,
       Icon: LinkedInIcon,
       className: "bg-[#0A66C2] text-white",
     },
-  ];
+    ]
+  ).filter((c) =>
+    c.key === "whatsapp"
+      ? Boolean(contact.whatsapp)
+      : c.key === "phone"
+        ? Boolean(contact.phone)
+        : c.key === "email"
+          ? Boolean(contact.email)
+          : Boolean(c.href),
+  );
+
+  // Nothing to offer (contact not set, or the backend is unreachable): no
+  // floating button that opens an empty menu.
+  if (channels.length === 0) return null;
 
   return (
     <div

@@ -81,23 +81,11 @@ const organizationJsonLd = {
   logo: `${site.url}/images/zup-mark.png`,
   description: site.description,
   slogan: site.tagline,
-  email: site.email,
-  telephone: site.phone,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    addressLocality: site.address.city,
-    postalCode: site.address.postalCode,
-    addressCountry: site.address.country,
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: site.phone,
-    contactType: "customer service",
-    areaServed: "BD",
-    availableLanguage: ["en", "bn"],
-  },
-  sameAs: [site.social.facebook, site.social.youtube, site.social.linkedin],
+  // No phone, email or address here. These came from lib/site.ts, whose
+  // contact values are placeholders ("+880 17 0000 0000", "House 00, Road 00")
+  // — so every page told search engines a fake number and address. The real
+  // ones live in the admin (Settings → Contact) and are published with this
+  // same @id on /contact, which loads them; search engines merge the two.
 };
 
 const webSiteJsonLd = {

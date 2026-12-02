@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { getProductBySlug, getProductsByIds } from "@/lib/api";
-import { isUnavailable, type Product } from "@/lib/products";
+import { isUnavailable, productSection, type Product } from "@/lib/products";
 import { formatBDT, site , jsonLd } from "@/lib/site";
 import { ProductActions } from "@/components/product-actions";
 import { TrackViewItem } from "@/components/track-view-item";
@@ -84,14 +84,19 @@ export default async function ProductPage({
     name: product.name,
     description: product.description,
     sku: product.id,
-    category: product.cat === "Home" ? "Home power products" : "Industrial power equipment",
-    brand: { "@type": "Brand", name: site.name },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.sold,
-      bestRating: 5,
-    },
+    // The product's real category from the admin. This used to be a
+    // hardcoded two-way guess — anything not in a sector named exactly "Home"
+    // was "Industrial power equipment", so every product in a sector with
+    // any other name (e.g. "eleactrical") was mislabelled to search engines.
+    category: product.category ?? productSection(product) ?? undefined,
+    // No `brand`: it said "ZUP TECH" for every product, and the catalogue is
+    // Schneider, Growatt, Deye… — the seller, not the brand. The seller is
+    // stated correctly under `offers.seller`. Add a brand only from a real
+    // per-product field.
+    // No aggregateRating. It claimed `reviewCount: product.sold` — units sold
+    // presented to Google as customer reviews, which the site doesn't collect.
+    // Google treats invented review markup as a policy violation (rich-result
+    // removal or a manual action). Add it back only from real reviews.
     offers: {
       "@type": "Offer",
       url: `${site.url}/products/${product.slug}`,

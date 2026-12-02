@@ -10,10 +10,11 @@ import { productInclude, toPublicProduct } from "../../lib/serialize";
  * Order for every sort that Prisma can express directly. Each ends on
  * `createdAt desc` (then `id`) so ties never shuffle between pages.
  *
- * `recommended` is the admin's per-category order (Product.sort) — but only
- * when exactly one category is filtered. Positions are per category, so in a
- * mixed listing every category's #1 would tie with every other's; there the
- * listing stays newest first, as it always was.
+ * `recommended` is the admin's arranged order and nothing else decides it:
+ * within one category, Product.sort; across categories (the "All" view or a
+ * whole sector), sections in their admin order, then categories in theirs,
+ * then products by position. It used to fall back to newest-first outside a
+ * single category, so a new upload jumped ahead of everything arranged.
  */
 function orderFor(
   sort: Exclude<ProductSort, "priceLow" | "priceHigh">,
@@ -28,7 +29,16 @@ function orderFor(
     case "newest":
       return newest;
     case "recommended":
-      return oneCategory ? [{ sort: "asc" }, ...newest] : newest;
+      return oneCategory
+        ? [{ sort: "asc" }, ...newest]
+        : [
+            { category: { section: { sort: "asc" } } },
+            { category: { section: { name: "asc" } } },
+            { category: { sort: "asc" } },
+            { category: { name: "asc" } },
+            { sort: "asc" },
+            ...newest,
+          ];
   }
 }
 

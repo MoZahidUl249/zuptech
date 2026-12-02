@@ -2,12 +2,18 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { site } from "@/lib/site";
 import { useSiteContact, useSiteCopy } from "@/lib/admin-bridge";
 
 export function SiteFooter() {
   const copy = useSiteCopy();
   const contact = useSiteContact();
+  const socials = [
+    { label: "Facebook", href: contact.facebookUrl },
+    { label: "YouTube", href: contact.youtubeUrl },
+    { label: "LinkedIn", href: contact.linkedinUrl },
+  ].filter((s) => s.href);
+  // No heading over an empty column when nothing is known (backend down).
+  const hasContact = Boolean(contact.phoneDisplay || contact.email || contact.street || contact.city);
   return (
     <footer className="mt-0 bg-zup-ink px-6 pb-[120px] pt-13 md:pb-16">
       <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-3">
@@ -29,28 +35,43 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-2.5">
-          <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#7A8089]">
-            Contact
-          </span>
-          <a
-            href={`tel:${contact.phone}`}
-            className="text-sm text-[#D5D8DD] transition-colors hover:text-white"
-          >
-            {contact.phoneDisplay}
-          </a>
-          <a
-            href={`mailto:${contact.email}`}
-            className="text-sm text-[#D5D8DD] transition-colors hover:text-white"
-          >
-            {contact.email}
-          </a>
-          <address className="text-[13.5px] not-italic leading-normal text-[#A7ACB5]">
-            {contact.street},
-            <br />
-            {contact.city} {contact.postalCode}, Bangladesh
-          </address>
-        </div>
+        {hasContact ? (
+          <div className="flex flex-col gap-2.5">
+            <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#7A8089]">
+              Contact
+            </span>
+            {/* Each line only when the admin has filled it in — never a
+                placeholder (the backend may also simply be unreachable). */}
+            {contact.phoneDisplay ? (
+              <a
+                href={`tel:${contact.phone}`}
+                className="text-sm text-[#D5D8DD] transition-colors hover:text-white"
+              >
+                {contact.phoneDisplay}
+              </a>
+            ) : null}
+            {contact.email ? (
+              <a
+                href={`mailto:${contact.email}`}
+                className="text-sm text-[#D5D8DD] transition-colors hover:text-white"
+              >
+                {contact.email}
+              </a>
+            ) : null}
+            {contact.street || contact.city ? (
+              <address className="text-[13.5px] not-italic leading-normal text-[#A7ACB5]">
+                {contact.street ? (
+                  <>
+                    {contact.street},
+                    <br />
+                  </>
+                ) : null}
+                {[contact.city, contact.postalCode].filter(Boolean).join(" ")}
+                {contact.city ? ", " : ""}Bangladesh
+              </address>
+            ) : null}
+          </div>
+        ) : null}
 
         <nav className="flex flex-col gap-2.5" aria-label="Footer navigation">
           <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#7A8089]">
@@ -87,34 +108,24 @@ export function SiteFooter() {
         <span className="text-xs text-[#7A8089]">
           © {new Date().getFullYear()} ZUP TECH. All rights reserved.
         </span>
-        <span className="flex gap-3 text-xs text-[#7A8089]">
-          <a
-            href={site.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-white"
-          >
-            Facebook
-          </a>
-          ·
-          <a
-            href={site.social.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-white"
-          >
-            YouTube
-          </a>
-          ·
-          <a
-            href={site.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-white"
-          >
-            LinkedIn
-          </a>
-        </span>
+        {/* Social links from admin; any left blank is hidden. */}
+        {socials.length > 0 ? (
+          <span className="flex gap-3 text-xs text-[#7A8089]">
+            {socials.map((s, i) => (
+              <span key={s.label} className="flex gap-3">
+                {i > 0 ? <span aria-hidden>·</span> : null}
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  {s.label}
+                </a>
+              </span>
+            ))}
+          </span>
+        ) : null}
       </div>
     </footer>
   );

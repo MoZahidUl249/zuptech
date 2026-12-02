@@ -9,11 +9,11 @@ import { setCategoryProductOrder } from "@/lib/admin-api";
 import { Card, BtnPrimary, BtnGhost } from "../ui";
 
 /**
- * A category's products in storefront order: placed ones by position, then
- * never-placed ones (sort 0) newest first — the server's own
- * `sort asc, createdAt desc`, where 0 sorts first. `products` arrives
- * newest-first from GET /admin/api/products, so a stable sort on `sort`
- * reproduces that exactly.
+ * A category's products in storefront order — the server's own
+ * `sort asc, createdAt desc`. New products are created at the end of their
+ * category (max + 1), so 0 only remains on rows from before ordering existed.
+ * `products` arrives newest-first from GET /admin/api/products, so a stable
+ * sort on `sort` reproduces that exactly.
  */
 export function inStoreOrder(products: AdminProduct[]): AdminProduct[] {
   return [...products].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
@@ -87,8 +87,9 @@ export function CategoryOrderPanel({
             Storefront order · {categoryName}
           </p>
           <p className="text-xs text-zup-soft">
-            Drag a row, or use the arrows. #1 shows first on the {categoryName} page when
-            customers sort by &ldquo;Recommended&rdquo;.
+            Drag a row, or use the arrows. The shop shows this order on the {categoryName}{" "}
+            page and in &ldquo;All products&rdquo;. New products join at the end — they never
+            jump ahead of your order.
           </p>
         </div>
         <div className="flex items-center gap-2">

@@ -57,6 +57,9 @@ export const siteConfig = new Elysia({ name: "routes/public/site-config", detail
         hoursWeekday: config.hoursWeekday,
         hoursWeekend: config.hoursWeekend,
         hoursEmergency: config.hoursEmergency,
+        facebookUrl: config.facebookUrl,
+        youtubeUrl: config.youtubeUrl,
+        linkedinUrl: config.linkedinUrl,
       },
       // GTM loads only when enabled AND the id looks like a container id (§4.10).
       gtm: config.gtmEnabled && GTM_ID_RE.test(config.gtmId) ? { id: config.gtmId } : null,
