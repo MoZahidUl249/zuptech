@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import { Plus } from "lucide-react";
+import { ListOrdered, Plus } from "lucide-react";
 import { slugify } from "@/lib/utils";
 import { useAdmin, type AdminProduct } from "@/lib/admin";
 import { createProduct, uploadProductPhoto } from "@/lib/admin-api";
@@ -18,6 +18,7 @@ import {
 import { ProductEditor } from "./product-editor";
 import { ProductRow } from "./product-row";
 import { emptyDraftProduct } from "./empty-product";
+import { CategoryOrderPanel, inStoreOrder } from "./category-order";
 
 /* ===== Products (catalog CRUD) ===== */
 
@@ -41,6 +42,7 @@ export function ProductsSection() {
   const [pendingPhotos, setPendingPhotos] = useState<File[]>([]);
   const [creating, setCreating] = useState(false);
   const [draftError, setDraftError] = useState<string | null>(null);
+  const [ordering, setOrdering] = useState(false);
 
   // Taken from the loaded taxonomy rather than derived from the products, so
   // a category with no products yet is still selectable.
@@ -68,7 +70,12 @@ export function ProductsSection() {
     setStockMax("");
   };
 
-  const rows = state.products.filter((p) => {
+  const oneCategory =
+    categoryFilter === NO_CATEGORY_FILTER
+      ? null
+      : (state.categories.find((c) => c.id === categoryFilter) ?? null);
+
+  const filtered = state.products.filter((p) => {
     const needle = q.trim().toLowerCase();
     const matchQ =
       !needle ||
@@ -95,6 +102,10 @@ export function ProductsSection() {
       matchQ && matchF && matchCat && matchPriceMin && matchPriceMax && matchStockMin && matchStockMax
     );
   });
+
+  // Filtered to one category, the table shows the storefront order, so the
+  // position the panel sets is the position the admin sees here.
+  const rows = oneCategory ? inStoreOrder(filtered) : filtered;
 
   const setProduct = (id: string, patch: Partial<AdminProduct>) =>
     update({
@@ -323,7 +334,21 @@ export function ProductsSection() {
         {filtersActive ? (
           <BtnGhost onClick={resetFilters}>Reset filters</BtnGhost>
         ) : null}
+        {oneCategory && !readOnly ? (
+          <BtnGhost onClick={() => setOrdering((o) => !o)}>
+            <ListOrdered className="h-4 w-4" aria-hidden /> Arrange storefront order
+          </BtnGhost>
+        ) : null}
       </div>
+
+      {oneCategory && ordering && !readOnly ? (
+        <CategoryOrderPanel
+          key={oneCategory.id}
+          categoryId={oneCategory.id}
+          categoryName={oneCategory.name}
+          onClose={() => setOrdering(false)}
+        />
+      ) : null}
 
       <Card className="px-2 py-2">
         <Table
@@ -359,6 +384,8 @@ export function ProductsSection() {
       <p className="text-xs leading-relaxed text-zup-soft">
         ★ Featured products appear in the home page&apos;s &ldquo;Featured products&rdquo;
         row, in the order they were added.
+        {" "}Pick one category to see and arrange the order its products appear in on the
+        storefront.
       </p>
     </div>
   );

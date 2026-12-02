@@ -1,9 +1,73 @@
 import { Elysia, t } from "elysia";
-import { productsQueryDto } from "../../dtos/products.dto";
+import { productsQueryDto, type ProductSort } from "../../dtos/products.dto";
+import { Prisma } from "../../generated/client";
 import { prisma } from "../../lib/db";
 import { DEFAULT_PAGE_SIZE, LIST_CAP } from "../../lib/rules";
 import { notFound } from "../../lib/http";
 import { productInclude, toPublicProduct } from "../../lib/serialize";
+
+/**
+ * Order for every sort that Prisma can express directly. Each ends on
+ * `createdAt desc` (then `id`) so ties never shuffle between pages.
+ *
+ * `recommended` is the admin's per-category order (Product.sort) — but only
+ * when exactly one category is filtered. Positions are per category, so in a
+ * mixed listing every category's #1 would tie with every other's; there the
+ * listing stays newest first, as it always was.
+ */
+function orderFor(
+  sort: Exclude<ProductSort, "priceLow" | "priceHigh">,
+  oneCategory: boolean,
+): Prisma.ProductOrderByWithRelationInput[] {
+  const newest: Prisma.ProductOrderByWithRelationInput[] = [{ createdAt: "desc" }, { id: "asc" }];
+  switch (sort) {
+    case "popular":
+      return [{ sold: "desc" }, ...newest];
+    case "rating":
+      return [{ rating: "desc" }, { sold: "desc" }, ...newest];
+    case "newest":
+      return newest;
+    case "recommended":
+      return oneCategory ? [{ sort: "asc" }, ...newest] : newest;
+  }
+}
+
+/** One page of visible products ordered by effective price, same filters as the route. */
+async function pageByPrice(args: {
+  dir: "asc" | "desc";
+  ids?: string[];
+  q?: string;
+  category?: string;
+  section?: string;
+  take: number;
+  skip: number;
+}) {
+  const conds: Prisma.Sql[] = [Prisma.sql`p."visible" = true`];
+  if (args.ids?.length) conds.push(Prisma.sql`p."id" IN (${Prisma.join(args.ids)})`);
+  if (args.q) conds.push(Prisma.sql`p."name" ILIKE ${"%" + args.q.replace(/[\\%_]/g, "\\$&") + "%"}`);
+  if (args.category) conds.push(Prisma.sql`c."name" = ${args.category}`);
+  if (args.section) conds.push(Prisma.sql`s."name" = ${args.section}`);
+  const dir = args.dir === "asc" ? Prisma.sql`ASC` : Prisma.sql`DESC`;
+
+  const rows = await prisma.$queryRaw<{ id: string }[]>`
+    SELECT p."id"
+    FROM "Product" p
+    JOIN "Category" c ON c."id" = p."categoryId"
+    JOIN "Section"  s ON s."id" = c."sectionId"
+    WHERE ${Prisma.join(conds, " AND ")}
+    ORDER BY CASE WHEN p."salePrice" > 0 THEN p."salePrice" ELSE p."price" END ${dir},
+             p."createdAt" DESC, p."id" ASC
+    LIMIT ${args.take} OFFSET ${args.skip}`;
+
+  const order = rows.map((r) => r.id);
+  if (order.length === 0) return [];
+  const found = await prisma.product.findMany({
+    where: { id: { in: order } },
+    include: productInclude,
+  });
+  const byId = new Map(found.map((p) => [p.id, p]));
+  return order.flatMap((id) => byId.get(id) ?? []);
+}
 
 /** Storefront catalog — only `visible` products, public fields only. */
 export const publicProducts = new Elysia({ name: "routes/public/products", detail: { tags: ["Storefront"] } })
@@ -48,16 +112,35 @@ export const publicProducts = new Elysia({ name: "routes/public/products", detai
        */
       const take = Math.min(query.limit ?? (ids?.length || DEFAULT_PAGE_SIZE), LIST_CAP);
 
-      const [products, total] = await Promise.all([
-        prisma.product.findMany({
-          where,
-          take,
-          skip: query.offset ?? 0,
-          orderBy: { createdAt: "desc" },
-          include: productInclude,
-        }),
-        prisma.product.count({ where }),
-      ]);
+      const sort: ProductSort = query.sort ?? "recommended";
+      const skip = query.offset ?? 0;
+
+      /*
+       * Price sorts order by what the customer pays — `salePrice` when a sale
+       * is set, else `price` (salePrice 0 = no sale; see salePriceFrom). That
+       * is an expression Prisma's orderBy cannot express, so those two sorts
+       * pick the page's ids in SQL and load the rows through Prisma as usual.
+       * Every other sort is a plain orderBy.
+       */
+      const products =
+        sort === "priceLow" || sort === "priceHigh"
+          ? await pageByPrice({
+              dir: sort === "priceLow" ? "asc" : "desc",
+              ids,
+              q,
+              category: query.category,
+              section: query.section,
+              take,
+              skip,
+            })
+          : await prisma.product.findMany({
+              where,
+              take,
+              skip,
+              orderBy: orderFor(sort, !!query.category),
+              include: productInclude,
+            });
+      const total = await prisma.product.count({ where });
 
       /*
        * The total rides in a header rather than wrapping the body in

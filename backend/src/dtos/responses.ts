@@ -93,6 +93,8 @@ export interface AdminProductDto extends PublicProductDto {
   stock: number;
   reserved: number;
   reorderAt: number;
+  /** Position inside its category; 0 = never placed. See Product.sort. */
+  sort: number;
   visible: boolean;
   featured: boolean;
   lowStock: boolean;

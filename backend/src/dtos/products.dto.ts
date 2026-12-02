@@ -103,6 +103,34 @@ export const productsQueryDto = t.Object({
   ids: t.Optional(t.String({ maxLength: 3000 })),
   limit: t.Optional(t.Integer({ minimum: 1, maximum: 200 })),
   offset: t.Optional(t.Integer({ minimum: 0 })),
+  /**
+   * Listing order, applied before paging so every page agrees with it. The
+   * shop used to sort only the 48 rows of the page it had, so "price: low to
+   * high" showed the cheapest of the newest 48, not the cheapest product.
+   * `recommended` (default) = the admin's order when one category is
+   * filtered, otherwise newest first.
+   */
+  sort: t.Optional(
+    t.Union([
+      t.Literal("recommended"),
+      t.Literal("newest"),
+      t.Literal("popular"),
+      t.Literal("priceLow"),
+      t.Literal("priceHigh"),
+      t.Literal("rating"),
+    ]),
+  ),
+});
+
+export type ProductSort = NonNullable<typeof productsQueryDto.static.sort>;
+
+/**
+ * A category's products in the order the storefront should show them. Ids
+ * left out keep their relative order after the listed ones, so a partial list
+ * (e.g. "move these three to the top") is valid.
+ */
+export const productOrderDto = t.Object({
+  ids: t.Array(t.String({ minLength: 1, maxLength: 64 }), { minItems: 1, maxItems: 2000 }),
 });
 
 /** One "buy N+, take ৳X off each unit" tier. Kept out of `productFields`,

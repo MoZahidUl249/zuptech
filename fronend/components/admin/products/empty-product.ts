@@ -34,6 +34,7 @@ export function emptyDraftProduct(): AdminProduct {
     stock: 0,
     reserved: 0,
     reorderAt: 0,
+    sort: 0,
     visible: false,
     description: "",
     photos: [],

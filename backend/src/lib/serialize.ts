@@ -191,6 +191,7 @@ export function toAdminProduct(
     stock: p.stock,
     reserved: p.reserved,
     reorderAt: p.reorderAt,
+    sort: p.sort,
     visible: p.visible,
     featured: featuredIds.includes(p.id),
     lowStock: isLowStock(p),
