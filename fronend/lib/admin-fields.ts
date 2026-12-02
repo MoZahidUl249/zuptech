@@ -48,6 +48,9 @@ export const ADMIN_FIELD_MAX: Record<string, number> = {
   hoursWeekday: 80,
   hoursWeekend: 80,
   hoursEmergency: 80,
+  facebookUrl: 300,
+  youtubeUrl: 300,
+  linkedinUrl: 300,
 };
 
 /**
@@ -80,6 +83,9 @@ export const ADMIN_FIELD_LABELS: Record<string, string> = {
   hoursEmergency: "Hours — emergency",
   warehouseName: "Warehouse name",
   warehouseAddress: "Warehouse address",
+  facebookUrl: "Facebook page link",
+  youtubeUrl: "YouTube channel link",
+  linkedinUrl: "LinkedIn page link",
 };
 
 /**

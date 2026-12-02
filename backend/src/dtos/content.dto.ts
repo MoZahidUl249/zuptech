@@ -74,6 +74,13 @@ export const updateContactDto = t.Object({
   hoursWeekday: t.String({ maxLength: 80 }),
   hoursWeekend: t.String({ maxLength: 80 }),
   hoursEmergency: t.String({ maxLength: 80 }),
+  // Blank or an https URL. Anything else would be rendered as a link on every
+  // page, so a typo'd or javascript: value is refused here. Optional, unlike
+  // the keys above, so an admin tab opened before these existed can still
+  // save (an omitted key leaves the stored link alone).
+  facebookUrl: t.Optional(t.String({ maxLength: 300, pattern: "^(https://[^\\s]+)?$" })),
+  youtubeUrl: t.Optional(t.String({ maxLength: 300, pattern: "^(https://[^\\s]+)?$" })),
+  linkedinUrl: t.Optional(t.String({ maxLength: 300, pattern: "^(https://[^\\s]+)?$" })),
 });
 
 export const updateIntegrationsDto = t.Object({

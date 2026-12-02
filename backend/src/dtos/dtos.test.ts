@@ -316,7 +316,22 @@ describe("site contact + copy DTOs", () => {
     hoursWeekday: "",
     hoursWeekend: "",
     hoursEmergency: "",
+    facebookUrl: "https://www.facebook.com/zupplus",
+    youtubeUrl: "",
+    linkedinUrl: "",
   };
+
+  test("social links: blank or https only", () => {
+    expect(Value.Check(updateContactDto, { ...contact, youtubeUrl: "https://youtube.com/@x" })).toBe(true);
+    for (const bad of ["javascript:alert(1)", "http://facebook.com/x", "facebook.com/x", "https://a b"]) {
+      expect(Value.Check(updateContactDto, { ...contact, facebookUrl: bad })).toBe(false);
+    }
+  });
+
+  test("social links may be omitted (an admin tab from before they existed)", () => {
+    const { facebookUrl: _f, youtubeUrl: _y, linkedinUrl: _l, ...older } = contact;
+    expect(Value.Check(updateContactDto, older)).toBe(true);
+  });
 
   test("the document as the live site stores it is accepted", () => {
     expect(Value.Check(updateContactDto, contact)).toBe(true);

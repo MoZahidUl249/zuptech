@@ -295,7 +295,9 @@ export async function loadAdminState(
       messages: messages.map((m) => ({ ...m, createdAt: shortDateTime(m.createdAt) })),
       slides,
       copy: config.copy,
-      contact: config.contact,
+      // An older backend's config lacks newer keys (e.g. the social links);
+      // fill them blank so the whole-object PUT stays complete.
+      contact: { ...emptyState().contact, ...config.contact },
       integrations,
       payments,
       couriers,

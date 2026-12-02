@@ -184,29 +184,41 @@ export function usePaymentOptions(): PaymentOption[] {
  *  DISTRICTS, used only as the pre-fetch/offline fallback. */
 /* ===== Contact info ===== */
 
+/**
+ * When the backend can't be reached: nothing. These used to be placeholders
+ * ("+880 17 0000 0000", "House 00, Road 00") — a fake number on a real shop.
+ * Every consumer hides a row whose value is blank.
+ */
 export const DEFAULT_CONTACT: SiteContact = {
-  phone: site.phone,
-  phoneDisplay: site.phoneDisplay,
-  hotline: "09612-345678",
-  email: site.email,
-  whatsapp: "8801700000000",
-  street: site.address.street,
-  city: site.address.city,
-  postalCode: site.address.postalCode,
-  hours: site.hours,
-  // Office-card fields: blank rather than invented. The contact page hides a
-  // row it has no value for, which is the honest failure mode when the backend
-  // is unreachable — a fabricated warehouse address is not.
+  phone: "",
+  phoneDisplay: "",
+  hotline: "",
+  email: "",
+  whatsapp: "",
+  street: "",
+  city: "",
+  postalCode: "",
+  hours: "",
   officeName: site.name,
   warehouseName: "",
   warehouseAddress: "",
   hoursWeekday: "",
   hoursWeekend: "",
   hoursEmergency: "",
+  facebookUrl: "",
+  youtubeUrl: "",
+  linkedinUrl: "",
 };
 
+/** A config from an older backend may lack newer keys; fill them blank. */
+let contactCache: { from: SiteContact; merged: SiteContact } | null = null;
+
 function getContactSnapshot(): SiteContact {
-  return config?.contact ?? DEFAULT_CONTACT;
+  const c = config?.contact;
+  if (!c) return DEFAULT_CONTACT;
+  if (contactCache?.from === c) return contactCache.merged;
+  contactCache = { from: c, merged: { ...DEFAULT_CONTACT, ...c } };
+  return contactCache.merged;
 }
 
 export function useSiteContact(): SiteContact {

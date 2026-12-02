@@ -86,7 +86,6 @@ const organizationJsonLd = {
   // — so every page told search engines a fake number and address. The real
   // ones live in the admin (Settings → Contact) and are published with this
   // same @id on /contact, which loads them; search engines merge the two.
-  sameAs: [site.social.facebook, site.social.youtube, site.social.linkedin],
 };
 
 const webSiteJsonLd = {

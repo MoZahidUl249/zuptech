@@ -90,12 +90,10 @@ export default async function ProductPage({
     // any other name (e.g. "eleactrical") was mislabelled to search engines.
     category: product.category ?? productSection(product) ?? undefined,
     brand: { "@type": "Brand", name: site.name },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.sold,
-      bestRating: 5,
-    },
+    // No aggregateRating. It claimed `reviewCount: product.sold` — units sold
+    // presented to Google as customer reviews, which the site doesn't collect.
+    // Google treats invented review markup as a policy violation (rich-result
+    // removal or a manual action). Add it back only from real reviews.
     offers: {
       "@type": "Offer",
       url: `${site.url}/products/${product.slug}`,

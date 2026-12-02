@@ -504,6 +504,10 @@ export interface SiteContact {
   hoursWeekday: string;
   hoursWeekend: string;
   hoursEmergency: string;
+  /** Social profile links; blank hides the link. https only (server-checked). */
+  facebookUrl: string;
+  youtubeUrl: string;
+  linkedinUrl: string;
 }
 
 export interface Integrations {
@@ -726,6 +730,9 @@ export function emptyState(): AdminState {
       hoursWeekday: "",
       hoursWeekend: "",
       hoursEmergency: "",
+      facebookUrl: "",
+      youtubeUrl: "",
+      linkedinUrl: "",
     },
     integrations: { gtmId: "", gtmEnabled: false },
     payments: [],

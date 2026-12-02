@@ -556,6 +556,11 @@ const CONTACT_FIELDS: { key: keyof SiteContact; label: string; hint?: string }[]
   { key: "hoursEmergency", label: "Hours — emergency", hint: "Emergency service · 24/7" },
   { key: "warehouseName", label: "Warehouse name" },
   { key: "warehouseAddress", label: "Warehouse address" },
+  // Blank hides the link on the site. https:// only (the server refuses
+  // anything else, since it becomes a link on every page).
+  { key: "facebookUrl", label: "Facebook page link", hint: "https://www.facebook.com/…" },
+  { key: "youtubeUrl", label: "YouTube channel link", hint: "https://www.youtube.com/@…" },
+  { key: "linkedinUrl", label: "LinkedIn page link", hint: "https://www.linkedin.com/company/…" },
 ];
 
 /** Phone, email and address. Lives on the Contact page screen, though the
@@ -568,7 +573,8 @@ export function ContactDetailsCard() {
     <Card className="px-5 py-5 sm:px-6">
       <h2 className="text-ui-base font-bold">Contact information</h2>
       <p className="mt-0.5 text-ui-sm text-zup-gray">
-        Shown in the site footer, the contact page and the floating WhatsApp button.
+        Shown in the site footer, the contact page and the floating WhatsApp button. Anything
+        left blank is hidden on the site.
       </p>
       <div className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
         {CONTACT_FIELDS.map((f) => {

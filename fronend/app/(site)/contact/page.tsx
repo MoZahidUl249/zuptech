@@ -76,6 +76,9 @@ function organizationContactJsonLd(c: SiteContact | undefined) {
     "@type": "Organization",
     "@id": `${site.url}/#organization`,
     ...(c.email ? { email: c.email } : {}),
+    ...([c.facebookUrl, c.youtubeUrl, c.linkedinUrl].some(Boolean)
+      ? { sameAs: [c.facebookUrl, c.youtubeUrl, c.linkedinUrl].filter(Boolean) }
+      : {}),
     ...(c.phone ? { telephone: c.phone } : {}),
     ...address,
     ...(c.phone
