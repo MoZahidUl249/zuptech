@@ -84,6 +84,8 @@ jobs:
                 n=$(grep -o "$needle" /tmp/page.html | wc -l); [ "$n" -gt 0 ] && printf '[%s x%s] ' "$needle" "$n"
               done; echo
             done
+            printf 'contact in site-config: '
+            curl -sk --resolve "$API:443:127.0.0.1" --max-time 15 "https://$API/api/site-config" | grep -o '"contact":{[^}]*}' | head -c 900; echo
             printf 'featuredIds in site-config: '
             curl -sk --resolve "$API:443:127.0.0.1" --max-time 15 "https://$API/api/site-config" | grep -o '"featuredIds":\[[^]]*\]' | head -c 200; echo
 
