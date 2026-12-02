@@ -9,6 +9,7 @@ import {
   applyStatusChange,
   asConcurrencyError,
   ensureDeliveryWarranties,
+  deliveredAtPatch,
   statusGuard,
 } from "../../lib/order-status";
 import { repriceOrderForZone } from "../../lib/pricing";
@@ -16,6 +17,7 @@ import { assertCan } from "../../lib/rbac";
 import { parseOrderStatus, LIST_CAP } from "../../lib/rules";
 import { adminOrderInclude, toAdminOrder, toOrderDetail } from "../../lib/serialize";
 import { staffGuard } from "./guard";
+import { afterOrderStatusChange } from "../../lib/billing";
 
 /** Relations the single-order detail view needs — see serialize.toOrderDetail. */
 const orderDetailInclude = {
@@ -184,6 +186,7 @@ export const adminOrders = new Elysia({ name: "routes/admin/orders", detail: { t
             (await applyStatusChange(tx, order, body.status, staffCtx, staffCtx.staff.username))
           ) {
             data.status = body.status;
+            Object.assign(data, deliveredAtPatch(from, body.status));
           }
 
           /*
@@ -308,6 +311,10 @@ export const adminOrders = new Elysia({ name: "routes/admin/orders", detail: { t
 
           if (body.status !== undefined) {
             await ensureDeliveryWarranties(tx, saved, body.status, staffCtx);
+            // Bill paid on delivery; bill + warranties voided on cancel.
+            if (data.status !== undefined) {
+              await afterOrderStatusChange(tx, order.id, from, body.status, staffCtx);
+            }
           }
 
           // Re-read so the response carries the events and warranties written above.

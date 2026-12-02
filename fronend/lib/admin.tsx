@@ -282,6 +282,25 @@ export type InvoiceStatus = "Draft" | "Issued" | "Paid" | "Void";
 export const INVOICE_STATUSES: InvoiceStatus[] = ["Draft", "Issued", "Paid", "Void"];
 
 /**
+ * Statuses a bill may move to from `current` (always including itself, so a
+ * select can show it). Mirrors planInvoiceStatus in backend/src/lib/billing.ts:
+ * Draft → Issued → Paid, Void at any point, Void final. The server enforces
+ * it; this only keeps refused choices out of the menu.
+ */
+export function nextInvoiceStatuses(current: InvoiceStatus): InvoiceStatus[] {
+  switch (current) {
+    case "Draft":
+      return ["Draft", "Issued", "Paid", "Void"];
+    case "Issued":
+      return ["Issued", "Paid", "Void"];
+    case "Paid":
+      return ["Paid", "Void"];
+    case "Void":
+      return ["Void"];
+  }
+}
+
+/**
  * Invoices carry no money of their own server-side — the amounts below are
  * copied off the order, which froze them at checkout.
  */

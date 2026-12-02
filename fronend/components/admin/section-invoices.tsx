@@ -7,6 +7,7 @@ import {
   useAdmin,
   taka,
   INVOICE_STATUSES,
+  nextInvoiceStatuses,
   type Invoice,
   type InvoiceStatus,
 } from "@/lib/admin";
@@ -81,7 +82,7 @@ export function InvoicesSection() {
             {readOnly ? null : (
               <ConfirmSelect
                 value={selected.status}
-                options={INVOICE_STATUSES}
+                options={nextInvoiceStatuses(selected.status)}
                 disabled={busy}
                 label="Invoice status"
                 onConfirm={(next) => setStatus(selected, next)}
@@ -186,7 +187,7 @@ export function InvoicesSection() {
                   ) : (
                     <ConfirmSelect
                       value={i.status}
-                      options={INVOICE_STATUSES}
+                      options={nextInvoiceStatuses(i.status)}
                       disabled={busy}
                       label={`Status of ${i.id}`}
                       onConfirm={(next) => setStatus(i, next)}

@@ -15,21 +15,31 @@ import { staffGuard } from "./guard";
 
 type Period = "week" | "month" | "year";
 
-/** Start of the local day, `offset` days from today. */
-function dayStart(offset = 0): Date {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + offset);
-  return d;
+/*
+ * Days and months are Dhaka days and months. They used to be the SERVER's
+ * local time — UTC in the container — so "today" began at 6am in Dhaka and an
+ * order placed at 2am landed on the previous day in every report.
+ * Bangladesh is UTC+6 all year (no daylight saving), so a fixed offset is
+ * exact; the labels format in Asia/Dhaka to match.
+ */
+const DHAKA_OFFSET_MS = 6 * 60 * 60 * 1000;
+const TZ = "Asia/Dhaka";
+
+/** Start of the Dhaka day, `offset` days from today, as a real instant. */
+export function dayStart(offset = 0, now: Date = new Date()): Date {
+  const d = new Date(now.getTime() + DHAKA_OFFSET_MS);
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCDate(d.getUTCDate() + offset);
+  return new Date(d.getTime() - DHAKA_OFFSET_MS);
 }
 
-/** Start of the local month, `offset` months from this one. */
-function monthStart(offset = 0): Date {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  d.setDate(1);
-  d.setMonth(d.getMonth() + offset);
-  return d;
+/** Start of the Dhaka month, `offset` months from this one. */
+export function monthStart(offset = 0, now: Date = new Date()): Date {
+  const d = new Date(now.getTime() + DHAKA_OFFSET_MS);
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + offset);
+  return new Date(d.getTime() - DHAKA_OFFSET_MS);
 }
 
 /** Percentage change, guarding the divide-by-zero case. */
@@ -42,14 +52,15 @@ function pctChange(current: number, previous: number): number {
 function bucketsFor(period: Period): { starts: Date[]; label: (d: Date) => string } {
   if (period === "year") {
     const starts = Array.from({ length: 25 }, (_, i) => monthStart(i - 24));
-    return { starts, label: (d) => d.toLocaleDateString("en-GB", { month: "short", year: "2-digit" }) };
+    return { starts, label: (d) => d.toLocaleDateString("en-GB", { month: "short", year: "2-digit", timeZone: TZ }) };
   }
   const days = period === "week" ? 7 : 30;
   const starts = Array.from({ length: days * 2 + 1 }, (_, i) => dayStart(i - days * 2));
-  return { starts, label: (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) };
+  return { starts, label: (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: TZ }) };
 }
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+const avg = (total: number, n: number) => (n > 0 ? Math.round(total / n) : 0);
 
 /** Add to a bucket, tolerating an out-of-range index instead of asserting. */
 const addAt = (xs: number[], i: number, by: number) => {
@@ -73,10 +84,21 @@ export const adminMetrics = new Elysia({ name: "routes/admin/metrics", detail: {
       const rangeStart = starts[0];
       if (!rangeStart) throw new Error(`bucketsFor("${period}") returned no buckets`);
 
-      const [orders, customers, products, openLeads, leadsToday, openPoCount, sections] =
+      /*
+       * Two order sets, because they answer different questions:
+       * - `orders` (placed, not cancelled, by createdAt) → order COUNTS.
+       * - `delivered` (by deliveredAt) → REVENUE. Money is in at delivery;
+       *   counting every non-cancelled order made unconfirmed "Processing"
+       *   orders look like income (owner's rule, 2026-12-02).
+       */
+      const [orders, delivered, customers, products, openLeads, leadsToday, openPoCount, sections] =
         await Promise.all([
           prisma.order.findMany({
             where: { createdAt: { gte: rangeStart }, status: { not: "Cancelled" } },
+            select: { createdAt: true },
+          }),
+          prisma.order.findMany({
+            where: { status: "Delivered", deliveredAt: { gte: rangeStart } },
             include: {
               items: {
                 include: {
@@ -98,6 +120,9 @@ export const adminMetrics = new Elysia({ name: "routes/admin/metrics", detail: {
 
       // ---- bucket the range: [0..bucketCount) = previous, rest = current ----
       const revenue = new Array<number>(bucketCount * 2).fill(0);
+      // Delivered orders per bucket — the divisor for average order value, so
+      // it divides delivered revenue by delivered orders, not by all placed.
+      const deliveredCounts = new Array<number>(bucketCount * 2).fill(0);
       const orderCounts = new Array<number>(bucketCount * 2).fill(0);
       const newCustomers = new Array<number>(bucketCount * 2).fill(0);
       const bucketIndex = (at: Date) => {
@@ -116,9 +141,14 @@ export const adminMetrics = new Elysia({ name: "routes/admin/metrics", detail: {
 
       for (const order of orders) {
         const i = bucketIndex(order.createdAt);
+        if (i >= 0) addAt(orderCounts, i, 1);
+      }
+      for (const order of delivered) {
+        if (!order.deliveredAt) continue;
+        const i = bucketIndex(order.deliveredAt);
         if (i < 0) continue;
         addAt(revenue, i, order.total);
-        addAt(orderCounts, i, 1);
+        addAt(deliveredCounts, i, 1);
         if (i >= bucketCount) {
           // Section revenue split, current period only.
           for (const item of order.items) {
@@ -153,15 +183,19 @@ export const adminMetrics = new Elysia({ name: "routes/admin/metrics", detail: {
       const twoWeeksAgo = dayStart(-13);
       const thisWeek = orders.filter((o) => o.createdAt >= weekAgo);
       const lastWeek = orders.filter((o) => o.createdAt >= twoWeeksAgo && o.createdAt < weekAgo);
-      const revThisWeek = sum(thisWeek.map((o) => o.total));
-      const revLastWeek = sum(lastWeek.map((o) => o.total));
+      const deliveredIn = (from: Date, to?: Date) =>
+        delivered.filter((o) => o.deliveredAt && o.deliveredAt >= from && (!to || o.deliveredAt < to));
+      const revThisWeek = sum(deliveredIn(weekAgo).map((o) => o.total));
+      const revLastWeek = sum(deliveredIn(twoWeeksAgo, weekAgo).map((o) => o.total));
 
       // ---- revenue, last 14 days (daily bars) ----
       const revenue14d = Array.from({ length: 14 }, (_, i) => {
         const from = dayStart(i - 13);
         const to = dayStart(i - 12);
-        const day = orders.filter((o) => o.createdAt >= from && o.createdAt < to);
-        return { date: from.toISOString().slice(0, 10), revenue: sum(day.map((o) => o.total)) };
+        const day = deliveredIn(from, to);
+        // The Dhaka calendar date (the instant `from` is 18:00 UTC the day before).
+        const date = new Date(from.getTime() + DHAKA_OFFSET_MS).toISOString().slice(0, 10);
+        return { date, revenue: sum(day.map((o) => o.total)) };
       });
 
       return {
@@ -180,17 +214,17 @@ export const adminMetrics = new Elysia({ name: "routes/admin/metrics", detail: {
           orders: current.orders,
           newCustomers: current.newCustomers,
           aov: current.revenue.map((r, i) => {
-            const orderCount = current.orders[i] ?? 0;
-            return orderCount > 0 ? Math.round(r / orderCount) : 0;
+            const n = deliveredCounts[bucketCount + i] ?? 0;
+            return n > 0 ? Math.round(r / n) : 0;
           }),
         },
         totals: {
           ...totals,
-          aov: totals.orders > 0 ? Math.round(totals.revenue / totals.orders) : 0,
+          aov: avg(totals.revenue, sum(deliveredCounts.slice(bucketCount))),
         },
         previousTotals: {
           ...previous,
-          aov: previous.orders > 0 ? Math.round(previous.revenue / previous.orders) : 0,
+          aov: avg(previous.revenue, sum(deliveredCounts.slice(0, bucketCount))),
         },
         categorySplit,
       };

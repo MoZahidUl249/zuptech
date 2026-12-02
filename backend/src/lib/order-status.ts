@@ -6,6 +6,7 @@ import { applyStatusTransition } from "./order-stock";
 import type { StaffContext } from "./rbac";
 import { parseOrderStatus, type OrderStatus } from "./rules";
 import { ensureWarranties } from "./warranty";
+import { afterOrderStatusChange } from "./billing";
 
 /**
  * The one place a placed order's status may change.
@@ -110,6 +111,17 @@ export async function ensureDeliveryWarranties(
  * "system" on every automated row makes the trail useless for telling them
  * apart.
  */
+/**
+ * `deliveredAt` follows the status: stamped when an order becomes Delivered,
+ * cleared if it leaves Delivered. Reports count revenue by this date.
+ */
+export function deliveredAtPatch(from: OrderStatus, to: OrderStatus) {
+  if (from === to) return {};
+  if (to === "Delivered") return { deliveredAt: new Date() };
+  if (from === "Delivered") return { deliveredAt: null };
+  return {};
+}
+
 export async function setOrderStatus(
   tx: Tx,
   orderId: string,
@@ -126,12 +138,14 @@ export async function setOrderStatus(
   if (!moved) return false;
 
   try {
+    const from = parseOrderStatus(order.status);
     const saved = await tx.order.update({
       where: statusGuard(order.id, order.status),
-      data: { status: to },
+      data: { status: to, ...deliveredAtPatch(from, to) },
       include: { items: true },
     });
     await ensureDeliveryWarranties(tx, saved, to, null);
+    await afterOrderStatusChange(tx, order.id, from, to, null);
   } catch (err) {
     asConcurrencyError(err);
   }
