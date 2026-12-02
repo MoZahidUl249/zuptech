@@ -42,7 +42,7 @@ jobs:
       BASE_URL: http://localhost:3001
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.3.14"
@@ -76,7 +76,7 @@ jobs:
       - name: API end-to-end flows
         run: bun test ./e2e/api.e2e.ts
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Browser checks (storefront phone/desktop, checkout, admin)
@@ -90,7 +90,7 @@ jobs:
         run: |
           echo "==== backend ===="; tail -n 200 /tmp/backend.log || true
           echo "==== frontend ===="; tail -n 120 /tmp/frontend.log || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: e2e-screenshots
