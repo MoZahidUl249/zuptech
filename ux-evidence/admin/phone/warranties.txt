@@ -1,0 +1,247 @@
+Warranties
+
+Manager
+Arif Hossain — Super Admin
+Support
+All statuses
+Active
+Expired
+Claimed
+Replaced
+Void
+Any date
+Expiring soon
+Past expiry
+
+24 of 24 records · 24 active
+
+WARRANTY	ORDER	PRODUCT	SERIAL	COVER	STATUS	
+sc-w-00000	sc-o-00000	Silent Controller 6605VA
+ZT-SC-00022 · ×1
+	Not recorded	10 Sep 2026	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00001	sc-o-00003	Heavy-duty Stabilizer 5502VA
+ZT-SC-00078 · ×4
+	Not recorded	10 Apr 2027	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00002	sc-o-00003	Industrial Stabilizer 7979VA
+ZT-SC-00054 · ×3
+	Not recorded	7 Sep 2026	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00003	sc-o-00004	Solar IPS 1549VA
+ZT-SC-00036 · ×2
+	Not recorded	12 Feb 2027	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00004	sc-o-00006	Compact Solar Panel 8342VA
+ZT-SC-00112 · ×5
+	Not recorded	15 Nov 2026	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00005	sc-o-00006	Silent Solar Panel 2228VA
+ZT-SC-00144 · ×1
+	Not recorded	30 Mar 2026	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00006	sc-o-00009	Industrial Stabilizer 8270VA
+ZT-SC-00095 · ×3
+	Not recorded	6 Oct 2028	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00007	sc-o-00009	Smart Inverter 7618VA
+ZT-SC-00110 · ×3
+	Not recorded	20 Mar 2028	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00008	sc-o-00010	Heavy-duty Inverter 6278VA
+ZT-SC-00079 · ×5
+	Not recorded	8 Apr 2027	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00009	sc-o-00010	Smart Charger 1915VA
+ZT-SC-00067 · ×1
+	Not recorded	12 Mar 2027	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00010	sc-o-00010	Industrial Battery 4173VA
+ZT-SC-00089 · ×1
+	Not recorded	20 Aug 2027	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00011	sc-o-00020	Solar Stabilizer 7706VA
+ZT-SC-00142 · ×2
+	Not recorded	7 Aug 2028	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00012	sc-o-00020	Smart IPS 3793VA
+ZT-SC-00055 · ×3
+	Not recorded	25 Jan 2027
+Expiring soon
+	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00013	sc-o-00020	Compact IPS 6606VA
+ZT-SC-00131 · ×3
+	Not recorded	3 Nov 2026	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00014	sc-o-00020	Compact Stabilizer 5388VA
+ZT-SC-00122 · ×2
+	Not recorded	7 Oct 2028	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00015	sc-o-00027	Heavy-duty Stabilizer 2368VA
+ZT-SC-00044 · ×3
+	Not recorded	25 Oct 2029	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00016	sc-o-00027	Smart Inverter 7618VA
+ZT-SC-00110 · ×2
+	Not recorded	17 Dec 2027	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00017	sc-o-00027	Industrial Inverter 6077VA
+ZT-SC-00093 · ×2
+	Not recorded	8 Dec 2026
+Expiring soon
+	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00018	sc-o-00029	Industrial Charger 7020VA
+ZT-SC-00037 · ×2
+	Not recorded	13 Nov 2026	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00019	sc-o-00029	Smart IPS 3793VA
+ZT-SC-00055 · ×4
+	Not recorded	3 Jan 2027
+Expiring soon
+	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00020	sc-o-00043	Rapid IPS 3210VA
+ZT-SC-00027 · ×3
+	Not recorded	30 Oct 2028	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00021	sc-o-00045	Smart Charger 5146VA
+ZT-SC-00075 · ×2
+	Not recorded	7 Oct 2027	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00022	sc-o-00045	Heavy-duty Battery 5062VA
+ZT-SC-00133 · ×2
+	Not recorded	25 Jul 2028	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+sc-w-00023	sc-o-00054	Solar Battery 6680VA
+ZT-SC-00009 · ×5
+	Not recorded	18 Aug 2029	
+Active
+Expired
+Claimed
+Replaced
+Void
+	Details
+1–24 of 24 warranties
+Rows
+25
+50
+100
+
+Cover is generated from each product's warranty period when its order is marked Delivered. Set that period on the product (Products → edit → Warranty months).

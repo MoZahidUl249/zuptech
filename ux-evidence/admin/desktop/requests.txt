@@ -1,0 +1,843 @@
+ZUP TECH
+
+ADMIN
+
+Today
+
+SALES
+
+Orders
+Bills
+Warranties
+Reports
+
+PRODUCTS
+
+Products
+Categories
+Stock
+
+PEOPLE
+
+Customers
+Service requests
+Business enquiries
+
+WEBSITE
+
+Home page
+Services page
+Industrial page
+Contact page
+Footer & tracking
+Campaign pages
+
+SETTINGS
+
+Payment
+Delivery
+Text messages
+Team
+
+SIGNED IN AS
+
+A
+
+Arif Hossain
+
+Super Admin
+
+Log out
+
+Service requests
+
+View as
+Manager
+Arif Hossain — Super Admin
+Support
+Service requests
+
+People who asked for a home service visit. Call them back and move them along.
+
+All
+95
+New
+15
+Contacted
+24
+Survey booked
+12
+Quoted
+13
+Won
+21
+Lost
+10
+Search by service, name or address…
+SERVICE	CUSTOMER	WHERE	STATUS
+Building Management System	Meridian Apartments	Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Kamal Ahmed	Chattogram	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	City Tower Ltd.	Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+33/11/0.45 kV Sub-Station	Delta Spinning Mills	Narayanganj	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Rahim & Co. Textiles	Gazipur	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00077	Road 26, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Smart Energy Management System	Load Test Enquiry 00067	Road 5, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00076	Road 27, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00063	Road 15, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00029	Road 8, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00009	Road 26, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00068	Road 10, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00027	Road 20, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Electrical Servicing & Installation Works	Load Test Enquiry 00032	Road 19, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00070	Road 6, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00050	Road 3, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00026	Road 25, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00059	Road 14, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00033	Road 5, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00086	Road 23, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00047	Road 30, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00065	Road 25, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+33/11/0.45 kV Sub-Station	Load Test Enquiry 00055	Road 27, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00078	Road 18, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00074	Road 28, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Smart Energy Management System	Load Test Enquiry 00000	Road 18, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Electrical Servicing & Installation Works	Load Test Enquiry 00083	Road 17, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00011	Road 28, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Smart Energy Management System	Load Test Enquiry 00022	Road 10, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00004	Road 18, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00082	Road 17, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00013	Road 2, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00038	Road 7, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00052	Road 18, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00030	Road 12, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00002	Road 13, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+33/11/0.45 kV Sub-Station	Load Test Enquiry 00039	Road 18, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00075	Road 21, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Smart Energy Management System	Load Test Enquiry 00025	Road 11, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00087	Road 14, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00085	Road 17, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+33/11/0.45 kV Sub-Station	Load Test Enquiry 00088	Road 6, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00005	Road 2, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00057	Road 3, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00058	Road 4, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+33/11/0.45 kV Sub-Station	Load Test Enquiry 00003	Road 1, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00046	Road 28, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+33/11/0.45 kV Sub-Station	Load Test Enquiry 00031	Road 2, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Smart Energy Management System	Load Test Enquiry 00028	Road 24, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Electrical Servicing & Installation Works	Load Test Enquiry 00072	Road 20, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00014	Road 18, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00041	Road 5, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00064	Road 3, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00080	Road 4, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Electrical Servicing & Installation Works	Load Test Enquiry 00062	Road 30, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00084	Road 22, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00053	Road 15, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00043	Road 7, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Smart Energy Management System	Load Test Enquiry 00024	Road 13, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Electrical Servicing & Installation Works	Load Test Enquiry 00071	Road 28, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00089	Road 25, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00012	Road 8, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+33/11/0.45 kV Sub-Station	Load Test Enquiry 00049	Road 18, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00066	Road 22, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00021	Road 19, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00016	Road 30, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00040	Road 13, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Smart Energy Management System	Load Test Enquiry 00001	Road 29, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00042	Road 1, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00015	Road 18, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00079	Road 13, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00061	Road 24, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00037	Road 3, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00017	Road 20, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00034	Road 17, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00054	Road 11, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00069	Road 11, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00036	Road 21, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Electrical Servicing & Installation Works	Load Test Enquiry 00020	Road 25, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Smart Energy Management System	Load Test Enquiry 00045	Road 4, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00056	Road 5, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00008	Road 16, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Lighting Automation System	Load Test Enquiry 00007	Road 14, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00023	Road 6, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00060	Road 2, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Electrical Servicing & Installation Works	Load Test Enquiry 00018	Road 7, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00010	Road 23, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Electrical Servicing & Installation Works	Load Test Enquiry 00048	Road 26, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+On Grid / Off Grid Solar System	Load Test Enquiry 00073	Road 28, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00081	Road 16, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Electrical Servicing & Installation Works	Load Test Enquiry 00051	Road 23, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Industrial & Commercial Solar System	Load Test Enquiry 00006	Road 1, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Fire Protection & Detection Works	Load Test Enquiry 00035	Road 13, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+33/11/0.45 kV Sub-Station	Load Test Enquiry 00019	Road 18, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+
+Building Management System	Load Test Enquiry 00044	Road 19, Dhaka	
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Contact messages
+
+Sent from the contact page. Reply by phone or email.
+
+No messages yet
+
+Anything sent through the contact form lands here.

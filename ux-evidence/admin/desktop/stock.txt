@@ -1,0 +1,572 @@
+ZUP TECH
+
+ADMIN
+
+Today
+
+SALES
+
+Orders
+Bills
+Warranties
+Reports
+
+PRODUCTS
+
+Products
+Categories
+Stock
+
+PEOPLE
+
+Customers
+Service requests
+Business enquiries
+
+WEBSITE
+
+Home page
+Services page
+Industrial page
+Contact page
+Footer & tracking
+Campaign pages
+
+SETTINGS
+
+Payment
+Delivery
+Text messages
+Team
+
+SIGNED IN AS
+
+A
+
+Arif Hossain
+
+Super Admin
+
+Log out
+
+Stock
+
+View as
+Manager
+Arif Hossain — Super Admin
+Support
+
+Total SKUs
+
+160
+
+144 live on store
+
+Stock value (cost)
+
+৳ 1,10,92,80,720
+
+34,867 units on hand
+
+Low stock
+
+3
+
+reorder soon
+
+Open purchase orders
+
+3
+
+1 SKU out of stock
+
+Stock
+Purchase orders
+Movements
+Suppliers
+All stock
+Low stock
+Out of stock
+SKU	PRODUCT	ON HAND	RESERVED	AVAILABLE	REORDER AT	STOCK VALUE	
+ZT-SC-00000	Hybrid Inverter 2729VA	264	31	233	17	৳ 64,12,560	
+Adjust
+
+ZT-SC-00001	Rapid Charger 2567VA	192	10	182	10	৳ 27,01,440	
+Adjust
+
+ZT-SC-00002	Smart Stabilizer 4168VA	280	25	255	8	৳ 91,33,600	
+Adjust
+
+ZT-SC-00003	Heavy-duty IPS 2706VA	328	18	310	23	৳ 73,70,160	
+Adjust
+
+ZT-SC-00004	Hybrid Stabilizer 1136VA	276	15	261	20	৳ 1,33,11,480	
+Adjust
+
+ZT-SC-00005	Industrial Battery 9488VA	235	29	206	12	৳ 10,03,450	
+Adjust
+
+ZT-SC-00006	Industrial UPS 3007VA	136	33	103	15	৳ 80,53,920	
+Adjust
+
+ZT-SC-00007	Rapid Inverter 6315VA	393	8	385	22	৳ 31,91,160	
+Adjust
+
+ZT-SC-00008	Industrial Inverter 1596VA	166	21	145	4	৳ 49,15,260	
+Adjust
+
+ZT-SC-00009	Solar Battery 6680VA	123	17	106	15	৳ 63,54,180	
+Adjust
+
+ZT-SC-00010	Compact Battery 9537VA	241	18	223	21	৳ 33,23,390	
+Adjust
+
+ZT-SC-00011	Rapid IPS 4193VA	315	3	312	11	৳ 15,43,500	
+Adjust
+
+ZT-SC-00012	Rapid Stabilizer 1944VA	96	8	88	16	৳ 52,68,480	
+Adjust
+
+ZT-SC-00013	Compact Charger 2146VA	209	12	197	13	৳ 1,00,21,550	
+Adjust
+
+ZT-SC-00014	Smart Solar Panel 7533VA	394	37	357	10	৳ 80,80,940	
+Adjust
+
+ZT-SC-00015	Compact Charger 3606VA	206	17	189	8	৳ 1,19,97,440	
+Adjust
+
+ZT-SC-00016	Industrial Battery 1317VA	177	11	166	4	৳ 17,59,380	
+Adjust
+
+ZT-SC-00017	Heavy-duty IPS 7593VA	237	12	225	16	৳ 1,20,94,110	
+Adjust
+
+ZT-SC-00018	Rapid UPS 5414VA	23	15	8	21	৳ 10,09,470	
+Adjust
+
+ZT-SC-00019	Silent Stabilizer 2157VA	243	18	225	23	৳ 90,32,310	
+Adjust
+
+ZT-SC-00020	Compact Charger 6770VA	272	12	260	23	৳ 33,12,960	
+Adjust
+
+ZT-SC-00021	Heavy-duty Solar Panel 9539VA	386	3	383	17	৳ 1,72,11,740	
+Adjust
+
+ZT-SC-00022	Silent Controller 6605VA	319	11	308	21	৳ 75,02,880	
+Adjust
+
+ZT-SC-00023	Silent IPS 7694VA	327	13	314	7	৳ 24,26,340	
+Adjust
+
+ZT-SC-00024	Hybrid Controller 9165VA	380	20	360	21	৳ 3,19,200	
+Adjust
+
+ZT-SC-00025	Smart Charger 8702VA	175	22	153	15	৳ 1,01,92,000	
+Adjust
+
+ZT-SC-00026	Hybrid Inverter 9327VA	353	9	344	9	৳ 1,51,71,940	
+Adjust
+
+ZT-SC-00027	Rapid IPS 3210VA	159	14	145	20	৳ 16,91,760	
+Adjust
+
+ZT-SC-00028	Silent Solar Panel 2271VA	297	19	278	25	৳ 1,22,03,730	
+Adjust
+
+ZT-SC-00029	Smart UPS 6728VA	419	24	395	22	৳ 86,23,020	
+Adjust
+
+ZT-SC-00030	Smart IPS 3079VA	339	8	331	10	৳ 1,63,26,240	
+Adjust
+
+ZT-SC-00031	Rapid Inverter 2798VA	318	17	301	17	৳ 1,01,72,820	
+Adjust
+
+ZT-SC-00032	Compact Charger 2536VA	221	18	203	8	৳ 1,20,20,190	
+Adjust
+
+ZT-SC-00033	Rapid Stabilizer 7441VA	255	43	212	18	৳ 53,19,300	
+Adjust
+
+ZT-SC-00034	Smart UPS 2309VA	61	25	36	9	৳ 14,60,340	
+Adjust
+
+ZT-SC-00035	Hybrid Stabilizer 5260VA	267	34	233	14	৳ 1,25,22,300	
+Adjust
+
+ZT-SC-00036	Solar IPS 1549VA	32	17	15	10	৳ 10,55,040	
+Adjust
+
+ZT-SC-00037	Industrial Charger 7020VA	169	13	156	10	৳ 35,84,490	
+Adjust
+
+ZT-SC-00038	Rapid Battery 9427VA	391	14	377	7	৳ 1,17,41,730	
+Adjust
+
+ZT-SC-00039	Heavy-duty Battery 3614VA	423	25	398	5	৳ 74,91,330	
+Adjust
+
+ZT-SC-00040	Smart Inverter 1316VA	275	18	257	5	৳ 3,85,000	
+Adjust
+
+ZT-SC-00041	Solar IPS 1962VA	140	28	112	18	৳ 67,91,400	
+Adjust
+
+ZT-SC-00042	Hybrid Inverter 7797VA	174	8	166	9	৳ 44,21,340	
+Adjust
+
+ZT-SC-00043	Smart Controller 4303VA	126	14	112	12	৳ 58,91,760	
+Adjust
+
+ZT-SC-00044	Heavy-duty Stabilizer 2368VA	259	17	242	23	৳ 1,29,99,210	
+Adjust
+
+ZT-SC-00045	Hybrid Inverter 5055VA	388	25	363	23	৳ 2,02,34,200	
+Adjust
+
+ZT-SC-00046	Solar Charger 4668VA	354	16	338	9	৳ 66,41,040	
+Adjust
+
+ZT-SC-00047	Heavy-duty Stabilizer 5310VA	355	20	335	4	৳ 2,07,24,900	
+Adjust
+
+ZT-SC-00048	Heavy-duty Charger 5606VA	126	16	110	3	৳ 67,82,580	
+Adjust
+
+ZT-SC-00049	Silent Charger 9657VA	329	8	321	13	৳ 47,67,210	
+Adjust
+
+ZT-SC-00050	Silent Battery 2398VA	270	29	241	17	৳ 1,63,29,600	
+Adjust
+
+ZT-SC-00051	Silent Inverter 3732VA	228	4	224	17	৳ 1,01,66,520	
+Adjust
+
+ZT-SC-00052	Heavy-duty Stabilizer 7087VA	213	12	201	10	৳ 38,31,870	
+Adjust
+
+ZT-SC-00053	Silent Battery 5340VA	293	36	257	5	৳ 7,58,870	
+Adjust
+
+ZT-SC-00054	Industrial Stabilizer 7979VA	255	21	234	5	৳ 1,45,83,450	
+Adjust
+
+ZT-SC-00055	Smart IPS 3793VA	153	18	135	12	৳ 54,29,970	
+Adjust
+
+ZT-SC-00056	Smart Controller 1503VA	348	15	333	4	৳ 4,38,480	
+Adjust
+
+ZT-SC-00057	Compact UPS 7215VA	173	4	169	10	৳ 34,63,460	
+Adjust
+
+ZT-SC-00058	Smart Stabilizer 7406VA	143	9	134	8	৳ 63,46,340	
+Adjust
+
+ZT-SC-00059	Compact Battery 8598VA	414	17	397	14	৳ 2,28,07,260	
+Adjust
+
+ZT-SC-00060	Industrial Charger 2141VA	210	10	200	14	৳ 22,93,200	
+Adjust
+
+ZT-SC-00061	Silent Charger 2564VA	417	20	397	19	৳ 1,62,00,450	
+Adjust
+
+ZT-SC-00062	Industrial IPS 6816VALOW	11	6	5	16	৳ 1,30,130	
+Reorder
+Adjust
+
+ZT-SC-00063	Compact Solar Panel 1710VA	357	15	342	13	৳ 24,74,010	
+Adjust
+
+ZT-SC-00064	Silent UPS 2616VA	302	25	277	11	৳ 21,98,560	
+Adjust
+
+ZT-SC-00065	Solar Charger 5244VA	415	15	400	13	৳ 2,41,11,500	
+Adjust
+
+ZT-SC-00066	Industrial Inverter 4704VA	83	29	54	23	৳ 49,84,980	
+Adjust
+
+ZT-SC-00067	Smart Charger 1915VA	307	9	298	10	৳ 28,58,170	
+Adjust
+
+ZT-SC-00068	Silent Inverter 4288VA	63	5	58	25	৳ 37,35,270	
+Adjust
+
+ZT-SC-00069	Silent UPS 9299VA	148	20	128	6	৳ 24,76,040	
+Adjust
+
+ZT-SC-00070	Industrial Charger 6550VA	37	16	21	14	৳ 22,22,220	
+Adjust
+
+ZT-SC-00071	Silent IPS 3039VA	221	16	205	21	৳ 33,56,990	
+Adjust
+
+ZT-SC-00072	Solar Controller 8940VA	31	9	22	4	৳ 5,38,160	
+Adjust
+
+ZT-SC-00073	Compact Solar Panel 8988VA	365	11	354	15	৳ 97,60,100	
+Adjust
+
+ZT-SC-00074	Heavy-duty Battery 9432VA	250	12	238	10	৳ 89,95,000	
+Adjust
+
+ZT-SC-00075	Smart Charger 5146VA	373	10	363	9	৳ 1,67,62,620	
+Adjust
+
+ZT-SC-00076	Hybrid IPS 3422VA	345	20	325	22	৳ 1,29,20,250	
+Adjust
+
+ZT-SC-00077	Solar Charger 7455VA	192	42	150	15	৳ 93,81,120	
+Adjust
+
+ZT-SC-00078	Heavy-duty Stabilizer 5502VA	197	12	185	8	৳ 49,36,820	
+Adjust
+
+ZT-SC-00079	Heavy-duty Inverter 6278VA	150	20	130	5	৳ 79,48,500	
+Adjust
+
+ZT-SC-00080	Silent Controller 4237VA	129	5	124	6	৳ 66,91,230	
+Adjust
+
+ZT-SC-00081	Compact Charger 6777VA	124	30	94	22	৳ 8,94,040	
+Adjust
+
+ZT-SC-00082	Hybrid UPS 7079VA	50	18	32	7	৳ 23,83,500	
+Adjust
+
+ZT-SC-00083	Industrial Solar Panel 1307VA	191	18	173	13	৳ 37,56,970	
+Adjust
+
+ZT-SC-00084	Hybrid IPS 3393VA	225	29	196	13	৳ 1,07,88,750	
+Adjust
+
+ZT-SC-00085	Compact UPS 3704VA	239	28	211	12	৳ 48,01,510	
+Adjust
+
+ZT-SC-00086	Rapid Solar Panel 6632VA	266	18	248	7	৳ 1,62,36,640	
+Adjust
+
+ZT-SC-00087	Industrial Solar Panel 7765VA	265	16	249	9	৳ 1,32,81,800	
+Adjust
+
+ZT-SC-00088	Compact Inverter 9451VA	133	27	106	19	৳ 35,28,490	
+Adjust
+
+ZT-SC-00089	Industrial Battery 4173VA	95	22	73	25	৳ 49,94,150	
+Adjust
+
+ZT-SC-00090	Heavy-duty IPS 3411VA	108	20	88	14	৳ 10,50,840	
+Adjust
+
+ZT-SC-00091	Rapid UPS 3104VA	218	8	210	19	৳ 1,27,42,100	
+Adjust
+
+ZT-SC-00092	Solar Solar Panel 7924VA	328	13	315	20	৳ 4,36,240	
+Adjust
+
+ZT-SC-00093	Industrial Inverter 6077VA	34	26	8	19	৳ 19,01,620	
+Adjust
+
+ZT-SC-00094	Hybrid Solar Panel 1859VA	216	47	169	17	৳ 1,25,34,480	
+Adjust
+
+ZT-SC-00095	Industrial Stabilizer 8270VA	134	13	121	17	৳ 63,59,640	
+Adjust
+
+ZT-SC-00096	Hybrid Charger 1377VA	388	17	371	16	৳ 1,20,04,720	
+Adjust
+
+ZT-SC-00097	Silent Charger 2540VA	164	25	139	17	৳ 1,37,760	
+Adjust
+
+ZT-SC-00098	Silent IPS 1162VA	181	14	167	17	৳ 49,28,630	
+Adjust
+
+ZT-SC-00099	Compact Solar Panel 6618VA	159	32	127	11	৳ 97,38,750	
+Adjust
+
+ZT-SC-00100	Heavy-duty Inverter 7535VA	188	23	165	21	৳ 1,08,04,360	
+Adjust
+
+ZT-SC-00101	Compact Battery 8874VA	347	6	341	4	৳ 61,45,370	
+Adjust
+
+ZT-SC-00102	Silent Solar Panel 4593VA	220	9	211	13	৳ 1,08,26,200	
+Adjust
+
+ZT-SC-00103	Silent Solar Panel 2908VA	58	15	43	8	৳ 19,00,080	
+Adjust
+
+ZT-SC-00104	Rapid UPS 4773VA	360	17	343	2	৳ 5,54,400	
+Adjust
+
+ZT-SC-00105	Silent Controller 8911VA	91	10	81	20	৳ 53,57,170	
+Adjust
+
+ZT-SC-00106	Heavy-duty Controller 1149VA	60	21	39	25	৳ 3,52,800	
+Adjust
+
+ZT-SC-00107	Smart Inverter 2319VA	76	22	54	24	৳ 37,18,680	
+Adjust
+
+ZT-SC-00108	Silent Controller 4508VA	215	15	200	24	৳ 80,81,850	
+Adjust
+
+ZT-SC-00109	Rapid Stabilizer 8558VA	290	22	268	23	৳ 57,04,300	
+Adjust
+
+ZT-SC-00110	Smart Inverter 7618VA	229	18	211	20	৳ 93,93,580	
+Adjust
+
+ZT-SC-00111	Solar IPS 3162VA	161	21	140	13	৳ 5,63,500	
+Adjust
+
+ZT-SC-00112	Compact Solar Panel 8342VA	54	22	32	10	৳ 1,89,000	
+Adjust
+
+ZT-SC-00113	Smart IPS 6700VA	152	21	131	5	৳ 58,73,280	
+Adjust
+
+ZT-SC-00114	Compact Solar Panel 3320VA	429	35	394	2	৳ 35,73,570	
+Adjust
+
+ZT-SC-00115	Hybrid Stabilizer 2252VA	162	16	146	20	৳ 42,97,860	
+Adjust
+
+ZT-SC-00116	Solar Controller 6357VA	303	7	296	18	৳ 1,28,10,840	
+Adjust
+
+ZT-SC-00117	Industrial Stabilizer 3695VA	306	24	282	18	৳ 1,01,53,080	
+Adjust
+
+ZT-SC-00118	Heavy-duty Charger 1704VA	322	20	302	5	৳ 27,94,960	
+Adjust
+
+ZT-SC-00119	Solar Charger 5668VA	177	14	163	6	৳ 46,09,080	
+Adjust
+
+ZT-SC-00120	Compact Controller 7019VA	69	21	48	23	৳ 21,68,670	
+Adjust
+
+ZT-SC-00121	Rapid UPS 5099VA	353	19	334	8	৳ 39,04,180	
+Adjust
+
+ZT-SC-00122	Compact Stabilizer 5388VA	155	24	131	22	৳ 92,22,500	
+Adjust
+
+ZT-SC-00123	Compact Controller 5972VA	181	8	173	13	৳ 32,68,860	
+Adjust
+
+ZT-SC-00124	Silent Inverter 1480VA	379	14	365	5	৳ 1,70,85,320	
+Adjust
+
+ZT-SC-00125	Compact IPS 4760VA	415	31	384	13	৳ 1,76,62,400	
+Adjust
+
+ZT-SC-00126	Smart Inverter 6593VA	336	26	310	20	৳ 1,60,64,160	
+Adjust
+
+ZT-SC-00127	Silent Stabilizer 2165VA	215	19	196	25	৳ 83,22,650	
+Adjust
+
+ZT-SC-00128	Heavy-duty IPS 7660VA	314	7	307	7	৳ 1,54,95,900	
+Adjust
+
+ZT-SC-00129	Solar Stabilizer 2919VA	319	12	307	5	৳ 1,07,40,730	
+Adjust
+
+ZT-SC-00130	Solar Inverter 5514VA	265	14	251	4	৳ 94,79,050	
+Adjust
+
+ZT-SC-00131	Compact IPS 6606VA	342	9	333	4	৳ 26,33,400	
+Adjust
+
+ZT-SC-00132	Smart Controller 3165VA	30	2	28	17	৳ 13,94,400	
+Adjust
+
+ZT-SC-00133	Heavy-duty Battery 5062VA	88	21	67	14	৳ 29,38,320	
+Adjust
+
+ZT-SC-00134	Silent Solar Panel 7677VA	275	7	268	21	৳ 41,96,500	
+Adjust
+
+ZT-SC-00135	Hybrid Stabilizer 9178VA	37	17	20	2	৳ 4,14,400	
+Adjust
+
+ZT-SC-00136	Hybrid Inverter 8396VA	247	23	224	2	৳ 1,49,90,430	
+Adjust
+
+ZT-SC-00137	Rapid Charger 9808VA	330	17	313	10	৳ 1,58,23,500	
+Adjust
+
+ZT-SC-00138	Smart Solar Panel 5174VA	381	20	361	3	৳ 1,58,15,310	
+Adjust
+
+ZT-SC-00139	Solar Charger 3627VA	304	10	294	19	৳ 1,64,06,880	
+Adjust
+
+ZT-SC-00140	Rapid UPS 5771VA	19	16	3	6	৳ 5,53,280	
+Adjust
+
+ZT-SC-00141	Industrial UPS 4406VA	378	23	355	15	৳ 2,30,46,660	
+Adjust
+
+ZT-SC-00142	Solar Stabilizer 7706VA	337	26	311	10	৳ 1,41,06,820	
+Adjust
+
+ZT-SC-00143	Smart UPS 8032VA	90	27	63	6	৳ 25,83,000	
+Adjust
+
+ZT-SC-00144	Silent Solar Panel 2228VA	160	15	145	11	৳ 91,84,000	
+Adjust
+
+ZT-SC-00145	Industrial Charger 7123VA	152	20	132	6	৳ 16,17,280	
+Adjust
+
+ZT-SC-00146	Industrial Battery 2671VA	104	17	87	19	৳ 22,27,680	
+Adjust
+
+ZT-SC-00147	Heavy-duty Stabilizer 1787VA	393	31	362	14	৳ 1,47,45,360	
+Adjust
+
+ZT-SC-00148	Industrial Stabilizer 9839VA	269	35	234	20	৳ 1,06,38,950	
+Adjust
+
+ZT-SC-00149	Rapid Stabilizer 7808VA	93	28	65	15	৳ 11,26,230	
+Adjust
+
+ZT-MCB-400	MCCB Breaker 400A 3-Pole	41	0	41	10	৳ 5,82,200	
+Adjust
+
+ZT-FLD-100	LED Flood Light 100W IP66	96	4	92	30	৳ 1,63,200	
+Adjust
+
+ZT-VPR-40	Voltage Protector 220V 40APO OPEN	230	12	218	50	৳ 2,53,000	
+Adjust
+
+ZT-ATS-63	Automatic Transfer Switch 63AOUTPO OPEN	0	0	0	6	৳ 0	
+Adjust
+
+ZT-SOL-10K	Industrial Solar Kit 10 kW	4	1	3	2	৳ 20,80,000	
+Adjust
+
+ZT-PNL-LT	LT Switchgear Panel (Custom)	5	0	5	2	৳ 5,60,000	
+Adjust
+
+ZT-TRF-200	200 kVA Distribution TransformerLOW	2	1	1	2	৳ 8,20,000	
+Reorder
+Adjust
+
+ZT-STB-30K	3-Phase Voltage Stabilizer 30 kVALOW	3	0	3	3	৳ 2,28,000	
+Reorder
+Adjust
+
+ZT-SHS-500	Solar Home System 500WPO OPEN	8	1	7	4	৳ 3,60,000	
+Adjust
+
+ZT-IPS-1000	1000VA IPS + Battery Combo	14	3	11	5	৳ 4,76,000	
+Adjust

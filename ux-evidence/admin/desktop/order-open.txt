@@ -1,0 +1,132 @@
+ZUP TECH
+
+ADMIN
+
+Today
+
+SALES
+
+Orders
+Bills
+Warranties
+Reports
+
+PRODUCTS
+
+Products
+Categories
+Stock
+
+PEOPLE
+
+Customers
+Service requests
+Business enquiries
+
+WEBSITE
+
+Home page
+Services page
+Industrial page
+Contact page
+Footer & tracking
+Campaign pages
+
+SETTINGS
+
+Payment
+Delivery
+Text messages
+Team
+
+SIGNED IN AS
+
+A
+
+Arif Hossain
+
+Super Admin
+
+Log out
+
+Orders
+
+View as
+Manager
+Arif Hossain — Super Admin
+Support
+Back to orders
+ZT-10242
+Processing
+7 Dec, 14:45
+
+CUSTOMER
+
+UX Audit Buyer
+
+01719003847
+
+House 9, Road 9, Mirpur, Dhaka, Inside Dhaka
+
+PAYMENT
+
+Cash on Delivery
+
+Inside Dhaka
+
+Change to Outside Dhaka
+ITEM	SKU	QTY	UNIT PRICE	AMOUNT
+1000VA IPS + Battery Combo	ZT-IPS-1000	1	৳ 38,250	৳ 38,250
+Goods
+৳ 38,250
+Delivery
+৳ 150
+Installation
+৳ 500
+Total
+৳ 38,900
+Adjust charges…
+Handling this order
+Needs confirming
+With the courier
+On the way
+Delivered
+
+Check the customer's details above, then say how this order is going out. Every order needs a courier — use Own delivery if your own rider is taking it.
+
+How is it being delivered?
+Choose…
+Own delivery
+Other courier
+Note for whoever carries it
+Confirm & hand to courier
+Choose how this order will be delivered first.
+Cancel this order
+
+Invoice
+
+Create invoice
+
+No invoice raised for this order yet.
+
+Warranty
+
+0 records
+
+Warranty cover starts at delivery, so nothing is registered yet.
+
+PREPARED BY
+
+Unassigned
+
+Unassigned
+Arif Hossain
+Nusrat Jahan
+Rakib Khan
+Claim this order
+
+TIMELINE
+
+Order placed on the storefront · Cash on Delivery
+
+7 Dec, 14:45 · Customer

@@ -1,0 +1,1361 @@
+Service requests
+
+Manager
+Arif Hossain — Super Admin
+Support
+Service requests
+
+People who asked for a home service visit. Call them back and move them along.
+
+All
+95
+New
+15
+Contacted
+24
+Survey booked
+12
+Quoted
+13
+Won
+21
+Lost
+10
+Search by service, name or address…
+SERVICE
+Building Management System
+CUSTOMER
+Meridian Apartments
+WHERE
+Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Kamal Ahmed
+WHERE
+Chattogram
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+City Tower Ltd.
+WHERE
+Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+33/11/0.45 kV Sub-Station
+CUSTOMER
+Delta Spinning Mills
+WHERE
+Narayanganj
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Rahim & Co. Textiles
+WHERE
+Gazipur
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00077
+WHERE
+Road 26, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Smart Energy Management System
+CUSTOMER
+Load Test Enquiry 00067
+WHERE
+Road 5, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00076
+WHERE
+Road 27, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00063
+WHERE
+Road 15, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00029
+WHERE
+Road 8, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00009
+WHERE
+Road 26, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00068
+WHERE
+Road 10, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00027
+WHERE
+Road 20, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Electrical Servicing & Installation Works
+CUSTOMER
+Load Test Enquiry 00032
+WHERE
+Road 19, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00070
+WHERE
+Road 6, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00050
+WHERE
+Road 3, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00026
+WHERE
+Road 25, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00059
+WHERE
+Road 14, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00033
+WHERE
+Road 5, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00086
+WHERE
+Road 23, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00047
+WHERE
+Road 30, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00065
+WHERE
+Road 25, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+33/11/0.45 kV Sub-Station
+CUSTOMER
+Load Test Enquiry 00055
+WHERE
+Road 27, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00078
+WHERE
+Road 18, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00074
+WHERE
+Road 28, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Smart Energy Management System
+CUSTOMER
+Load Test Enquiry 00000
+WHERE
+Road 18, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Electrical Servicing & Installation Works
+CUSTOMER
+Load Test Enquiry 00083
+WHERE
+Road 17, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00011
+WHERE
+Road 28, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Smart Energy Management System
+CUSTOMER
+Load Test Enquiry 00022
+WHERE
+Road 10, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00004
+WHERE
+Road 18, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00082
+WHERE
+Road 17, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00013
+WHERE
+Road 2, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00038
+WHERE
+Road 7, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00052
+WHERE
+Road 18, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00030
+WHERE
+Road 12, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00002
+WHERE
+Road 13, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+33/11/0.45 kV Sub-Station
+CUSTOMER
+Load Test Enquiry 00039
+WHERE
+Road 18, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00075
+WHERE
+Road 21, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Smart Energy Management System
+CUSTOMER
+Load Test Enquiry 00025
+WHERE
+Road 11, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00087
+WHERE
+Road 14, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00085
+WHERE
+Road 17, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+33/11/0.45 kV Sub-Station
+CUSTOMER
+Load Test Enquiry 00088
+WHERE
+Road 6, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00005
+WHERE
+Road 2, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00057
+WHERE
+Road 3, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00058
+WHERE
+Road 4, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+33/11/0.45 kV Sub-Station
+CUSTOMER
+Load Test Enquiry 00003
+WHERE
+Road 1, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00046
+WHERE
+Road 28, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+33/11/0.45 kV Sub-Station
+CUSTOMER
+Load Test Enquiry 00031
+WHERE
+Road 2, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Smart Energy Management System
+CUSTOMER
+Load Test Enquiry 00028
+WHERE
+Road 24, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Electrical Servicing & Installation Works
+CUSTOMER
+Load Test Enquiry 00072
+WHERE
+Road 20, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00014
+WHERE
+Road 18, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00041
+WHERE
+Road 5, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00064
+WHERE
+Road 3, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00080
+WHERE
+Road 4, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Electrical Servicing & Installation Works
+CUSTOMER
+Load Test Enquiry 00062
+WHERE
+Road 30, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00084
+WHERE
+Road 22, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00053
+WHERE
+Road 15, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00043
+WHERE
+Road 7, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Smart Energy Management System
+CUSTOMER
+Load Test Enquiry 00024
+WHERE
+Road 13, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Electrical Servicing & Installation Works
+CUSTOMER
+Load Test Enquiry 00071
+WHERE
+Road 28, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00089
+WHERE
+Road 25, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00012
+WHERE
+Road 8, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+33/11/0.45 kV Sub-Station
+CUSTOMER
+Load Test Enquiry 00049
+WHERE
+Road 18, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00066
+WHERE
+Road 22, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00021
+WHERE
+Road 19, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00016
+WHERE
+Road 30, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00040
+WHERE
+Road 13, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Smart Energy Management System
+CUSTOMER
+Load Test Enquiry 00001
+WHERE
+Road 29, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00042
+WHERE
+Road 1, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00015
+WHERE
+Road 18, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00079
+WHERE
+Road 13, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00061
+WHERE
+Road 24, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00037
+WHERE
+Road 3, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00017
+WHERE
+Road 20, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00034
+WHERE
+Road 17, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00054
+WHERE
+Road 11, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00069
+WHERE
+Road 11, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00036
+WHERE
+Road 21, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Electrical Servicing & Installation Works
+CUSTOMER
+Load Test Enquiry 00020
+WHERE
+Road 25, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Smart Energy Management System
+CUSTOMER
+Load Test Enquiry 00045
+WHERE
+Road 4, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00056
+WHERE
+Road 5, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00008
+WHERE
+Road 16, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Lighting Automation System
+CUSTOMER
+Load Test Enquiry 00007
+WHERE
+Road 14, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00023
+WHERE
+Road 6, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00060
+WHERE
+Road 2, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Electrical Servicing & Installation Works
+CUSTOMER
+Load Test Enquiry 00018
+WHERE
+Road 7, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00010
+WHERE
+Road 23, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Electrical Servicing & Installation Works
+CUSTOMER
+Load Test Enquiry 00048
+WHERE
+Road 26, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+On Grid / Off Grid Solar System
+CUSTOMER
+Load Test Enquiry 00073
+WHERE
+Road 28, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00081
+WHERE
+Road 16, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Electrical Servicing & Installation Works
+CUSTOMER
+Load Test Enquiry 00051
+WHERE
+Road 23, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Industrial & Commercial Solar System
+CUSTOMER
+Load Test Enquiry 00006
+WHERE
+Road 1, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Fire Protection & Detection Works
+CUSTOMER
+Load Test Enquiry 00035
+WHERE
+Road 13, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+33/11/0.45 kV Sub-Station
+CUSTOMER
+Load Test Enquiry 00019
+WHERE
+Road 18, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+SERVICE
+Building Management System
+CUSTOMER
+Load Test Enquiry 00044
+WHERE
+Road 19, Dhaka
+STATUS
+New
+Contacted
+Survey booked
+Quoted
+Won
+Lost
+Open
+Contact messages
+
+Sent from the contact page. Reply by phone or email.
+
+No messages yet
+
+Anything sent through the contact form lands here.

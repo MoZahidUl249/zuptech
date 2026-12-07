@@ -1,0 +1,101 @@
+ZUP TECH
+
+ADMIN
+
+Today
+
+SALES
+
+Orders
+Bills
+Warranties
+Reports
+
+PRODUCTS
+
+Products
+Categories
+Stock
+
+PEOPLE
+
+Customers
+Service requests
+Business enquiries
+
+WEBSITE
+
+Home page
+Services page
+Industrial page
+Contact page
+Footer & tracking
+Campaign pages
+
+SETTINGS
+
+Payment
+Delivery
+Text messages
+Team
+
+SIGNED IN AS
+
+A
+
+Arif Hossain
+
+Super Admin
+
+Log out
+
+Contact page
+
+View as
+Manager
+Arif Hossain — Super Admin
+Support
+Contact page wording
+
+Leave a field blank to use the site's built-in wording (shown as the placeholder).
+
+Page heading
+Form heading
+Office card heading
+Service line number
+Tenders email
+
+Nothing is sent until you press Save at the bottom of the screen.
+
+Contact information
+
+Shown in the site footer, the contact page and the floating WhatsApp button. Anything left blank is hidden on the site.
+
+Phone (dialable)
+Phone (as shown)
+Hotline (printed on invoices)
+Email
+WhatsApp number (digits)
+Street address
+City
+Postal code
+Opening hours (short form)
+Office name
+Hours — weekdays
+Hours — weekend
+Hours — emergency
+Warehouse name
+Warehouse address
+Facebook page link
+YouTube channel link
+LinkedIn page link
+
+Nothing is sent until you press Save at the bottom of the screen.
+
+People
+
+Shown on the contact page under the office details. Real, consented names and photos only — the section stays hidden while this is empty.
+
+Add person
+
+Nobody added yet — the contact page shows no team section until you add someone.

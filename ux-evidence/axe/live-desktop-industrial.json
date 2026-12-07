@@ -1,0 +1,75 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 16,
+  "nodes": [
+   {
+    "target": ".mt-auto",
+    "html": "<p class=\"mt-auto text-[12.5px] leading-relaxed text-zup-soft\">Looking for home or small-business service instead?<!-- --> <a href=\"/services\" class=\"font-semibold text-zup-blue underline-offset-2 hover:underline\">Book a",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".bg-\\[\\#FAFBFC\\] > label:nth-child(1) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Service required</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.13 (foreground color: #8a8f98, background color: #fafbfc, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".sm\\:grid-cols-2.grid-cols-1.gap-4:nth-child(2) > label:nth-child(1) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Company</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.13 (foreground color: #8a8f98, background color: #fafbfc, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".sm\\:grid-cols-2.grid-cols-1.gap-4:nth-child(2) > label:nth-child(2) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Sector</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.13 (foreground color: #8a8f98, background color: #fafbfc, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".sm\\:grid-cols-2.grid-cols-1.gap-4:nth-child(3) > label:nth-child(1) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Contact person</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.13 (foreground color: #8a8f98, background color: #fafbfc, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".sm\\:grid-cols-2.grid-cols-1.gap-4:nth-child(3) > label:nth-child(2) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Designation</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.13 (foreground color: #8a8f98, background color: #fafbfc, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "heading-order",
+  "impact": "moderate",
+  "help": "Heading levels should only increase by one",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "article:nth-child(1) > .py-5.sm\\:px-7.sm\\:py-7 > h3",
+    "html": "<h3 class=\"text-[18px] font-bold leading-snug tracking-[-0.01em] text-zup-body sm:text-[21px]\">33/11/0.415 kv Sub-Station</h3>",
+    "why": "Fix any of the following:\n  Heading order invalid"
+   }
+  ]
+ },
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "help": "Elements must have their visible text as part of their accessible name",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "a[aria-label=\"Account\"]",
+    "html": "<a aria-label=\"Account\" class=\"flex items-center gap-1.5 p-2 transition-opacity hover:opacity-75\" href=\"/account\">",
+    "why": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   }
+  ]
+ }
+]

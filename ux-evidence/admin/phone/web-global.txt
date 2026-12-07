@@ -1,0 +1,19 @@
+Footer & tracking
+
+Manager
+Arif Hossain — Super Admin
+Support
+Footer wording
+
+Shown at the bottom of every page. Leave it blank to use the site's built-in wording.
+
+Footer description
+
+Nothing is sent until you press Save at the bottom of the screen.
+
+Google Tag Manager
+
+Paste your container id to load GTM on the storefront. Nothing loads while this is off or the id is invalid.
+
+Off
+Container ID

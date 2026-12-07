@@ -1,0 +1,44 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 9,
+  "nodes": [
+   {
+    "target": ".md\\:order-1 > .tracking-\\[0\\.06em\\].uppercase.text-zup-soft",
+    "html": "<span class=\"text-xs font-semibold uppercase tracking-[0.06em] text-zup-soft\">Full Solar System</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".text-\\[13px\\].text-zup-soft",
+    "html": "<span class=\"text-[13px] text-zup-soft\">★ <!-- -->0<!-- --> · <!-- -->0<!-- --> sold</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".mt-2",
+    "html": "<p class=\"mt-2 text-[13.5px] font-semibold text-zup-green-dark\">In stock · 50 available</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.98 (foreground color: #178f47, background color: #fafafb, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".gap-2 > .tracking-\\[0\\.06em\\].uppercase.text-zup-soft",
+    "html": "<span class=\"text-xs font-bold uppercase tracking-[0.06em] text-zup-soft\">Quantity</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".min-h-13.bg-zup-orange.active\\:scale-\\[\\.98\\]",
+    "html": "<button type=\"button\" class=\"min-h-13 min-w-0 flex-1 rounded-[2px] bg-zup-orange text-[15px] font-bold text-white active:scale-[.98]\">Buy Now</button>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".text-\\[clamp\\(7px\\,calc\\(7\\.6cqi_-_3\\.2px\\)\\,11\\.5px\\)\\]",
+    "html": "<span class=\"whitespace-nowrap text-[clamp(7px,calc(7.6cqi_-_3.2px),11.5px)] text-zup-soft line-through\">৳ 54,000</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 7.2pt (9.568px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ }
+]

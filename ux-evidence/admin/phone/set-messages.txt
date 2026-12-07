@@ -1,0 +1,65 @@
+Text messages
+
+Manager
+Arif Hossain — Super Admin
+Support
+
+Texting
+
+Off
+
+Messages switched on
+
+0 / 4
+
+Account
+
+Not set up
+
+Nothing sends until this is filled in
+
+Send text messages
+
+The master switch. Off means nothing is sent, whatever the individual messages below say.
+
+Off
+
+Fill in the MiM SMS account below first. Until then messages are written to the server log instead of being sent, so nothing is lost and nothing is charged.
+
+Password reset code
+
+Customers sign in with a phone number and most never give an email, so without this their password reset does nothing at all.
+
+123456 is your ZUP TECH password reset code. It expires in 10 minutes…
+
+Order placed
+
+Sent the moment checkout succeeds — the message that stops a customer wondering whether it went through.
+
+ZUP TECH: we have your order ZT-10241 for BDT 42,500. We will call you…
+
+On its way
+
+Sent when the order is handed to a courier. Carries the tracking number when there is one.
+
+ZUP TECH: order ZT-10241 is on its way with Steadfast. Tracking: TRK123.
+
+Delivered
+
+A thank-you when the parcel is marked delivered. The least load-bearing of the four — off by default.
+
+ZUP TECH: order ZT-10241 has been delivered. Thank you for shopping with us.
+
+MiM SMS account
+
+From your MiM SMS portal. The API key is generated under Developer Options; the sender name must match one already approved on the account, or every message is rejected.
+
+Username (portal email)
+Sender name
+API key
+Show
+API address
+
+Leave as-is unless MiM SMS tells you otherwise.
+
+Nothing is sent until you press Save at the bottom of the screen — including the API key. What you see here is a mask, never the real credential.

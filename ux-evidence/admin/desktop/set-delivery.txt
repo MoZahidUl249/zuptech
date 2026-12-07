@@ -1,0 +1,129 @@
+ZUP TECH
+
+ADMIN
+
+Today
+
+SALES
+
+Orders
+Bills
+Warranties
+Reports
+
+PRODUCTS
+
+Products
+Categories
+Stock
+
+PEOPLE
+
+Customers
+Service requests
+Business enquiries
+
+WEBSITE
+
+Home page
+Services page
+Industrial page
+Contact page
+Footer & tracking
+Campaign pages
+
+SETTINGS
+
+Payment
+Delivery
+Text messages
+Team
+
+SIGNED IN AS
+
+A
+
+Arif Hossain
+
+Super Admin
+
+Log out
+
+Delivery
+
+View as
+Manager
+Arif Hossain — Super Admin
+Support
+
+Ways to deliver
+
+2
+
+Integrated couriers
+
+0
+
+On live credentials
+
+0
+
+Own delivery
+
+Own delivery · 0 shipment(s)
+
+On
+Name
+Environment
+Live
+Test
+
+Nothing to configure — your own rider carries it, and staff move the delivery along by hand from the order.
+
+Steadfast
+
+Integrated courier · steadfast · 0 shipment(s)
+
+Off
+Name
+Environment
+Live
+Test
+
+Steadfast has no separate test server — this only records which account these credentials belong to.
+
+API key
+
+From your Steadfast merchant panel, under API settings.
+
+Secret key
+Show
+
+Issued beside the API key. Treat it like a password.
+
+API address
+
+Leave as-is unless Steadfast tells you otherwise.
+
+Tracking page
+
+{code} is replaced with the tracking number. Leave empty if the courier has no tracking page — a broken link reads to a customer as a lost parcel.
+
+Check credentials
+
+Asks Steadfast whether the saved credentials work. Save first if you have just edited them — nothing is shipped either way.
+
+Other courier
+
+Other courier · 0 shipment(s)
+
+On
+Name
+Environment
+Live
+Test
+Tracking page
+
+{code} is replaced with the tracking number. Leave empty if the courier has no tracking page — a broken link reads to a customer as a lost parcel.
+
+Nothing is sent until you press Save at the bottom of the screen — including courier credentials.

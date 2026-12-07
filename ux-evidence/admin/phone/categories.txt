@@ -1,0 +1,48 @@
+Categories
+
+Manager
+Arif Hossain — Super Admin
+Support
+Catalog structure
+
+Every product belongs to exactly one category, and reaches its section through it. A category can only be deleted once nothing points at it.
+
+Product order in the shop's All products view · 160 not placed (shown last)
+Order “All products”
+New section
+Add section
+Home
+—
+Backup
+30 products · 30 not placed (shown last)
+Order products
+Logo
+—
+Lighting
+35 products · 35 not placed (shown last)
+Order products
+Logo
+Industrial
+—
+Protection
+30 products · 30 not placed (shown last)
+Order products
+Logo
+—
+Solar
+23 products · 23 not placed (shown last)
+Order products
+Logo
+—
+Switchgear
+42 products · 42 not placed (shown last)
+Order products
+Logo
+Add a category
+Name
+Section
+Home
+Industrial
+Add category
+
+Category names are globally unique — that is what lets a product reach its section in one hop.

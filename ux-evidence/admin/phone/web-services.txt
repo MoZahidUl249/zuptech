@@ -1,0 +1,290 @@
+Services page
+
+Manager
+Arif Hossain — Super Admin
+Support
+Services page banners
+
+These rotate in the banner at the top of the services page, in the order shown. They belong to this page only — the other pages have their own, and nothing you change here touches them. Each is a wide image with one button; 2000×800 works well. JPG, PNG, WebP or GIF, under 8 MB, ideally 200–400 KB.
+
+Add slide
+
+No active slides with an image — this page falls back to its built-in banner.
+
+Services page wording
+
+Leave a field blank to use the site's built-in wording (shown as the placeholder).
+
+Hero headline (screen readers & search)
+
+Nothing is sent until you press Save at the bottom of the screen.
+
+Service cards
+
+The bookable service cards on the services page. Customers pick one of these when they book, so a card with enquiries attached can't be deleted. The home page has its own separate cards.
+
+Add service
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Occupancy sensors
+Scheduling & scenes
+Daylight harvesting
+DALI / KNX
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Lighting Automation System
+
+Scene-based and scheduled lighting control for offices, factories and homes — occupancy sensors, dimming and daylight harvesting that cut lighting energy use significantly.
+
+Occupancy sensors
+Scheduling & scenes
+Daylight harvesting
+DALI / KNX
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Transformers & switchgear
+Protection & metering
+Approvals & testing
+Annual maintenance
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+33/11/0.45 kV Sub-Station
+
+Design, supply, installation, testing and commissioning of 33/11/0.45 kV substations — transformers, switchgear, protection and utility approvals handled end to end.
+
+Transformers & switchgear
+Protection & metering
+Approvals & testing
+Annual maintenance
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+HVAC control
+Energy dashboards
+Alarms & access
+SCADA integration
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Building Management System
+
+Centralized monitoring and control of HVAC, power, lifts and utilities — one dashboard for your whole building.
+
+HVAC control
+Energy dashboards
+Alarms & access
+SCADA integration
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Addressable detection
+Hydrant & sprinkler
+Fire pumps
+Compliance certification
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Fire Protection & Detection Works
+
+Code-compliant fire detection and suppression — addressable detection, hydrant and sprinkler systems, designed, installed and certified.
+
+Addressable detection
+Hydrant & sprinkler
+Fire pumps
+Compliance certification
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+HT/LT installation
+Panels & cabling
+Earthing & testing
+Service contracts
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Electrical Servicing & Installation Works
+
+Complete electrical works for factories and commercial buildings — HT/LT lines, panels, cabling, earthing and annual servicing contracts.
+
+HT/LT installation
+Panels & cabling
+Earthing & testing
+Service contracts
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Net metering
+Hybrid + storage
+Design & EPC
+Monitoring app
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+On Grid / Off Grid Solar System
+
+Rooftop solar for homes and businesses — on-grid with net metering, off-grid with storage, or hybrid — designed and installed by certified engineers.
+
+Net metering
+Hybrid + storage
+Design & EPC
+Monitoring app
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Smart metering
+Load analytics
+Peak management
+Reporting
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Smart Energy Management System
+
+Metering, monitoring and analytics that find waste, manage peak load and cut your electricity bill measurably.
+
+Smart metering
+Load analytics
+Peak management
+Reporting
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+MW-scale EPC
+Structural study
+Financing options
+O&M
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Industrial & Commercial Solar System
+
+Large-scale rooftop and ground-mount solar for factories and commercial sites — full EPC with structural study, financing options and O&M.
+
+MW-scale EPC
+Structural study
+Financing options
+O&M

@@ -1,0 +1,126 @@
+Payment
+
+Manager
+Arif Hossain — Super Admin
+Support
+
+Methods enabled
+
+1 / 6
+
+Live gateways
+
+0
+
+In test mode
+
+0
+
+Which ways customers can pay at checkout. Keys and secrets are stored on the server and never reach the storefront. The list of methods is fixed — you can turn each one on or off and fill in its details.
+
+b
+
+Mobile wallet · bKash Merchant API
+
+Off
+Provider
+bKash Merchant API
+bKash PGW (Aggregator)
+Environment
+Live
+Test
+API key / Store ID
+API secret
+Show
+Webhook / callback URL
+
+Nothing is sent until you press Save at the bottom of the screen — including the API secret.
+
+N
+
+Mobile wallet · Nagad PGW
+
+Off
+Provider
+Nagad PGW
+Environment
+Live
+Test
+API key / Store ID
+API secret
+Show
+Webhook / callback URL
+
+Nothing is sent until you press Save at the bottom of the screen — including the API secret.
+
+C
+
+Card gateway · SSLCommerz
+
+Off
+Provider
+SSLCommerz
+AamarPay
+Stripe
+Environment
+Live
+Test
+API key / Store ID
+API secret
+Show
+Webhook / callback URL
+
+Nothing is sent until you press Save at the bottom of the screen — including the API secret.
+
+C
+
+Offline · Manual
+
+Live
+
+No API configuration needed — the rider collects payment on delivery.
+
+Nothing is sent until you press Save at the bottom of the screen — including the API secret.
+
+R
+
+Mobile wallet · DBBL Rocket
+
+Off
+Provider
+DBBL Rocket
+Environment
+Live
+Test
+API key / Store ID
+API secret
+Show
+Webhook / callback URL
+
+Nothing is sent until you press Save at the bottom of the screen — including the API secret.
+
+P
+
+Card gateway · EPS
+
+Off
+Provider
+EPS
+Environment
+Live
+Test
+API key / Store ID
+API secret
+Show
+
+EPS credentials. Leave a field untouched to keep the stored value — what you see is a mask, never the real credential.
+
+EPS merchant ID
+EPS store ID
+EPS username
+EPS password
+EPS hash key
+Show
+Webhook / callback URL
+
+Nothing is sent until you press Save at the bottom of the screen — including the API secret.

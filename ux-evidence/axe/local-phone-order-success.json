@@ -1,0 +1,29 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 3,
+  "nodes": [
+   {
+    "target": ".gap-2\\.5.flex-col:nth-child(2) > .uppercase.tracking-\\[0\\.1em\\].text-xs",
+    "html": "<span class=\"text-xs font-bold uppercase tracking-[0.1em] text-[#7A8089]\">Contact</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #7a8089, background color: #15181e, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "nav[aria-label=\"Footer navigation\"] > .uppercase.tracking-\\[0\\.1em\\].text-xs",
+    "html": "<span class=\"text-xs font-bold uppercase tracking-[0.1em] text-[#7A8089]\">Company</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #7a8089, background color: #15181e, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".mt-9 > .text-xs.text-\\[\\#7A8089\\]",
+    "html": "<span class=\"text-xs text-[#7A8089]\">© <!-- -->2026<!-- --> ZUP TECH. All rights reserved.</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #7a8089, background color: #15181e, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ }
+]

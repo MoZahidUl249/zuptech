@@ -1,0 +1,58 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 17,
+  "nodes": [
+   {
+    "target": ".md\\:order-1 > .tracking-\\[0\\.06em\\].text-xs.uppercase",
+    "html": "<span class=\"text-xs font-semibold uppercase tracking-[0.06em] text-zup-soft\">Backup</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".line-through.text-base.text-zup-soft",
+    "html": "<span class=\"text-base text-zup-soft line-through\">৳ 42,500</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".py-1",
+    "html": "<span class=\"rounded-full bg-zup-orange px-2.5 py-1 text-[11px] font-bold text-white\">Save <!-- -->৳ 4,250</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".text-\\[13px\\].text-zup-soft",
+    "html": "<span class=\"text-[13px] text-zup-soft\">★ <!-- -->4.7<!-- --> · <!-- -->312<!-- --> sold</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".mt-2",
+    "html": "<p class=\"mt-2 text-[13.5px] font-semibold text-zup-green-dark\">In stock · 12 available</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.98 (foreground color: #178f47, background color: #fafafb, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".gap-2.flex-col > .tracking-\\[0\\.06em\\].text-xs.uppercase",
+    "html": "<span class=\"text-xs font-bold uppercase tracking-[0.06em] text-zup-soft\">Quantity</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "heading-order",
+  "impact": "moderate",
+  "help": "Heading levels should only increase by one",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": ".bg-zup-bg\\/70",
+    "html": "<h3 class=\"border-b border-zup-body/6 bg-zup-bg/70 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.09em] text-zup-gray\">Offers on this product</h3>",
+    "why": "Fix any of the following:\n  Heading order invalid"
+   }
+  ]
+ }
+]

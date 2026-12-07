@@ -1,0 +1,210 @@
+ZUP TECH
+
+ADMIN
+
+Today
+
+SALES
+
+Orders
+Bills
+Warranties
+Reports
+
+PRODUCTS
+
+Products
+Categories
+Stock
+
+PEOPLE
+
+Customers
+Service requests
+Business enquiries
+
+WEBSITE
+
+Home page
+Services page
+Industrial page
+Contact page
+Footer & tracking
+Campaign pages
+
+SETTINGS
+
+Payment
+Delivery
+Text messages
+Team
+
+SIGNED IN AS
+
+A
+
+Arif Hossain
+
+Super Admin
+
+Log out
+
+Industrial page
+
+View as
+Manager
+Arif Hossain — Super Admin
+Support
+Industrial page banners
+
+These rotate in the banner at the top of the industrial page, in the order shown. They belong to this page only — the other pages have their own, and nothing you change here touches them. Each is a wide image with one button; 2000×800 works well. JPG, PNG, WebP or GIF, under 8 MB, ideally 200–400 KB.
+
+Add slide
+
+No active slides with an image — this page falls back to its built-in banner.
+
+Industrial page wording
+
+Leave a field blank to use the site's built-in wording (shown as the placeholder).
+
+Hero headline (screen readers & search)
+
+Nothing is sent until you press Save at the bottom of the screen.
+
+Capability cards
+
+The infrastructure capability cards on the industrial page. Display-only — no enquiries attach to these.
+
+Add service
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Turnkey EPC
+Utility liaison
+Protection studies
+O&M contracts
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+HV Sub-Station EPC
+
+Turnkey 33/11 kV substation delivery for factories and industrial parks — design, supply, erection, testing and utility approvals under one contract.
+
+Turnkey EPC
+Utility liaison
+Protection studies
+O&M contracts
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Busway systems
+LT distribution boards
+Cable & tray routing
+Earthing & lightning
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Industrial Power Distribution
+
+HT/LT distribution networks for plants — busways, distribution boards, cable routing and earthing designed to load and expansion plans.
+
+Busway systems
+LT distribution boards
+Cable & tray routing
+Earthing & lightning
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Generator sizing
+Synchronising panels
+Fuel & exhaust systems
+Load management
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Captive Power Generation
+
+Generator and cogeneration installations with synchronising panels, fuel systems and automatic load management for continuous industrial operation.
+
+Generator sizing
+Synchronising panels
+Fuel & exhaust systems
+Load management
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+PLC panel build
+SCADA development
+Instrumentation
+Operator training
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Industrial Automation & SCADA
+
+PLC and SCADA systems for process and utility monitoring — panel build, programming, commissioning and operator training.
+
+PLC panel build
+SCADA development
+Instrumentation
+Operator training

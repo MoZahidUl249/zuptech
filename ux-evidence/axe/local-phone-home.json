@@ -1,0 +1,80 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 30,
+  "nodes": [
+   {
+    "target": ".\\@container.block.rounded-2xl:nth-child(1) > .gap-1.pb-3.pt-2\\.5 > .items-baseline.gap-x-1.tabular-nums > .text-\\[clamp\\(7px\\,calc\\(7\\.6cqi_-_3\\.2px\\)\\,11\\.5px\\)\\].line-through.whitespace-nowrap",
+    "html": "<span class=\"whitespace-nowrap text-[clamp(7px,calc(7.6cqi_-_3.2px),11.5px)] text-zup-soft line-through\">৳ 42,500</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".\\@container.block.rounded-2xl:nth-child(2) > .gap-1.pb-3.pt-2\\.5 > .items-baseline.gap-x-1.tabular-nums > .text-\\[clamp\\(7px\\,calc\\(7\\.6cqi_-_3\\.2px\\)\\,11\\.5px\\)\\].line-through.whitespace-nowrap",
+    "html": "<span class=\"whitespace-nowrap text-[clamp(7px,calc(7.6cqi_-_3.2px),11.5px)] text-zup-soft line-through\">৳ 55,000</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".\\@container.block.rounded-2xl:nth-child(8) > .gap-1.pb-3.pt-2\\.5 > .items-baseline.gap-x-1.tabular-nums > .text-\\[clamp\\(7px\\,calc\\(7\\.6cqi_-_3\\.2px\\)\\,11\\.5px\\)\\].line-through.whitespace-nowrap",
+    "html": "<span class=\"whitespace-nowrap text-[clamp(7px,calc(7.6cqi_-_3.2px),11.5px)] text-zup-soft line-through\">৳ 18,500</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".\\@container.block.rounded-2xl:nth-child(3) > .gap-1.pb-3.pt-2\\.5 > .items-baseline.gap-x-1.tabular-nums > .text-\\[clamp\\(7px\\,calc\\(7\\.6cqi_-_3\\.2px\\)\\,11\\.5px\\)\\].line-through.whitespace-nowrap",
+    "html": "<span class=\"whitespace-nowrap text-[clamp(7px,calc(7.6cqi_-_3.2px),11.5px)] text-zup-soft line-through\">৳ 18,500</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".py-7 > label:nth-child(1) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Name</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".py-7 > label:nth-child(2) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Phone</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "heading-order",
+  "impact": "moderate",
+  "help": "Heading levels should only increase by one",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "section[aria-label=\"Featured products\"] > .mx-auto.max-w-\\[1120px\\] > .zup-scroll-row.-mx-5.snap-x > .\\@container.block.rounded-2xl:nth-child(1) > .gap-1.pb-3.pt-2\\.5 > .line-clamp-2.leading-tight.min-h-9",
+    "html": "<h3 class=\"line-clamp-2 min-h-9 text-sm font-semibold leading-tight text-zup-body\">1000VA IPS + Battery Combo</h3>",
+    "why": "Fix any of the following:\n  Heading order invalid"
+   }
+  ]
+ },
+ {
+  "id": "target-size",
+  "impact": "serious",
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "count": 2,
+  "nodes": [
+   {
+    "target": "button[aria-label=\"Go to slide 1 of 2\"]",
+    "html": "<button type=\"button\" aria-label=\"Go to slide 1 of 2\" aria-current=\"true\" aria-controls=\"_R_6lssnnb_-track\" class=\"h-1.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:ou",
+    "why": "Fix any of the following:\n  Target has insufficient size (24px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 6px instead of at least 24px."
+   },
+   {
+    "target": ".w-1\\.5",
+    "html": "<button type=\"button\" aria-label=\"Go to slide 2 of 2\" aria-current=\"false\" aria-controls=\"_R_6lssnnb_-track\" class=\"h-1.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:o",
+    "why": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 6px instead of at least 24px."
+   }
+  ]
+ }
+]

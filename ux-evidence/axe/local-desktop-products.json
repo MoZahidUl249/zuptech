@@ -1,0 +1,75 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 29,
+  "nodes": [
+   {
+    "target": ".gap-2\\.5.flex-col:nth-child(1) > .text-\\[11\\.5px\\].uppercase.tracking-\\[0\\.1em\\]",
+    "html": "<span class=\"text-[11.5px] font-bold uppercase tracking-[0.1em] text-zup-soft\">Sector</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 8.6pt (11.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".min-h-7.py-0\\.5.text-left:nth-child(2) > .ml-auto.text-xs.text-zup-faint",
+    "html": "<span class=\"ml-auto text-xs text-zup-faint\">144</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 2.52 (foreground color: #9aa0a8, background color: #fafafb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".min-h-7.py-0\\.5.text-left:nth-child(3) > .ml-auto.text-xs.text-zup-faint",
+    "html": "<span class=\"ml-auto text-xs text-zup-faint\">56</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 2.52 (foreground color: #9aa0a8, background color: #fafafb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".min-h-7.py-0\\.5.text-left:nth-child(4) > .ml-auto.text-xs.text-zup-faint",
+    "html": "<span class=\"ml-auto text-xs text-zup-faint\">88</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 2.52 (foreground color: #9aa0a8, background color: #fafafb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".gap-2\\.5.flex-col:nth-child(3) > .text-\\[11\\.5px\\].uppercase.tracking-\\[0\\.1em\\]",
+    "html": "<span class=\"text-[11.5px] font-bold uppercase tracking-[0.1em] text-zup-soft\">Category</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 8.6pt (11.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".bg-zup-blue\\/6 > .ml-auto.text-xs.text-zup-faint",
+    "html": "<span class=\"ml-auto text-xs text-zup-faint\">144</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 2.3 (foreground color: #9aa0a8, background color: #ecf0f9, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "heading-order",
+  "impact": "moderate",
+  "help": "Heading levels should only increase by one",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "a[href$=\"sc-product-00000\"] > .pb-3.pt-2\\.5.gap-1 > h3",
+    "html": "<h3 class=\"line-clamp-2 min-h-9 text-sm font-semibold leading-tight text-zup-body\">Hybrid Inverter 2729VA</h3>",
+    "why": "Fix any of the following:\n  Heading order invalid"
+   }
+  ]
+ },
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "help": "Elements must have their visible text as part of their accessible name",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "a[aria-label=\"Account\"]",
+    "html": "<a aria-label=\"Account\" class=\"flex items-center gap-1.5 p-2 transition-opacity hover:opacity-75\" href=\"/account\">",
+    "why": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   }
+  ]
+ }
+]

@@ -1,0 +1,18 @@
+Campaign pages
+
+Manager
+Arif Hossain — Super Admin
+Support
+
+Product-specific campaign pages. They are never linked from the store, never appear in search or navigation — the only way in is the share link. Each page carries its own GTM container so ad spend is tracked separately.
+
+New landing page
+Live via link
+
+IPS 1000VA — demo campaign
+
+1000VA IPS + Battery Combo
+
+/lp/ips-1000va-offer · 2 views · 0 orders
+
+৳ 38,250

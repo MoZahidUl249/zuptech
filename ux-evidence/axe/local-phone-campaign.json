@@ -1,0 +1,97 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 7,
+  "nodes": [
+   {
+    "target": ".px-4",
+    "html": "<a href=\"#order\" data-cta=\"header\" class=\"rounded-[2px] px-4 py-2 text-[13.5px] font-semibold\" style=\"background-color:#E85320;color:#FFFFFF\">অর্ডার করুন</a>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "a[data-cta=\"hero\"]",
+    "html": "<a href=\"#order\" data-cta=\"hero\" class=\"mt-5 block rounded-[2px] px-5 py-3.5 text-center text-[clamp(16px,3.6vw,22px)] font-extrabold\" style=\"background-color:#E85320;color:#FFFFFF\">এখনই অর্ডার করুন</a>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "a[data-cta=\"gallery\"]",
+    "html": "<a href=\"#order\" data-cta=\"gallery\" class=\"mt-5 block rounded-[2px] px-5 py-3.5 text-center text-[clamp(16px,3.6vw,22px)] font-extrabold\" style=\"background-color:#E85320;color:#FFFFFF\">এখনই অর্ডার করুন</a>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "a[data-cta=\"quality\"]",
+    "html": "<a href=\"#order\" data-cta=\"quality\" class=\"mt-5 block rounded-[2px] px-5 py-3.5 text-center text-[clamp(16px,3.6vw,22px)] font-extrabold\" style=\"background-color:#E85320;color:#FFFFFF\">এখনই অর্ডার করুন</a>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".max-w-\\[360px\\]",
+    "html": "<a href=\"#order\" data-cta=\"countdown\" class=\"mt-5 block rounded-[2px] px-5 py-3.5 text-center text-[clamp(16px,3.6vw,22px)] font-extrabold mx-auto max-w-[360px]\" style=\"background-color:#E85320;color:#FFFFFF\">অর্ডার করুন",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".transition-opacity",
+    "html": "<button type=\"submit\" data-cta=\"order_form\" class=\"mt-4 w-full rounded-[2px] px-5 py-3.5 text-[16px] font-bold transition-opacity hover:opacity-90 disabled:opacity-60\" style=\"background-color:#E85320;color:#FFFFFF\">অর্ডা",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "landmark-one-main",
+  "impact": "moderate",
+  "help": "Document should have one main landmark",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "html",
+    "html": "<html lang=\"en\" class=\"inter_8db6fa51-module__MMaAbG__variable h-full antialiased\" style=\"scroll-behavior: auto;\">",
+    "why": "Fix all of the following:\n  Document does not have a main landmark"
+   }
+  ]
+ },
+ {
+  "id": "region",
+  "impact": "moderate",
+  "help": "All page content should be contained by landmarks",
+  "tags": [],
+  "count": 22,
+  "nodes": [
+   {
+    "target": ".sm\\:py-12.py-10:nth-child(2)",
+    "html": "<section class=\"py-10 sm:py-12\" style=\"background-color:#0E2A47;color:#FFFFFF\">",
+    "why": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "target": ".leading-snug.mb-6.text-\\[21px\\]",
+    "html": "<h2 class=\"mb-6 text-center text-[21px] font-bold leading-snug\">পণ্যটি দেখে নিন</h2>",
+    "why": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "target": "a[data-cta=\"gallery\"]",
+    "html": "<a href=\"#order\" data-cta=\"gallery\" class=\"mt-5 block rounded-[2px] px-5 py-3.5 text-center text-[clamp(16px,3.6vw,22px)] font-extrabold\" style=\"background-color:#E85320;color:#FFFFFF\">এখনই অর্ডার করুন</a>",
+    "why": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "target": ".sm\\:py-12.py-10:nth-child(4)",
+    "html": "<section class=\"py-10 sm:py-12\" style=\"background-color:#0E2A47;color:#FFFFFF\">",
+    "why": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "target": ".sm\\:py-12.py-10:nth-child(5)",
+    "html": "<section class=\"py-10 sm:py-12\">",
+    "why": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   },
+   {
+    "target": ".aspect-\\[16\\/9\\]",
+    "html": "<div class=\"flex aspect-[16/9] items-center justify-center rounded-[2px] border border-zup-line bg-[repeating-linear-gradient(135deg,#f4f5f7_0_12px,#eceef1_12px_24px)]\"><span class=\"rounded-full bg-white/80 px-3 py-1 tex",
+    "why": "Fix any of the following:\n  Some page content is not contained by landmarks"
+   }
+  ]
+ }
+]

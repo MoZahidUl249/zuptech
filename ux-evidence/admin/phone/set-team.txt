@@ -1,0 +1,109 @@
+Team
+
+Manager
+Arif Hossain — Super Admin
+Support
+Staff members
+Add staff
+NAME	PHONE	EMAIL	USERNAME	ROLE	
+Arif Hossain	01711-000001	arif@zuptech.example	arif	
+Manager
+Super Admin
+Support
+	Set password
+Nusrat Jahan	01822-000002	nusrat@zuptech.example	nusrat	
+Manager
+Super Admin
+Support
+	Set passwordRemove
+Rakib Khan	01933-000003	rakib@zuptech.example	rakib	
+Manager
+Super Admin
+Support
+	Set passwordRemove
+Roles
+Manager
+1 staff
+Super Admin
+1 staff
+Support
+1 staff
++ New role
+Delete role
+
+Move its 1 person to another role before deleting it.
+
+MODULE
+PERMISSION
+Dashboard
+None
+View
+Manage
+Analytics
+None
+View
+Manage
+Orders
+None
+View
+Manage
+Invoices
+None
+View
+Manage
+Warranty
+None
+View
+Manage
+Products
+None
+View
+Manage
+Inventory
+None
+View
+Manage
+Service leads
+None
+View
+Manage
+Customers
+None
+View
+Manage
+Home page
+None
+View
+Manage
+Site content
+None
+View
+Manage
+Payments
+None
+View
+Manage
+Shipping & couriers
+None
+View
+Manage
+Text messages
+None
+View
+Manage
+Staff & roles
+None
+View
+Manage
+Set staff passwords
+None
+View
+Manage
+Landing pages
+None
+View
+Manage
+Order charges (corrections)
+None
+View
+Manage

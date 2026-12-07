@@ -1,0 +1,61 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 10,
+  "nodes": [
+   {
+    "target": ".md\\:order-1 > .tracking-\\[0\\.06em\\].uppercase.text-zup-soft",
+    "html": "<span class=\"text-xs font-semibold uppercase tracking-[0.06em] text-zup-soft\">Full Solar System</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".text-\\[13px\\].text-zup-soft",
+    "html": "<span class=\"text-[13px] text-zup-soft\">★ <!-- -->0<!-- --> · <!-- -->0<!-- --> sold</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".mt-2",
+    "html": "<p class=\"mt-2 text-[13.5px] font-semibold text-zup-green-dark\">In stock · 50 available</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.98 (foreground color: #178f47, background color: #fafafb, font size: 10.1pt (13.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".gap-2 > .tracking-\\[0\\.06em\\].uppercase.text-zup-soft",
+    "html": "<span class=\"text-xs font-bold uppercase tracking-[0.06em] text-zup-soft\">Quantity</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a8f98, background color: #fafafb, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".shadow-\\[0_8px_24px_rgba\\(232\\,83\\,32\\,\\.25\\)\\]",
+    "html": "<button type=\"button\" class=\"min-w-0 flex-1 rounded-full bg-zup-orange px-4 py-4 text-base font-semibold text-white shadow-[0_8px_24px_rgba(232,83,32,.25)] transition-colors hover:bg-zup-orange-dark\">Add to Cart<span cla",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".sm\\:inline",
+    "html": "<span class=\"hidden sm:inline\"> — <!-- -->৳ 1,04,000<!-- --> each</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "help": "Elements must have their visible text as part of their accessible name",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "a[aria-label=\"Account\"]",
+    "html": "<a aria-label=\"Account\" class=\"flex items-center gap-1.5 p-2 transition-opacity hover:opacity-75\" href=\"/account\">",
+    "why": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   }
+  ]
+ }
+]

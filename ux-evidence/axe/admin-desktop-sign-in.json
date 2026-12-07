@@ -1,0 +1,16 @@
+[
+ {
+  "id": "page-has-heading-one",
+  "impact": "moderate",
+  "help": "Page should contain a level-one heading",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "html",
+    "html": "<html lang=\"en\" class=\"inter_8db6fa51-module__MMaAbG__variable h-full antialiased\" style=\"scroll-behavior: auto;\">",
+    "why": "Fix all of the following:\n  Page must have a level-one heading"
+   }
+  ]
+ }
+]

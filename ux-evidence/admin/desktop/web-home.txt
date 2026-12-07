@@ -1,0 +1,607 @@
+ZUP TECH
+
+ADMIN
+
+Today
+
+SALES
+
+Orders
+Bills
+Warranties
+Reports
+
+PRODUCTS
+
+Products
+Categories
+Stock
+
+PEOPLE
+
+Customers
+Service requests
+Business enquiries
+
+WEBSITE
+
+Home page
+Services page
+Industrial page
+Contact page
+Footer & tracking
+Campaign pages
+
+SETTINGS
+
+Payment
+Delivery
+Text messages
+Team
+
+SIGNED IN AS
+
+A
+
+Arif Hossain
+
+Super Admin
+
+Log out
+
+Home page
+
+View as
+Manager
+Arif Hossain — Super Admin
+Support
+Home page banners
+
+These rotate in the banner at the top of the home page, in the order shown. They belong to this page only — the other pages have their own, and nothing you change here touches them. Each is a wide image with one button; 2000×800 works well. JPG, PNG, WebP or GIF, under 8 MB, ideally 200–400 KB.
+
+Add slide
+
+SLIDE 1
+
+Active
+Remove
+✕
+Replace
+
+2000×800 recommended · JPG, PNG, WebP or GIF under 8 MB · or MP4/WebM under 60 MB
+
+Button label
+Button links to
+Products (/products)
+Services (/services)
+Industrial (/industrial)
+Contact (/contact)
+Custom URL…
+Image fit
+Cover
+Contain
+Fills the banner, cropping the edges.
+Background colour
+
+SLIDE 2
+
+Active
+Remove
+✕
+Replace
+
+2000×800 recommended · JPG, PNG, WebP or GIF under 8 MB · or MP4/WebM under 60 MB
+
+Button label
+Button links to
+Products (/products)
+Services (/services)
+Industrial (/industrial)
+Contact (/contact)
+Custom URL…
+Image fit
+Cover
+Contain
+Shows the whole image on the background colour.
+Background colour
+Featured products
+
+The row under the hero banner, shown left to right in the order below. Starring a product on the Products screen adds it to the end — reorder it here.
+
+1
+1000VA IPS + Battery Combo
+Backup
+2
+Solar Home System 500W
+Solar
+3
+200 kVA Distribution Transformer
+Switchgear
+4
+Voltage Protector 220V 40A
+Protection
+5
+3-Phase Voltage Stabilizer 30 kVA
+Protection
+6
+Industrial Solar Kit 10 kW
+Solar
+7
+LED Flood Light 100W IP66
+Lighting
+8
+MCCB Breaker 400A 3-Pole
+Protection
+Add a product
+Select…
+Automatic Transfer Switch 63A (hidden)
+Compact Battery 8598VA
+Compact Battery 8874VA
+Compact Battery 9537VA
+Compact Charger 2146VA
+Compact Charger 2536VA
+Compact Charger 3606VA
+Compact Charger 6770VA
+Compact Charger 6777VA
+Compact Controller 5972VA
+Compact Controller 7019VA
+Compact Inverter 9451VA (hidden)
+Compact IPS 4760VA
+Compact IPS 6606VA
+Compact Solar Panel 1710VA
+Compact Solar Panel 3320VA
+Compact Solar Panel 6618VA
+Compact Solar Panel 8342VA
+Compact Solar Panel 8988VA (hidden)
+Compact Stabilizer 5388VA
+Compact UPS 3704VA
+Compact UPS 7215VA
+Heavy-duty Battery 3614VA
+Heavy-duty Battery 5062VA
+Heavy-duty Battery 9432VA
+Heavy-duty Charger 1704VA
+Heavy-duty Charger 5606VA
+Heavy-duty Controller 1149VA
+Heavy-duty Inverter 6278VA
+Heavy-duty Inverter 7535VA
+Heavy-duty IPS 2706VA
+Heavy-duty IPS 3411VA
+Heavy-duty IPS 7593VA
+Heavy-duty IPS 7660VA
+Heavy-duty Solar Panel 9539VA
+Heavy-duty Stabilizer 1787VA
+Heavy-duty Stabilizer 2368VA
+Heavy-duty Stabilizer 5310VA
+Heavy-duty Stabilizer 5502VA
+Heavy-duty Stabilizer 7087VA
+Hybrid Charger 1377VA
+Hybrid Controller 9165VA
+Hybrid Inverter 2729VA
+Hybrid Inverter 5055VA
+Hybrid Inverter 7797VA
+Hybrid Inverter 8396VA
+Hybrid Inverter 9327VA
+Hybrid IPS 3393VA
+Hybrid IPS 3422VA
+Hybrid Solar Panel 1859VA
+Hybrid Stabilizer 1136VA
+Hybrid Stabilizer 2252VA (hidden)
+Hybrid Stabilizer 5260VA
+Hybrid Stabilizer 9178VA
+Hybrid UPS 7079VA
+Industrial Battery 1317VA
+Industrial Battery 2671VA
+Industrial Battery 4173VA
+Industrial Battery 9488VA (hidden)
+Industrial Charger 2141VA
+Industrial Charger 6550VA
+Industrial Charger 7020VA
+Industrial Charger 7123VA
+Industrial Inverter 1596VA
+Industrial Inverter 4704VA (hidden)
+Industrial Inverter 6077VA
+Industrial IPS 6816VA
+Industrial Solar Panel 1307VA
+Industrial Solar Panel 7765VA (hidden)
+Industrial Stabilizer 3695VA
+Industrial Stabilizer 7979VA
+Industrial Stabilizer 8270VA
+Industrial Stabilizer 9839VA
+Industrial UPS 3007VA
+Industrial UPS 4406VA
+LT Switchgear Panel (Custom)
+Rapid Battery 9427VA
+Rapid Charger 2567VA
+Rapid Charger 9808VA
+Rapid Inverter 2798VA (hidden)
+Rapid Inverter 6315VA
+Rapid IPS 3210VA
+Rapid IPS 4193VA (hidden)
+Rapid Solar Panel 6632VA
+Rapid Stabilizer 1944VA
+Rapid Stabilizer 7441VA
+Rapid Stabilizer 7808VA (hidden)
+Rapid Stabilizer 8558VA
+Rapid UPS 3104VA
+Rapid UPS 4773VA
+Rapid UPS 5099VA
+Rapid UPS 5414VA
+Rapid UPS 5771VA
+Silent Battery 2398VA
+Silent Battery 5340VA (hidden)
+Silent Charger 2540VA
+Silent Charger 2564VA
+Silent Charger 9657VA
+Silent Controller 4237VA
+Silent Controller 4508VA (hidden)
+Silent Controller 6605VA
+Silent Controller 8911VA
+Silent Inverter 1480VA
+Silent Inverter 3732VA
+Silent Inverter 4288VA
+Silent IPS 1162VA
+Silent IPS 3039VA
+Silent IPS 7694VA
+Silent Solar Panel 2228VA
+Silent Solar Panel 2271VA (hidden)
+Silent Solar Panel 2908VA
+Silent Solar Panel 4593VA
+Silent Solar Panel 7677VA
+Silent Stabilizer 2157VA
+Silent Stabilizer 2165VA
+Silent UPS 2616VA
+Silent UPS 9299VA
+Smart Charger 1915VA
+Smart Charger 5146VA
+Smart Charger 8702VA
+Smart Controller 1503VA
+Smart Controller 3165VA
+Smart Controller 4303VA
+Smart Inverter 1316VA
+Smart Inverter 2319VA
+Smart Inverter 6593VA
+Smart Inverter 7618VA
+Smart IPS 3079VA
+Smart IPS 3793VA
+Smart IPS 6700VA
+Smart Solar Panel 5174VA
+Smart Solar Panel 7533VA
+Smart Stabilizer 4168VA
+Smart Stabilizer 7406VA
+Smart UPS 2309VA
+Smart UPS 6728VA
+Smart UPS 8032VA
+Solar Battery 6680VA (hidden)
+Solar Charger 3627VA
+Solar Charger 4668VA (hidden)
+Solar Charger 5244VA (hidden)
+Solar Charger 5668VA
+Solar Charger 7455VA
+Solar Controller 6357VA
+Solar Controller 8940VA
+Solar Inverter 5514VA
+Solar IPS 1549VA
+Solar IPS 1962VA
+Solar IPS 3162VA
+Solar Solar Panel 7924VA
+Solar Stabilizer 2919VA
+Solar Stabilizer 7706VA
+Second product row
+
+A second row further down the home page, just above the two booking forms. It is a separate list from Featured products on purpose — put different things here, or the same eight products appear twice on one page. Empty hides the row.
+
+1
+Automatic Transfer Switch 63A
+Backup · hidden from the storefront
+2
+LT Switchgear Panel (Custom)
+Switchgear
+3
+LED Flood Light 100W IP66
+Lighting
+4
+MCCB Breaker 400A 3-Pole
+Protection
+Add a product
+Select…
+1000VA IPS + Battery Combo
+200 kVA Distribution Transformer
+3-Phase Voltage Stabilizer 30 kVA
+Compact Battery 8598VA
+Compact Battery 8874VA
+Compact Battery 9537VA
+Compact Charger 2146VA
+Compact Charger 2536VA
+Compact Charger 3606VA
+Compact Charger 6770VA
+Compact Charger 6777VA
+Compact Controller 5972VA
+Compact Controller 7019VA
+Compact Inverter 9451VA (hidden)
+Compact IPS 4760VA
+Compact IPS 6606VA
+Compact Solar Panel 1710VA
+Compact Solar Panel 3320VA
+Compact Solar Panel 6618VA
+Compact Solar Panel 8342VA
+Compact Solar Panel 8988VA (hidden)
+Compact Stabilizer 5388VA
+Compact UPS 3704VA
+Compact UPS 7215VA
+Heavy-duty Battery 3614VA
+Heavy-duty Battery 5062VA
+Heavy-duty Battery 9432VA
+Heavy-duty Charger 1704VA
+Heavy-duty Charger 5606VA
+Heavy-duty Controller 1149VA
+Heavy-duty Inverter 6278VA
+Heavy-duty Inverter 7535VA
+Heavy-duty IPS 2706VA
+Heavy-duty IPS 3411VA
+Heavy-duty IPS 7593VA
+Heavy-duty IPS 7660VA
+Heavy-duty Solar Panel 9539VA
+Heavy-duty Stabilizer 1787VA
+Heavy-duty Stabilizer 2368VA
+Heavy-duty Stabilizer 5310VA
+Heavy-duty Stabilizer 5502VA
+Heavy-duty Stabilizer 7087VA
+Hybrid Charger 1377VA
+Hybrid Controller 9165VA
+Hybrid Inverter 2729VA
+Hybrid Inverter 5055VA
+Hybrid Inverter 7797VA
+Hybrid Inverter 8396VA
+Hybrid Inverter 9327VA
+Hybrid IPS 3393VA
+Hybrid IPS 3422VA
+Hybrid Solar Panel 1859VA
+Hybrid Stabilizer 1136VA
+Hybrid Stabilizer 2252VA (hidden)
+Hybrid Stabilizer 5260VA
+Hybrid Stabilizer 9178VA
+Hybrid UPS 7079VA
+Industrial Battery 1317VA
+Industrial Battery 2671VA
+Industrial Battery 4173VA
+Industrial Battery 9488VA (hidden)
+Industrial Charger 2141VA
+Industrial Charger 6550VA
+Industrial Charger 7020VA
+Industrial Charger 7123VA
+Industrial Inverter 1596VA
+Industrial Inverter 4704VA (hidden)
+Industrial Inverter 6077VA
+Industrial IPS 6816VA
+Industrial Solar Kit 10 kW
+Industrial Solar Panel 1307VA
+Industrial Solar Panel 7765VA (hidden)
+Industrial Stabilizer 3695VA
+Industrial Stabilizer 7979VA
+Industrial Stabilizer 8270VA
+Industrial Stabilizer 9839VA
+Industrial UPS 3007VA
+Industrial UPS 4406VA
+Rapid Battery 9427VA
+Rapid Charger 2567VA
+Rapid Charger 9808VA
+Rapid Inverter 2798VA (hidden)
+Rapid Inverter 6315VA
+Rapid IPS 3210VA
+Rapid IPS 4193VA (hidden)
+Rapid Solar Panel 6632VA
+Rapid Stabilizer 1944VA
+Rapid Stabilizer 7441VA
+Rapid Stabilizer 7808VA (hidden)
+Rapid Stabilizer 8558VA
+Rapid UPS 3104VA
+Rapid UPS 4773VA
+Rapid UPS 5099VA
+Rapid UPS 5414VA
+Rapid UPS 5771VA
+Silent Battery 2398VA
+Silent Battery 5340VA (hidden)
+Silent Charger 2540VA
+Silent Charger 2564VA
+Silent Charger 9657VA
+Silent Controller 4237VA
+Silent Controller 4508VA (hidden)
+Silent Controller 6605VA
+Silent Controller 8911VA
+Silent Inverter 1480VA
+Silent Inverter 3732VA
+Silent Inverter 4288VA
+Silent IPS 1162VA
+Silent IPS 3039VA
+Silent IPS 7694VA
+Silent Solar Panel 2228VA
+Silent Solar Panel 2271VA (hidden)
+Silent Solar Panel 2908VA
+Silent Solar Panel 4593VA
+Silent Solar Panel 7677VA
+Silent Stabilizer 2157VA
+Silent Stabilizer 2165VA
+Silent UPS 2616VA
+Silent UPS 9299VA
+Smart Charger 1915VA
+Smart Charger 5146VA
+Smart Charger 8702VA
+Smart Controller 1503VA
+Smart Controller 3165VA
+Smart Controller 4303VA
+Smart Inverter 1316VA
+Smart Inverter 2319VA
+Smart Inverter 6593VA
+Smart Inverter 7618VA
+Smart IPS 3079VA
+Smart IPS 3793VA
+Smart IPS 6700VA
+Smart Solar Panel 5174VA
+Smart Solar Panel 7533VA
+Smart Stabilizer 4168VA
+Smart Stabilizer 7406VA
+Smart UPS 2309VA
+Smart UPS 6728VA
+Smart UPS 8032VA
+Solar Battery 6680VA (hidden)
+Solar Charger 3627VA
+Solar Charger 4668VA (hidden)
+Solar Charger 5244VA (hidden)
+Solar Charger 5668VA
+Solar Charger 7455VA
+Solar Controller 6357VA
+Solar Controller 8940VA
+Solar Home System 500W
+Solar Inverter 5514VA
+Solar IPS 1549VA
+Solar IPS 1962VA
+Solar IPS 3162VA
+Solar Solar Panel 7924VA
+Solar Stabilizer 2919VA
+Solar Stabilizer 7706VA
+Voltage Protector 220V 40A
+Home page wording
+
+Leave a field blank to use the site's built-in wording (shown as the placeholder).
+
+Hero headline (screen readers & search)
+
+Nothing is sent until you press Save at the bottom of the screen.
+
+Showcase cards
+
+The picture-and-text cards down the front page. These are for showing off work — nothing here is bookable, and changing them does not affect the services page or the industrial page at all.
+
+Add service
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Occupancy sensors
+Scheduling & scenes
+Daylight harvesting
+DALI / KNX
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Lighting Automation System
+
+Scene-based and scheduled lighting control for offices, factories and homes — occupancy sensors, dimming and daylight harvesting that cut lighting energy use significantly.
+
+Occupancy sensors
+Scheduling & scenes
+Daylight harvesting
+DALI / KNX
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+Transformers & switchgear
+Protection & metering
+Approvals & testing
+Annual maintenance
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+33/11/0.45 kV Sub-Station
+
+Design, supply, installation, testing and commissioning of 33/11/0.45 kV substations — transformers, switchgear, protection and utility approvals handled end to end.
+
+Transformers & switchgear
+Protection & metering
+Approvals & testing
+Annual maintenance
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+HVAC control
+Energy dashboards
+Alarms & access
+SCADA integration
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Building Management System
+
+Centralized monitoring and control of HVAC, power, lifts and utilities — one dashboard for your whole building.
+
+HVAC control
+Energy dashboards
+Alarms & access
+SCADA integration
+No image
+browse
+
+Landscape 4:3, 1200×900+. JPG, PNG, WebP or GIF, under 8 MB.
+
+Photo on
+Left
+Right
+Name
+Description
+Feature tags
+MW-scale EPC
+Structural study
+Financing options
+O&M
+Bullet point
+Tick
+Dot
+Plain
+What sits in front of each feature line — a tick, a round dot, or nothing at all.
+Save card
+Remove
+
+HOW IT LOOKS ON THE SITE
+
+Industrial & Commercial Solar
+
+Large-scale rooftop and ground-mount solar for factories and commercial sites — full EPC with structural study, financing options and O&M.
+
+MW-scale EPC
+Structural study
+Financing options
+O&M

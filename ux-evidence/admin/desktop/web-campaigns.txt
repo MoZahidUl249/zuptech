@@ -1,0 +1,70 @@
+ZUP TECH
+
+ADMIN
+
+Today
+
+SALES
+
+Orders
+Bills
+Warranties
+Reports
+
+PRODUCTS
+
+Products
+Categories
+Stock
+
+PEOPLE
+
+Customers
+Service requests
+Business enquiries
+
+WEBSITE
+
+Home page
+Services page
+Industrial page
+Contact page
+Footer & tracking
+Campaign pages
+
+SETTINGS
+
+Payment
+Delivery
+Text messages
+Team
+
+SIGNED IN AS
+
+A
+
+Arif Hossain
+
+Super Admin
+
+Log out
+
+Campaign pages
+
+View as
+Manager
+Arif Hossain — Super Admin
+Support
+
+Product-specific campaign pages. They are never linked from the store, never appear in search or navigation — the only way in is the share link. Each page carries its own GTM container so ad spend is tracked separately.
+
+New landing page
+Live via link
+
+IPS 1000VA — demo campaign
+
+1000VA IPS + Battery Combo
+
+/lp/ips-1000va-offer · 2 views · 0 orders
+
+৳ 38,250

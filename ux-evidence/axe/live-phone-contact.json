@@ -1,0 +1,44 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 11,
+  "nodes": [
+   {
+    "target": ".mb-3",
+    "html": "<span class=\"mb-3 flex items-start gap-2 text-xs font-bold uppercase tracking-[0.1em] text-zup-orange\">",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #e85320, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "article:nth-child(1) > .min-w-0.flex-1 > .mt-1.text-\\[12\\.5px\\].tracking-\\[0\\.08em\\]",
+    "html": "<p class=\"mt-1 text-[12.5px] font-bold uppercase tracking-[0.08em] text-zup-orange\">CEO &amp; Founder</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #e85320, background color: #ffffff, font size: 9.4pt (12.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "article:nth-child(2) > .min-w-0.flex-1 > .mt-1.text-\\[12\\.5px\\].tracking-\\[0\\.08em\\]",
+    "html": "<p class=\"mt-1 text-[12.5px] font-bold uppercase tracking-[0.08em] text-zup-orange\">Director &amp; Co-Founder</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #e85320, background color: #ffffff, font size: 9.4pt (12.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "article:nth-child(3) > .min-w-0.flex-1 > .mt-1.text-\\[12\\.5px\\].tracking-\\[0\\.08em\\]",
+    "html": "<p class=\"mt-1 text-[12.5px] font-bold uppercase tracking-[0.08em] text-zup-orange\">Technical Director</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #e85320, background color: #ffffff, font size: 9.4pt (12.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "article:nth-child(4) > .min-w-0.flex-1 > .mt-1.text-\\[12\\.5px\\].tracking-\\[0\\.08em\\]",
+    "html": "<p class=\"mt-1 text-[12.5px] font-bold uppercase tracking-[0.08em] text-zup-orange\">Head of Engineering</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #e85320, background color: #ffffff, font size: 9.4pt (12.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "article:nth-child(5) > .min-w-0.flex-1 > .mt-1.text-\\[12\\.5px\\].tracking-\\[0\\.08em\\]",
+    "html": "<p class=\"mt-1 text-[12.5px] font-bold uppercase tracking-[0.08em] text-zup-orange\">Manager</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #e85320, background color: #ffffff, font size: 9.4pt (12.5px), font weight: bold). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ }
+]

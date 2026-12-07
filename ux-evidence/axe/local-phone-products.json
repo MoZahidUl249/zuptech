@@ -1,0 +1,58 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 27,
+  "nodes": [
+   {
+    "target": ".bg-white\\/22",
+    "html": "<span class=\"rounded-full px-1.5 py-px text-[11px] font-bold bg-white/22 text-white\">144</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #ffffff, background color: #4176e7, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".snap-start.border-zup-body\\/12.gap-1\\.5:nth-child(3) > .py-px.text-\\[11px\\].bg-zup-body\\/7",
+    "html": "<span class=\"rounded-full px-1.5 py-px text-[11px] font-bold bg-zup-body/7 text-zup-gray\">27</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #6b7078, background color: #f0f0f0, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".snap-start.border-zup-body\\/12.gap-1\\.5:nth-child(4) > .py-px.text-\\[11px\\].bg-zup-body\\/7",
+    "html": "<span class=\"rounded-full px-1.5 py-px text-[11px] font-bold bg-zup-body/7 text-zup-gray\">29</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #6b7078, background color: #f0f0f0, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".snap-start.border-zup-body\\/12.gap-1\\.5:nth-child(5) > .py-px.text-\\[11px\\].bg-zup-body\\/7",
+    "html": "<span class=\"rounded-full px-1.5 py-px text-[11px] font-bold bg-zup-body/7 text-zup-gray\">28</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #6b7078, background color: #f0f0f0, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".snap-start.border-zup-body\\/12.gap-1\\.5:nth-child(6) > .py-px.text-\\[11px\\].bg-zup-body\\/7",
+    "html": "<span class=\"rounded-full px-1.5 py-px text-[11px] font-bold bg-zup-body/7 text-zup-gray\">21</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #6b7078, background color: #f0f0f0, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".snap-start.border-zup-body\\/12.gap-1\\.5:nth-child(7) > .py-px.text-\\[11px\\].bg-zup-body\\/7",
+    "html": "<span class=\"rounded-full px-1.5 py-px text-[11px] font-bold bg-zup-body/7 text-zup-gray\">39</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #6b7078, background color: #f0f0f0, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "heading-order",
+  "impact": "moderate",
+  "help": "Heading levels should only increase by one",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "a[href$=\"sc-product-00000\"] > .pb-3.pt-2\\.5.gap-1 > h3",
+    "html": "<h3 class=\"line-clamp-2 min-h-9 text-sm font-semibold leading-tight text-zup-body\">Hybrid Inverter 2729VA</h3>",
+    "why": "Fix any of the following:\n  Heading order invalid"
+   }
+  ]
+ }
+]

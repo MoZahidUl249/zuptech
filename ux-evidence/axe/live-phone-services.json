@@ -1,0 +1,90 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 10,
+  "nodes": [
+   {
+    "target": "label:nth-child(1) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Name</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "label:nth-child(2) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Phone</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "label:nth-child(3) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Email (optional)</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "label:nth-child(4) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">What do you need?</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "label:nth-child(5) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Address</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "label:nth-child(6) > .text-\\[11px\\].tracking-\\[0\\.06em\\].uppercase",
+    "html": "<span class=\"text-[11px] font-bold uppercase tracking-[0.06em] text-zup-soft\">Details</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "heading-order",
+  "impact": "moderate",
+  "help": "Heading levels should only increase by one",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "article:nth-child(1) > .py-5.sm\\:px-7.sm\\:py-7 > h3",
+    "html": "<h3 class=\"text-[18px] font-bold leading-snug tracking-[-0.01em] text-zup-body sm:text-[21px]\">AC Servicing &amp; Repairing</h3>",
+    "why": "Fix any of the following:\n  Heading order invalid"
+   }
+  ]
+ },
+ {
+  "id": "target-size",
+  "impact": "serious",
+  "help": "All touch targets must be 24px large, or leave sufficient space",
+  "tags": [
+   "wcag22aa",
+   "wcag258"
+  ],
+  "count": 4,
+  "nodes": [
+   {
+    "target": "button[aria-label=\"Go to slide 1 of 4\"]",
+    "html": "<button type=\"button\" aria-label=\"Go to slide 1 of 4\" aria-current=\"false\" aria-controls=\"_R_3av5ssnnb_-track\" class=\"h-1.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible",
+    "why": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 6px instead of at least 24px."
+   },
+   {
+    "target": "button[aria-label=\"Go to slide 2 of 4\"]",
+    "html": "<button type=\"button\" aria-label=\"Go to slide 2 of 4\" aria-current=\"true\" aria-controls=\"_R_3av5ssnnb_-track\" class=\"h-1.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:",
+    "why": "Fix any of the following:\n  Target has insufficient size (24px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 6px instead of at least 24px."
+   },
+   {
+    "target": "button[aria-label=\"Go to slide 3 of 4\"]",
+    "html": "<button type=\"button\" aria-label=\"Go to slide 3 of 4\" aria-current=\"false\" aria-controls=\"_R_3av5ssnnb_-track\" class=\"h-1.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible",
+    "why": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 0px instead of at least 24px."
+   },
+   {
+    "target": "button[aria-label=\"Go to slide 4 of 4\"]",
+    "html": "<button type=\"button\" aria-label=\"Go to slide 4 of 4\" aria-current=\"false\" aria-controls=\"_R_3av5ssnnb_-track\" class=\"h-1.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible",
+    "why": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 0px instead of at least 24px."
+   }
+  ]
+ }
+]

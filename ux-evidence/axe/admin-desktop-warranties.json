@@ -1,0 +1,89 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 37,
+  "nodes": [
+   {
+    "target": "div:nth-child(2) > .mt-4.mb-1.tracking-\\[0\\.16em\\]",
+    "html": "<p class=\"mt-4 mb-1 px-3.5 text-ui-micro font-bold uppercase tracking-[0.16em] text-rail-dim\">Sales</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.85 (foreground color: #6b7382, background color: #0f1420, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "div:nth-child(3) > .mt-4.mb-1.tracking-\\[0\\.16em\\]",
+    "html": "<p class=\"mt-4 mb-1 px-3.5 text-ui-micro font-bold uppercase tracking-[0.16em] text-rail-dim\">Products</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.85 (foreground color: #6b7382, background color: #0f1420, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "div:nth-child(4) > .mt-4.mb-1.tracking-\\[0\\.16em\\]",
+    "html": "<p class=\"mt-4 mb-1 px-3.5 text-ui-micro font-bold uppercase tracking-[0.16em] text-rail-dim\">People</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.85 (foreground color: #6b7382, background color: #0f1420, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": "div:nth-child(5) > .mt-4.mb-1.tracking-\\[0\\.16em\\]",
+    "html": "<p class=\"mt-4 mb-1 px-3.5 text-ui-micro font-bold uppercase tracking-[0.16em] text-rail-dim\">Website</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.85 (foreground color: #6b7382, background color: #0f1420, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".mb-2\\.5",
+    "html": "<p class=\"mb-2.5 text-ui-micro font-bold uppercase tracking-[0.16em] text-rail-dim\">Signed in as</p>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.85 (foreground color: #6b7382, background color: #0f1420, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".sm\\:inline",
+    "html": "<span class=\"hidden text-ui-xs text-zup-soft sm:inline\">View as</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.24 (foreground color: #8a8f98, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "empty-table-header",
+  "impact": "minor",
+  "help": "Table header text should not be empty",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "th:nth-child(7)",
+    "html": "<th class=\"px-4 py-3 text-ui-micro font-bold uppercase tracking-[0.08em] text-zup-gray first:rounded-l-lg first:pl-5 last:rounded-r-lg\"></th>",
+    "why": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+   }
+  ]
+ },
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "help": "Elements must have their visible text as part of their accessible name",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "count": 1,
+  "nodes": [
+   {
+    "target": ".group",
+    "html": "<a href=\"/\" target=\"_blank\" rel=\"noopener\" title=\"Open the storefront ...\" aria-label=\"ZUP TECH storefront ...\" class=\"group -mx-1.5 flex i...\">",
+    "why": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   }
+  ]
+ },
+ {
+  "id": "page-has-heading-one",
+  "impact": "moderate",
+  "help": "Page should contain a level-one heading",
+  "tags": [],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "html",
+    "html": "<html lang=\"en\" class=\"inter_8db6fa51-module__MMaAbG__variable h-full antialiased\" style=\"scroll-behavior: auto;\">",
+    "why": "Fix all of the following:\n  Page must have a level-one heading"
+   }
+  ]
+ }
+]

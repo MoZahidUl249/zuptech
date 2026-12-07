@@ -1,0 +1,185 @@
+Orders
+
+Manager
+Arif Hossain — Super Admin
+Support
+Orders
+
+Every order customers have placed. Pick a stage below to see just those.
+
+All
+607
+Needs confirming
+118
+Being prepared
+114
+On the way
+132
+Delivered
+124
+Cancelled
+119
+Search order, customer, phone or address…
+Filters
+
+607 of 607 orders · 364 with nobody looking after them
+
+ORDER	PLACED	CUSTOMER	PREPARED BY	TOTAL	INVOICE	STATUS	
+ZT-10242	7 Dec 2026	UX Audit Buyer
+01719003847
+	Unassigned	৳ 38,900	—	Processing	
+Open
+Delete
+
+sc-o-00204	7 Dec 2026	Load Test Customer 00017
+01990000017
+	Unassigned	৳ 14,880	—	Confirmed	
+Open
+Delete
+
+ZT-10241	7 Dec 2026	Karim Uddin
+01712345678
+	Unassigned	৳ 42,500	—	Processing	
+Open
+Delete
+
+sc-o-00570	7 Dec 2026	Load Test Customer 00005
+01990000005
+	Unassigned	৳ 3,70,600	—	Delivered	
+Open
+Delete
+
+sc-o-00482	6 Dec 2026	Load Test Customer 00011
+01990000011
+	Unassigned	৳ 93,150	—	Delivered	
+Open
+Delete
+
+sc-o-00549	6 Dec 2026	Load Test Customer 00000
+01990000000
+	Unassigned	৳ 4,20,540	—	Delivered	
+Open
+Delete
+
+ZT-10240	6 Dec 2026	Salma Akter
+01898112233
+	Unassigned	৳ 1,650	—	Confirmed	
+Open
+Delete
+
+ZT-10239	4 Dec 2026	Hasan Mia
+01611778899
+	Unassigned	৳ 55,000	—	On the way	
+Open
+Delete
+
+sc-o-00335	4 Dec 2026	Load Test Customer 00026
+01990000026
+	Unassigned	৳ 92,570	—	Delivered	
+Open
+Delete
+
+sc-o-00580	3 Dec 2026	Load Test Customer 00056
+01990000056
+	Unassigned	৳ 5,63,900	—	On the way	
+Open
+Delete
+
+sc-o-00026	3 Dec 2026	Load Test Customer 00020
+01990000020
+	Unassigned	৳ 83,450	—	Processing	
+Open
+Delete
+
+sc-o-00218	3 Dec 2026	Load Test Customer 00026
+01990000026
+	Unassigned	৳ 1,43,550	—	Confirmed	
+Open
+Delete
+
+ZT-10238	2 Dec 2026	Rahim & Co. Textiles
+01555334455
+	Unassigned	৳ 6,20,000	—	Confirmed	
+Open
+Delete
+
+sc-o-00552	2 Dec 2026	Load Test Customer 00001
+01990000001
+	Unassigned	৳ 5,41,255	—	Confirmed	
+Open
+Delete
+
+sc-o-00049	2 Dec 2026	Load Test Customer 00035
+01990000035
+	Unassigned	৳ 2,85,150	—	On the way	
+Open
+Delete
+
+sc-o-00274	1 Dec 2026	Load Test Customer 00013
+01990000013
+	Unassigned	৳ 4,05,470	—	Confirmed	
+Open
+Delete
+
+sc-o-00413	30 Nov 2026	Load Test Customer 00042
+01990000042
+	Unassigned	৳ 53,300	—	Delivered	
+Open
+Delete
+
+ZT-10237	30 Nov 2026	Farida Begum
+01722556677
+	Unassigned	৳ 2,400	—	Delivered	
+Open
+Delete
+
+sc-o-00246	30 Nov 2026	Load Test Customer 00014
+01990000014
+	Unassigned	৳ 5,97,350	—	Processing	
+Open
+Delete
+
+sc-o-00481	30 Nov 2026	Load Test Customer 00022
+01990000022
+	Unassigned	৳ 38,440	—	On the way	
+Open
+Delete
+
+sc-o-00025	29 Nov 2026	Load Test Customer 00042
+01990000042
+	Unassigned	৳ 5,16,000	—	Cancelled	
+Open
+Delete
+
+sc-o-00341	28 Nov 2026	Load Test Customer 00022
+01990000022
+	Unassigned	৳ 1,20,675	—	Cancelled	
+Open
+Delete
+
+sc-o-00322	28 Nov 2026	Load Test Customer 00000
+01990000000
+	Unassigned	৳ 2,41,345	—	On the way	
+Open
+Delete
+
+ZT-10236	28 Nov 2026	Jamal Enterprise
+01811990011
+	Unassigned	৳ 18,500	—	Delivered	
+Open
+Delete
+
+sc-o-00489	28 Nov 2026	Load Test Customer 00025
+01990000025
+	Unassigned	৳ 5,48,000	—	On the way	
+Open
+Delete
+1–25 of 607 orders
+1
+2
+…
+25
+Rows
+25
+50
+100

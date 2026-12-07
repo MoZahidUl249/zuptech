@@ -1,0 +1,128 @@
+Bills
+
+Manager
+Arif Hossain — Super Admin
+Support
+All statuses
+Draft
+Issued
+Paid
+Void
+
+15 of 15 invoices · ৳ 4,20,450 issued and unpaid
+
+INVOICE	ORDER	CUSTOMER	RAISED	TOTAL	STATUS	
+sc-i-00000	sc-o-00000	Load Test Customer 00041
+01990000041
+	7 Dec 2026	৳ 34,300	
+Draft
+Issued
+Paid
+Void
+	Open
+sc-i-00001	sc-o-00003	Load Test Customer 00021
+01990000021
+	7 Dec 2026	৳ 3,68,920	
+Draft
+Issued
+Paid
+Void
+	Open
+sc-i-00002	sc-o-00004	Load Test Customer 00048
+01990000048
+	7 Dec 2026	৳ 94,400	
+Paid
+Void
+	Open
+sc-i-00003	sc-o-00006	Load Test Customer 00054
+01990000054
+	7 Dec 2026	৳ 96,850	
+Issued
+Paid
+Void
+	Open
+sc-i-00004	sc-o-00009	Load Test Customer 00030
+01990000030
+	7 Dec 2026	৳ 3,84,750	
+Draft
+Issued
+Paid
+Void
+	Open
+sc-i-00005	sc-o-00010	Load Test Customer 00022
+01990000022
+	7 Dec 2026	৳ 4,56,790	
+Draft
+Issued
+Paid
+Void
+	Open
+sc-i-00006	sc-o-00020	Load Test Customer 00004
+01990000004
+	7 Dec 2026	৳ 4,57,935	
+Draft
+Issued
+Paid
+Void
+	Open
+sc-i-00007	sc-o-00027	Load Test Customer 00059
+01990000059
+	7 Dec 2026	৳ 4,39,515	
+Paid
+Void
+	Open
+sc-i-00008	sc-o-00029	Load Test Customer 00015
+01990000015
+	7 Dec 2026	৳ 2,36,980	
+Paid
+Void
+	Open
+sc-i-00009	sc-o-00043	Load Test Customer 00058
+01990000058
+	7 Dec 2026	৳ 46,500	
+Paid
+Void
+	Open
+sc-i-00010	sc-o-00045	Load Test Customer 00009
+01990000009
+	7 Dec 2026	৳ 2,26,000	
+Draft
+Issued
+Paid
+Void
+	Open
+sc-i-00011	sc-o-00054	Load Test Customer 00053
+01990000053
+	7 Dec 2026	৳ 5,98,300	
+Draft
+Issued
+Paid
+Void
+	Open
+sc-i-00012	sc-o-00059	Load Test Customer 00008
+01990000008
+	7 Dec 2026	৳ 85,250	
+Issued
+Paid
+Void
+	Open
+sc-i-00013	sc-o-00062	Load Test Customer 00042
+01990000042
+	7 Dec 2026	৳ 2,38,350	
+Issued
+Paid
+Void
+	Open
+sc-i-00014	sc-o-00077	Load Test Customer 00001
+01990000001
+	7 Dec 2026	৳ 1,71,600	
+Draft
+Issued
+Paid
+Void
+	Open
+1–15 of 15 bills
+Rows
+25
+50
+100

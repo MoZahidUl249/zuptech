@@ -1,0 +1,61 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "tags": [
+   "wcag2aa",
+   "wcag143"
+  ],
+  "count": 8,
+  "nodes": [
+   {
+    "target": ".text-\\[12px\\]",
+    "html": "<span class=\"text-[12px] font-medium text-zup-faint\">(1 × ৳ 1,04,000)</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #9aa0a8, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".gap-1",
+    "html": "<span class=\"flex items-center gap-1 text-[11.5px] font-semibold text-zup-green-dark\">",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #178f47, background color: #ffffff, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".hover\\:text-zup-body",
+    "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"cursor-pointer rounded-full font-bold transition-colors px-3 py-1 text-xs text-zup-gray hover:text-zup-body\">Outside Dhaka</button>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.45 (foreground color: #6b7078, background color: #f2f2f2, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".text-zup-gray.justify-between.text-sm:nth-child(3) > .text-zup-green-dark.font-semibold",
+    "html": "<span class=\"font-semibold text-zup-green-dark\">Free</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #178f47, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".mt-4",
+    "html": "<a class=\"mt-4 flex min-h-[54px] w-full items-center justify-center rounded-[2px] bg-zup-orange text-base font-bold text-white shadow-[0_8px_22px_rgba(232,83,32,.25)] transition-colors hover:bg-zup-orange-dark\" href=\"/ch",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #ffffff, background color: #e85320, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "target": ".gap-2\\.5.flex-col:nth-child(2) > .uppercase.tracking-\\[0\\.1em\\].text-\\[\\#7A8089\\]",
+    "html": "<span class=\"text-xs font-bold uppercase tracking-[0.1em] text-[#7A8089]\">Contact</span>",
+    "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #7a8089, background color: #15181e, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ },
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "help": "Elements must have their visible text as part of their accessible name",
+  "tags": [
+   "wcag21a",
+   "wcag253"
+  ],
+  "count": 1,
+  "nodes": [
+   {
+    "target": "a[aria-label=\"Cart (1 items)\"]",
+    "html": "<a aria-label=\"Cart (1 items)\" class=\"relative flex flex-none items-center justify-center p-2 transition-opacity hover:opacity-75\" href=\"/cart\">",
+    "why": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   }
+  ]
+ }
+]
