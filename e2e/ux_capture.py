@@ -69,10 +69,13 @@ def err(where: str, e: Exception) -> None:
 # ---------------------------------------------------------------- page scans
 
 SETTLE_JS = """async () => {
+  // The site sets scroll-behavior: smooth on <html>; a smooth scroll back to
+  // the top is still running when the screenshot is taken. Jump instead.
+  document.documentElement.style.scrollBehavior = 'auto';
   const h = () => document.documentElement.scrollHeight;
   let y = 0;
-  while (y < h() && y < 30000) { y += innerHeight * 0.8; scrollTo(0, y); await new Promise(r => setTimeout(r, 150)); }
-  scrollTo(0, 0); await new Promise(r => setTimeout(r, 400));
+  while (y < h() && y < 30000) { y += innerHeight * 0.8; window.scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 150)); }
+  window.scrollTo({ top: 0, behavior: 'instant' }); await new Promise(r => setTimeout(r, 500));
 }"""
 
 SCAN_JS = """async () => {
@@ -320,7 +323,13 @@ def run_live(browser):
 
     def filters():
         go(page, LIVE + "/products")
-        page.get_by_role("button", name=re.compile(r"^Filters")).first.click()
+        btn = page.get_by_role("button", name=re.compile(r"^Filters")).first
+        btn.scroll_into_view_if_needed()
+        try:
+            btn.click(timeout=8000)
+        except Exception:  # noqa: BLE001  (something sits on top of it — worth knowing)
+            INDEX["errors"].append({"where": "live flow filters", "error": "Filters button not clickable normally; forced"})
+            btn.click(force=True)
         page.wait_for_timeout(700)
         step(page, "live", "03-filter-sheet", "Filter sheet on /products")
         page.keyboard.press("Escape")
@@ -371,7 +380,7 @@ def run_live(browser):
 # ---------------------------------------------------------------- local (seeded, throwaway)
 
 STORE_LOCAL = [("home", "/"), ("products", "/products"), ("product", "/products/1000va-ips-battery-combo"),
-               ("campaign", "/lp/lighting-automation-system"),
+               ("campaign", "/lp/ips-1000va-offer"),
                ("pay-failed", "/checkout/payment/failed"), ("pay-cancelled", "/checkout/payment/cancelled")]
 
 ADMIN = [("today", "/admin"), ("orders", "/admin/orders"), ("bills", "/admin/bills"),
@@ -424,12 +433,18 @@ def run_local_store(browser):
 
     def account():
         go(page, BASE + "/account")
-        page.get_by_text("Create account", exact=True).first.click()
+        step(page, "local", "05-sign-in", "Account page, signed out", full=True)
+        page.get_by_role("button", name="Create an account").click()
         page.wait_for_timeout(500)
-        step(page, "local", "05-register", "Create account form", full=True)
-        page.get_by_text(re.compile(r"Forgot", re.I)).first.click() if page.get_by_text(re.compile(r"Forgot", re.I)).count() else None
+        step(page, "local", "06-register", "Create account form", full=True)
+        page.get_by_role("button", name="Create account").click()
+        page.wait_for_timeout(600)
+        step(page, "local", "07-register-empty-submit", "Create account pressed with nothing typed", full=True)
+        page.get_by_role("button", name="Sign in instead").click()
         page.wait_for_timeout(400)
-        step(page, "local", "06-after-forgot-click", "After clicking Forgot password (if shown)", full=True)
+        page.get_by_role("button", name="Forgot password?").click()
+        page.wait_for_timeout(500)
+        step(page, "local", "08-forgot", "Forgot password", full=True)
 
     attempt("local flow order", order)
     attempt("local flow account", account)

@@ -64,7 +64,7 @@ jobs:
           bun run prisma/seed.ts
           SEED_SCALE=0.03 bun run prisma/seed-scale.ts
           # The seed creates the demo campaign as a draft; publish it here only.
-          psql "$DATABASE_URL" -c 'UPDATE "LandingPage" SET published = true'
+          psql "$DATABASE_URL" -c 'UPDATE "LandingPage" SET published = true RETURNING slug'
 
       - name: Start backend
         working-directory: backend
